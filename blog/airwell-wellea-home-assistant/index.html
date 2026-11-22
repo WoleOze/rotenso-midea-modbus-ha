@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/airwell-wellea-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/airwell-wellea-home-assistant/">
+<meta property="og:title" content="Airwell Wellea w Home Assistant: Modbus ze sterownika">
+<meta property="og:description" content="Airwell Wellea to pompa na płycie Midea. Jak rozpoznać właściwy sterownik, co zobaczysz w Home Assistant i dlaczego przed zakupem prosimy o zdjęcie.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-airwell-wellea-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-airwell-wellea-home-assistant.jpg">
+<title>Airwell Wellea w Home Assistant przez Modbus – Pompa w HA</title>
+<meta name="description" content="Airwell Wellea to pompa na płycie Midea. Jak rozpoznać właściwy sterownik, co zobaczysz w Home Assistant i dlaczego przed zakupem prosimy o zdjęcie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%99%A8%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Airwell Wellea w Home Assistant przez Modbus","description":"Airwell Wellea to pompa na płycie Midea. Jak rozpoznać właściwy sterownik, co zobaczysz w Home Assistant i dlaczego przed zakupem prosimy o zdjęcie.","datePublished":"2026-11-22","dateModified":"2026-11-22","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/airwell-wellea-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-airwell-wellea-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy Airwell Wellea działa z modułem?", "acceptedAnswer": {"@type": "Answer", "text": "Rejestry są te same co w Midei, a autor otwartego projektu ma taką pompę. Naszym modułem nikt tego jeszcze nie sprawdził, więc przed zakupem przyślij zdjęcie sterownika."}}, {"@type": "Question", "name": "Czy każdy Airwell to Midea?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Airwell sprzedaje też klimatyzatory i inne serie. O zgodności decyduje sterownik: H1/H2 i menu 17.2."}}, {"@type": "Question", "name": "Co zobaczę w Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Temperatury, pracę sprężarki, przepływ, odszranianie i błędy, a w wersji Pro koszty w zł, COP i zmianę krzywej grzewczej."}}, {"@type": "Question", "name": "Ile to kosztuje?", "acceptedAnswer": {"@type": "Answer", "text": "Zestaw Wi-Fi kosztuje 499 zł, Wi-Fi z LAN 549 zł. Na własnym module wystarczy licencja Pro za 149 zł, a odczyty Start są za darmo. Przy tej marce najpierw przyślij zdjęcie sterownika."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Airwell Wellea w Home Assistant: Modbus ze sterownika</h1>
+    <p class="meta">22 listopada 2026 · 2 min czytania</p>
+    <p class="lead">Airwell Wellea to pompa na płycie Midea. Autor najpopularniejszego otwartego projektu Midea dla Home Assistant sam ma taką pompę, więc Modbus na niej działa. Naszego modułu nikt jeszcze do Wellei nie podłączył, dlatego przed zakupem prosimy o zdjęcie sterownika.</p>
+
+    <div class="wskrocie"><b>W skrócie</b><ul><li>Wellea ma płytę Midea i sterownik z zaciskami H1/H2.</li><li>Autor projektu <a href="https://github.com/Mosibi/Midea-heat-pump-ESPHome">Midea-heat-pump-ESPHome</a> używa Airwell Wellea, więc odczyt Modbus jest sprawdzony w praktyce.</li><li>Naszym modułem: powinno działać, czekamy na pierwszego właściciela w Polsce.</li></ul></div>
+
+    <h2>Skąd wiemy, że to Midea</h2>
+    <p>Projekt <a href="https://github.com/Mosibi/Midea-heat-pump-ESPHome">Midea-heat-pump-ESPHome</a>, z którego korzysta wielu właścicieli pomp Midea, powstał na pompie Airwell Wellea. To ten sam protokół i te same rejestry, które czyta nasz moduł.</p>
+    <p><b>Dlaczego „powinno”, a nie „działa”:</b> mamy dokumenty producenta, ale nikt jeszcze nie podłączył naszego modułu do tej marki. Dlatego zanim kupisz, przyślij zdjęcie sterownika. Pierwszy właściciel, który to sprawdzi, pomoże przesunąć markę na listę potwierdzonych.</p>
+
+    <h2>Jak sprawdzić, czy Twoja pasuje</h2>
+    <ol>
+      <li>Zobacz tył sterownika ściennego: muszą być zaciski <b>H1/H2</b>.</li>
+      <li>W menu serwisanta poszukaj pozycji <b>17.2 „ADRES HMI DLA BMS”</b> (po angielsku „HMI ADDRESS FOR BMS”).</li>
+      <li>Sterownik musi być czarno-biały. Kolorowe panele dotykowe (KJRH-120L, zwykle w pompach R290) to inny program, jeszcze w testach.</li>
+    </ol>
+    <div class="ramka"><b>Nie masz pewności?</b> <a href="/sprawdz/?src=blog-airwell">Wrzuć zdjęcie sterownika i tabliczki</a>, odpowiedź dostaniesz od razu. Bez tego nie kupuj.</div>
+
+    <h2>Jak podłączyć moduł</h2>
+    <ol>
+      <li>Ustaw <code>17.2</code> = 1 i <code>17.1 HMI SET</code> = GŁÓWNA. Po wyjściu z menu włącz pompę z powrotem.</li>
+      <li>Dwie żyły z tyłu sterownika: H2 do A+, H1 do B− modułu.</li>
+      <li>Zasilanie modułu tylko z 5 V przez USB-C, nigdy z H1/H2.</li>
+    </ol>
+    <p>Szczegóły i zdjęcia: <a href="/instrukcja/">instrukcja montażu</a>. Wolisz złożyć moduł sam? Zobacz <a href="/wlasny-modul/">Pro na własnym module</a>.</p>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy Airwell Wellea działa z modułem?</h3><p>Rejestry są te same co w Midei, a autor otwartego projektu ma taką pompę. Naszym modułem nikt tego jeszcze nie sprawdził, więc przed zakupem przyślij zdjęcie sterownika.</p>
+    <h3>Czy każdy Airwell to Midea?</h3><p>Nie. Airwell sprzedaje też klimatyzatory i inne serie. O zgodności decyduje sterownik: H1/H2 i menu 17.2.</p>
+    <h3>Co zobaczę w Home Assistant?</h3><p>Temperatury, pracę sprężarki, przepływ, odszranianie i błędy, a w wersji Pro koszty w zł, COP i zmianę krzywej grzewczej.</p>
+    <h3>Ile to kosztuje?</h3><p>Zestaw Wi-Fi kosztuje 499 zł, Wi-Fi z LAN 549 zł. Na własnym module wystarczy licencja Pro za 149 zł, a odczyty Start są za darmo. Przy tej marce najpierw przyślij zdjęcie sterownika.</p>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla"><li><a href="https://github.com/Mosibi/Midea-heat-pump-ESPHome">Midea-heat-pump-ESPHome</a></li><li><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Lista zgodności Pompa w HA</a> (stan 12.11.2026)</li></ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal w Home Assistant</a></li><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Moja pompa nie pasuje. Co zamiast?</a></li><li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza w pompie Midea i Rotenso</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

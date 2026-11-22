@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/baxi-inventor-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/baxi-inventor-home-assistant/">
+<meta property="og:title" content="Baxi HP40 i Inventor w Home Assistant: adres z S3">
+<meta property="og:description" content="Baxi HP40-MB i pompy Inventor mają płytę Midea, ale starszą wersję: adres Modbus ustawia przełącznik S3, nie menu 17.2. Co to znaczy przy podłączeniu.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-baxi-inventor-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-baxi-inventor-home-assistant.jpg">
+<title>Baxi HP40 i Inventor w Home Assistant przez Modbus – Pompa w HA</title>
+<meta name="description" content="Baxi HP40-MB i pompy Inventor mają płytę Midea, ale starszą wersję: adres Modbus ustawia przełącznik S3, nie menu 17.2. Co to znaczy przy podłączeniu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%99%A8%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Baxi HP40 i Inventor w Home Assistant przez Modbus","description":"Baxi HP40-MB i pompy Inventor mają płytę Midea, ale starszą wersję: adres Modbus ustawia przełącznik S3, nie menu 17.2. Co to znaczy przy podłączeniu.","datePublished":"2026-11-22","dateModified":"2026-11-22","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/baxi-inventor-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-baxi-inventor-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gdzie jest przełącznik S3?", "acceptedAnswer": {"@type": "Answer", "text": "Na płycie sterującej w jednostce. Jego położenie opisuje instrukcja serwisowa. Nie otwieraj jednostki sam, jeśli pompa jest na gwarancji, zapytaj instalatora."}}, {"@type": "Question", "name": "Czy muszę zmieniać ustawienie S3?", "acceptedAnswer": {"@type": "Answer", "text": "Zwykle nie. Wystarczy, że wiemy, jaki adres ustawia, i dopasujemy do niego moduł."}}, {"@type": "Question", "name": "Co zobaczę w Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Temperatury, pracę sprężarki, przepływ, odszranianie i błędy, a w wersji Pro koszty w zł, COP i zmianę krzywej grzewczej."}}, {"@type": "Question", "name": "Ile to kosztuje?", "acceptedAnswer": {"@type": "Answer", "text": "Zestaw Wi-Fi kosztuje 499 zł, Wi-Fi z LAN 549 zł. Na własnym module wystarczy licencja Pro za 149 zł, a odczyty Start są za darmo. Przy tej marce najpierw przyślij zdjęcie sterownika."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Baxi HP40 i Inventor w Home Assistant: adres z przełącznika S3</h1>
+    <p class="meta">22 listopada 2026 · 2 min czytania</p>
+    <p class="lead">Baxi HP40-MB oraz pompy Inventor (ATS, ATM, ATMH) to Midea, ale w starszej wersji. Adresu Modbus nie ustawia się w menu 17.2, tylko przełącznikiem S3 na płycie. To drobna, ale ważna różnica, dlatego przed zakupem prosimy o zdjęcie sterownika i tabliczki.</p>
+
+    <div class="wskrocie"><b>W skrócie</b><ul><li>Baxi HP40-MB i Inventor: płyta Midea, zaciski H1/H2.</li><li>Starsza wersja: adres Modbus ustawia przełącznik S3, a pozycja 0 oznacza adres 16.</li><li>Program trzeba ustawić na ten adres. Napisz przed zakupem, przygotujemy moduł pod Twoją pompę.</li></ul></div>
+
+    <h2>Czym różni się starsza wersja</h2>
+    <p>W nowszych pompach Midea adres dla systemu BMS wpisuje się w menu 17.2 sterownika. W Baxi HP40 i Inventor robi to przełącznik S3 na płycie: pozycja 0 oznacza adres 16. Instrukcja Baxi HP40 opisuje to wprost.</p>
+    <p>Rejestry i zaciski H1/H2 są takie same jak w Midei, więc odczyt powinien działać tak samo. Różni się tylko adres, który moduł musi znać.</p>
+    <p><b>Dlaczego „powinno”, a nie „działa”:</b> mamy dokumenty producenta, ale nikt jeszcze nie podłączył naszego modułu do tej marki. Dlatego zanim kupisz, przyślij zdjęcie sterownika. Pierwszy właściciel, który to sprawdzi, pomoże przesunąć markę na listę potwierdzonych.</p>
+
+    <div class="ramka"><b>Masz Baxi HP40 albo Inventor?</b> <a href="/sprawdz/?src=blog-baxi">Wrzuć zdjęcie sterownika i tabliczki</a>. Napisz też, na jakiej pozycji jest przełącznik S3, jeśli go widzisz.</div>
+
+    <h2>Uwaga na inne Baxi</h2>
+    <p>Baxi Platinum i Auriga to inne platformy. Platinum rozmawia magistralą R-Bus (BDR Thermea) i z naszym modułem nie zadziała. Auriga M nie ma jeszcze potwierdzenia.</p>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Gdzie jest przełącznik S3?</h3><p>Na płycie sterującej w jednostce. Jego położenie opisuje instrukcja serwisowa. Nie otwieraj jednostki sam, jeśli pompa jest na gwarancji, zapytaj instalatora.</p>
+    <h3>Czy muszę zmieniać ustawienie S3?</h3><p>Zwykle nie. Wystarczy, że wiemy, jaki adres ustawia, i dopasujemy do niego moduł.</p>
+    <h3>Co zobaczę w Home Assistant?</h3><p>Temperatury, pracę sprężarki, przepływ, odszranianie i błędy, a w wersji Pro koszty w zł, COP i zmianę krzywej grzewczej.</p>
+    <h3>Ile to kosztuje?</h3><p>Zestaw Wi-Fi kosztuje 499 zł, Wi-Fi z LAN 549 zł. Na własnym module wystarczy licencja Pro za 149 zł, a odczyty Start są za darmo. Przy tej marce najpierw przyślij zdjęcie sterownika.</p>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla"><li><a href="https://mediacdn.baxi.co.uk/-/media/websites/baxiuk/files/product-literature/baxi-hp40-monobloc-ashp/installer-operation-manual---wired-controller-7799027-03-final.pdf">Instrukcja sterownika Baxi HP40 (przełącznik S3)</a></li><li><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Lista zgodności Pompa w HA</a> (stan 12.11.2026)</li></ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal w Home Assistant</a></li><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Moja pompa nie pasuje. Co zamiast?</a></li><li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza w pompie Midea i Rotenso</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>
