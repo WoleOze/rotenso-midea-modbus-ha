@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/lg-therma-v-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/lg-therma-v-home-assistant/">
+<meta property="og:title" content="LG Therma V w Home Assistant: Modbus i nasz moduł w testach">
+<meta property="og:description" content="LG Therma V (R32, R290) ma wbudowany Modbus dla sterowników innych firm. Jak działa z naszym modułem, kto to podłącza i dlaczego to jeszcze testy.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-lg-therma-v-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-lg-therma-v-home-assistant.jpg">
+<title>LG Therma V w Home Assistant przez Modbus – Pompa w HA</title>
+<meta name="description" content="LG Therma V (R32, R290) ma wbudowany Modbus dla sterowników innych firm. Jak działa z naszym modułem, kto to podłącza i dlaczego to jeszcze testy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%99%A8%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"LG Therma V w Home Assistant przez Modbus","description":"LG Therma V (R32, R290) ma wbudowany Modbus dla sterowników innych firm. Jak działa z naszym modułem, kto to podłącza i dlaczego to jeszcze testy.","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/lg-therma-v-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-lg-therma-v-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy LG Therma V działa z waszym modułem?", "acceptedAnswer": {"@type": "Answer", "text": "Elektrycznie pasuje i program jest gotowy. Brakuje sprawdzenia na prawdziwej pompie, dlatego to jeszcze test, a nie produkt."}}, {"@type": "Question", "name": "Czy mogę podłączyć to sam?", "acceptedAnswer": {"@type": "Answer", "text": "Lepiej nie. Trzeba zdjąć panele i przestawić przełączniki na płycie obok elementów pod napięciem 230 V. To praca dla instalatora."}}, {"@type": "Question", "name": "A integracja LG ThinQ?", "acceptedAnswer": {"@type": "Answer", "text": "Działa przez chmurę i aktualizuje energię raz na dobę. Do analizy pracy pompy Modbus daje dużo więcej."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>LG Therma V w Home Assistant: Modbus i nasz moduł w testach</h1>
+    <p class="meta">1 grudnia 2026 · 2 min czytania</p>
+    <p class="lead">LG Therma V ma wbudowany Modbus na listwie „3rd Party Controller”, więc nasz moduł RS-485 pasuje do niej elektrycznie bez żadnej bramki. Program jest napisany, ale nikt go jeszcze nie sprawdził na prawdziwej pompie. Szukamy pierwszego testera.</p>
+
+    <div class="wskrocie"><b>W skrócie</b><ul><li>Listwa „3rd Party Controller”: zaciski 21 (A) i 22 (B), w części R290 23/24; przełączniki SW1-1 i SW1-2 na ON.</li><li>Adres Modbus to 1 albo 33, zależnie od egzemplarza.</li><li>Montaż przez instalatora: w R290 trzeba wejść do skrzynki z napięciem 230 V.</li><li>Pierwszy tester płaci 270 zł (moduł i połowa wgrania), a gdy działa, licencja Pro zostaje u niego.</li></ul></div>
+
+    <h2>Jak to działa</h2>
+    <p>LG przewidziało podłączenie sterownika innej firmy. Po włączeniu Modbusa przełącznikami na płycie pompa odpowiada na zapytania po RS-485, a nasz moduł czyta z niej temperatury wody, CWU i zewnętrzną, przepływ, pracę sprężarki, odszranianie, grzałki i kody błędów.</p>
+    <h2>Na co uważać</h2>
+    <ul>
+      <li>Przy włączonym Modbusie pompa zgłasza błąd, jeśli nikt jej nie odpytuje przez kilka minut. Moduł musi więc działać stale.</li>
+      <li>Liczniki energii i modulacja sprężarki są tylko w modelach od grudnia 2023. Wewnętrzny licznik energii potrafi zawyżać zużycie, do COP lepszy jest osobny licznik.</li>
+      <li>Egzemplarze się różnią: adres, zaciski i opis przełączników warto sprawdzić na miejscu.</li>
+    </ul>
+    <div class="ramka"><b>Masz Therma V i chcesz być pierwszym testerem?</b> <a href="mailto:pompa@woleoze.pl?subject=LG%20Therma%20V%3A%20tester%20Pompa%20w%20HA&amp;body=Model%20pompy%20%28z%20tabliczki%29%3A%0AModel%20sterownika%3A%0AMasz%20Home%20Assistant%20OS%3F%20%28tak/nie%29%3A%0A">Napisz do nas</a> i dołącz zdjęcie tabliczki oraz tyłu sterownika.</div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy LG Therma V działa z waszym modułem?</h3><p>Elektrycznie pasuje i program jest gotowy. Brakuje sprawdzenia na prawdziwej pompie, dlatego to jeszcze test, a nie produkt.</p>
+    <h3>Czy mogę podłączyć to sam?</h3><p>Lepiej nie. Trzeba zdjąć panele i przestawić przełączniki na płycie obok elementów pod napięciem 230 V. To praca dla instalatora.</p>
+    <h3>A integracja LG ThinQ?</h3><p>Działa przez chmurę i aktualizuje energię raz na dobę. Do analizy pracy pompy Modbus daje dużo więcej.</p>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla"><li><a href="https://github.com/basti242/homeassistant_lg_therma_v_modbus">homeassistant_lg_therma_v_modbus</a> (dokumentacja rejestrów)</li><li><a href="https://github.com/gimx/ha-lg-therma-v">ha-lg-therma-v</a></li><li><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Lista zgodności Pompa w HA</a> (stan 12.11.2026)</li></ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Moja pompa nie pasuje. Co zamiast?</a></li><li><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal w Home Assistant</a></li><li><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza pompy ciepła</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

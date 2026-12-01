@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/haier-pompa-ciepla-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/haier-pompa-ciepla-home-assistant/">
+<meta property="og:title" content="Haier w Home Assistant: która generacja pasuje">
+<meta property="og:description" content="Haier ATW ma trzy generacje z różnym dostępem do Modbus. Monobloki z YR-E27, splity R32 i R290. Jak rozpoznać swoją i co da się dziś zrobić w HA.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-haier-pompa-ciepla-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-haier-pompa-ciepla-home-assistant.jpg">
+<title>Pompa ciepła Haier w Home Assistant: która pasuje – Pompa w HA</title>
+<meta name="description" content="Haier ATW ma trzy generacje z różnym dostępem do Modbus. Monobloki z YR-E27, splity R32 i R290. Jak rozpoznać swoją i co da się dziś zrobić w HA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%99%A8%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Pompa ciepła Haier w Home Assistant: która pasuje","description":"Haier ATW ma trzy generacje z różnym dostępem do Modbus. Monobloki z YR-E27, splity R32 i R290. Jak rozpoznać swoją i co da się dziś zrobić w HA.","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/haier-pompa-ciepla-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-haier-pompa-ciepla-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy wasz moduł działa z Haierem?", "acceptedAnswer": {"@type": "Answer", "text": "Jeszcze nie. Dla splitów R32 i R290 to kwestia kilku dni pracy i jednego testera. Dla monobloku z YR-E27 to dużo trudniejsza sprawa."}}, {"@type": "Question", "name": "A integracja hOn?", "acceptedAnswer": {"@type": "Answer", "text": "To chmura Haiera. Działa bez sprzętu, ale zależy od serwerów producenta."}}, {"@type": "Question", "name": "Czy HEIKO THERMAL to Haier?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. To inny sprzęt, profil Haiera go nie obejmie."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Pompa ciepła Haier w Home Assistant: która generacja pasuje</h1>
+    <p class="meta">1 grudnia 2026 · 2 min czytania</p>
+    <p class="lead">Haier to jedna marka, ale trzy różne sposoby podłączenia. Nowsze splity R32 i pompy R290 mają osobny port Modbus dla urządzeń firm trzecich. Najczęstszy w Polsce monoblok ze sterownikiem YR-E27 takiego portu nie ma, a dane płyną magistralą, którą rządzi sterownik. Nasz moduł jeszcze Haiera nie obsługuje. Piszemy, czego się spodziewać.</p>
+
+    <div class="wskrocie"><b>W skrócie</b><ul><li><b>Monoblok AU…FYCRA ze sterownikiem YR-E27</b> (najczęstszy w Polsce): brak osobnego portu. Uczciwie można dziś obiecać najwyżej podgląd, po teście.</li><li><b>Split R32</b> (hydrobox HU…WAMNA, sterownik HW-WA101DBT) i <b>R290</b> (skrzynka ATW-A03N): osobny port Modbus. Profil na naszym module to kilka dni pracy i jeden tester.</li><li>Generację rozpoznasz po tabliczce i po sterowniku.</li></ul></div>
+
+    <h2>Jak rozpoznać generację</h2>
+    <ul>
+      <li><b>Tabliczka AU…FYCRA</b> i mały sterownik YR-E27: monoblok pierwszej generacji.</li>
+      <li><b>Tabliczka AW… lub HU…</b> i dotykowy sterownik HW-WA101DBT: split R32 albo nowszy.</li>
+    </ul>
+
+    <h2>Dlaczego monoblok z YR-E27 jest trudny</h2>
+    <p>Sterownik YR-E27 sam cyklicznie odpytuje pompę. Drugie urządzenie na tej samej linii może tylko podsłuchiwać albo przejmować ją na chwilę do zapisu, co wymaga osobnego sprzętu. Projekty społeczności (np. HaierPi) to robią, ale to nie jest rozwiązanie, które sprzedamy bez sprawdzenia u klienta.</p>
+    <h2>Splity R32 i R290</h2>
+    <p>Tu jest osobny port dla firm trzecich (9600 bodów, adres 1), więc nasz moduł byłby jedynym, który pyta pompę. Pułapka: w części splitów w tym samym gnieździe siedzi fabryczny moduł Wi-Fi. Wtedy trzeba wybrać, czy zostaje aplikacja producenta, czy Home Assistant. Wpięcie w płytę hydroboksu to praca elektryka po wyłączeniu zasilania.</p>
+    <div class="ramka"><b>Masz Haiera i Home Assistant?</b> <a href="mailto:pompa@woleoze.pl?subject=Haier%3A%20tester%20Pompa%20w%20HA&amp;body=Model%20pompy%20%28z%20tabliczki%29%3A%0AModel%20sterownika%3A%0AMasz%20Home%20Assistant%20OS%3F%20%28tak/nie%29%3A%0A">Napisz do nas</a> i dołącz zdjęcie tabliczki oraz tyłu sterownika.</div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy wasz moduł działa z Haierem?</h3><p>Jeszcze nie. Dla splitów R32 i R290 to kwestia kilku dni pracy i jednego testera. Dla monobloku z YR-E27 to dużo trudniejsza sprawa.</p>
+    <h3>A integracja hOn?</h3><p>To chmura Haiera. Działa bez sprzętu, ale zależy od serwerów producenta.</p>
+    <h3>Czy HEIKO THERMAL to Haier?</h3><p>Nie. To inny sprzęt, profil Haiera go nie obejmie.</p>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla"><li><a href="https://github.com/ktostam/HaierPi">HaierPi</a> i <a href="https://github.com/ktostam/PyHaier">PyHaier</a> (projekty społeczności)</li><li><a href="https://forum.arturhome.pl/t/integracja-pompy-ciepla-haier-super-aqua-spilt-r32/16973">Wątek o splicie Haier Super Aqua R32 (ArturHome)</a></li><li><a href="https://haierhvac.eu/sites/haierhvac-eu/files/2025-07/Haier_ATW_2025_BROCHURE-ENG.pdf">Broszura Haier ATW 2025/26</a></li></ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Moja pompa nie pasuje. Co zamiast?</a></li><li><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal w Home Assistant</a></li><li><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza pompy ciepła</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

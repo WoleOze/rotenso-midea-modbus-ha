@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/gree-versati-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/gree-versati-home-assistant/">
+<meta property="og:title" content="Gree Versati w Home Assistant: port BMS w panelu">
+<meta property="og:description" content="Gree Versati II, III i IV w Home Assistant: port Modbus w panelu ściennym, bez otwierania pompy. Co da się odczytać, czego brakuje i kiedy nasz moduł.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-gree-versati-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-gree-versati-home-assistant.jpg">
+<title>Gree Versati w Home Assistant: Modbus z panelu – Pompa w HA</title>
+<meta name="description" content="Gree Versati II, III i IV w Home Assistant: port Modbus w panelu ściennym, bez otwierania pompy. Co da się odczytać, czego brakuje i kiedy nasz moduł.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%99%A8%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Gree Versati w Home Assistant: Modbus z panelu","description":"Gree Versati II, III i IV w Home Assistant: port Modbus w panelu ściennym, bez otwierania pompy. Co da się odczytać, czego brakuje i kiedy nasz moduł.","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/gree-versati-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-gree-versati-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy wasz moduł działa z Gree?", "acceptedAnswer": {"@type": "Answer", "text": "Jeszcze nie. Sprzęt się nada, potrzebny jest nowy program i jeden właściciel, który pozwoli go sprawdzić."}}, {"@type": "Question", "name": "Czy trzeba otwierać pompę?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Złącze jest w panelu ściennym, wystarczy go zdjąć ze ściany."}}, {"@type": "Question", "name": "Czy zobaczę zużycie prądu?", "acceptedAnswer": {"@type": "Answer", "text": "Pompa go nie podaje. Do kosztów i COP potrzebny jest licznik energii na zasilaniu pompy."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Gree Versati w Home Assistant: port BMS w panelu ściennym</h1>
+    <p class="meta">1 grudnia 2026 · 2 min czytania</p>
+    <p class="lead">Gree Versati to jedna z niewielu tanich pomp, które mają osobny port Modbus dla zewnętrznych systemów, prosto w panelu ściennym. Nasz moduł jeszcze jej nie obsługuje, ale to najprostszy montaż spośród marek w kolejce. Piszemy uczciwie, co już wiemy.</p>
+
+    <div class="wskrocie"><b>W skrócie</b><ul><li>Panel Versati ma „interfejs 1” dla systemów sterowania budynkiem: dwie żyły, bez otwierania pompy.</li><li>Odczyt: temperatury, tryb, praca sprężarki, odszranianie, błędy. Zapis: tryb, temperatura wody, CWU, tryb cichy.</li><li>Brakuje energii: pompa nie podaje kWh, potrzebny jest licznik prądu.</li><li>Dziś nie obsługujemy Gree. Szukamy pierwszego testera.</li></ul></div>
+
+    <h2>Gdzie jest Modbus</h2>
+    <p>W panelu ściennym Versati są dwa złącza RS-485. „Interfejs 1” jest przeznaczony dla systemów sterowania budynkiem i to do niego wpina się zewnętrzne urządzenie. „Interfejsu 2” (z zasilaniem 12 V, do komunikacji z pompą) się nie rusza. Adres ustawia się w menu COMMISSION panelu, a łącze to 9600 bodów.</p>
+
+    <h2>Co działa, a czego brakuje</h2>
+    <ul>
+      <li>Da się odczytać stan pracy, temperatury zewnętrzną, wody i zasobnika, częstotliwość sprężarki, odszranianie i błędy.</li>
+      <li>Da się zapisać tryb pracy, temperaturę wody, temperaturę CWU i tryb cichy.</li>
+      <li>Gree ma kilka wersji protokołu. W Versati II część rejestrów jest inna niż w III i IV.</li>
+      <li>Polecenia z aplikacji GREE+ i z Home Assistant mogą się nadpisywać: wygrywa to, które przyszło później.</li>
+    </ul>
+
+    <div class="ramka"><b>Masz Versati i Home Assistant?</b> <a href="mailto:pompa@woleoze.pl?subject=Gree%20Versati%3A%20tester%20Pompa%20w%20HA&amp;body=Model%20pompy%20%28z%20tabliczki%29%3A%0AModel%20sterownika%3A%0AMasz%20Home%20Assistant%20OS%3F%20%28tak/nie%29%3A%0A">Napisz do nas</a> i dołącz zdjęcie tabliczki oraz tyłu sterownika.</div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy wasz moduł działa z Gree?</h3><p>Jeszcze nie. Sprzęt się nada, potrzebny jest nowy program i jeden właściciel, który pozwoli go sprawdzić.</p>
+    <h3>Czy trzeba otwierać pompę?</h3><p>Nie. Złącze jest w panelu ściennym, wystarczy go zdjąć ze ściany.</p>
+    <h3>Czy zobaczę zużycie prądu?</h3><p>Pompa go nie podaje. Do kosztów i COP potrzebny jest licznik energii na zasilaniu pompy.</p>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla"><li><a href="https://taphome.com/compatibility/devices/sinclair-ontario/manufacturer/modbus-protocol-v15.pdf">Dokument Modbus V15 (TapHome)</a></li><li><a href="https://community.home-assistant.io/t/gree-versati-iii-air-to-water-heat-pump/377916">Wątek Gree Versati III na forum Home Assistant</a></li><li><a href="https://github.com/sarunasr/ha-gree-versati3">ha-gree-versati3</a> (lokalna integracja społeczności)</li></ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Moja pompa nie pasuje. Co zamiast?</a></li><li><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal w Home Assistant</a></li><li><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza pompy ciepła</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>
