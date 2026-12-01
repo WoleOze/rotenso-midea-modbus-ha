@@ -1,5 +1,9 @@
 # Zmiany
 
+## 1.4.2
+- Twoje zmiany na pulpicie „Pompa” zostają: „Zainstaluj ponownie” i zmiana ustawień odświeżają tylko karty Pro, a resztę pulpitu zostawiają.
+- W panelu, w części „Zaawansowane”: przycisk „Przywróć fabryczny pulpit „Pompa”” (z potwierdzeniem słowem PRZYWRÓĆ).
+
 ## 1.4.1
 - Panel na telefonie: długie polecenia (filtr ebusd) nie rozpychają ekranu; przy marce w użyciu przycisk „W użyciu · zainstaluj ponownie”.
 

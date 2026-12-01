@@ -108,6 +108,11 @@ a{color:var(--ak)}
     <h2>Dziennik</h2>
     <div class="log" id="log"></div>
     <div class="rz"><button id="bOdin">Odinstaluj „Pompa w HA”</button></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--mut)">Zaawansowane</summary>
+      <p class="drobne" style="margin-top:8px">Pulpit „Pompa” możesz zmieniać po swojemu: dodatek zostawia Twoje zmiany i odświeża tylko karty Pro. Ten przycisk przywraca układ fabryczny i <b>kasuje Twoje zmiany na pulpicie „Pompa”</b> (inne pulpity zostają).</p>
+      <div class="rz"><button id="bFabr">Przywróć fabryczny pulpit „Pompa”</button></div>
+      <div id="wFabr"></div>
+    </details>
   </section>
 
   <p class="drobne">Pomoc tylko mailowo: <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="https://pompa.woleoze.pl" target="_blank" rel="noopener">pompa.woleoze.pl</a></p>
@@ -212,6 +217,12 @@ $('bModul').onclick = () => zajety($('bModul'), async () => {
   try { const x = await api('marka/uzyj', { id: null }); pokaz($('wMarki'), x.kroki.join('\n'), 'o'); }
   catch (e) { pokaz($('wMarki'), e.message, 'b'); }
   odswiezStan();
+});
+$('bFabr').onclick = () => zajety($('bFabr'), async () => {
+  const t = prompt('Twoje zmiany na pulpicie „Pompa” znikną. Wpisz PRZYWRÓĆ, żeby potwierdzić.');
+  if (t === null) return;
+  try { const x = await api('pulpit/fabryczny', { potwierdzam: t.trim().toUpperCase() }); pokaz($('wFabr'), x.kroki.join('\n'), 'o'); }
+  catch (e) { pokaz($('wFabr'), e.message, 'b'); }
 });
 $('bOdin').onclick = () => zajety($('bOdin'), async () => {
   if (!confirm('Usunąć pakiety, karty i pulpit „Pompa”? Kopia zostanie w folderze pompa_ha_kopia.')) return;

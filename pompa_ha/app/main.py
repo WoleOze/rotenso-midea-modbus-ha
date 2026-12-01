@@ -9,6 +9,7 @@ Zasady:
 - każda zmiana przechodzi przez check_config, a przy błędzie wraca kopia.
 """
 import base64
+import hashlib
 import concurrent.futures
 import datetime
 import http.server
@@ -30,7 +31,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-WERSJA = "1.4.1"
+WERSJA = "1.4.2"
 SERWER = os.environ.get("POMPA_SERWER", "https://rotenso-licencje.strefa-tradingu.workers.dev")
 PRO_JS = os.environ.get(
     "POMPA_PRO_JS",
@@ -479,7 +480,42 @@ def widoki(klucz):
     }
 
 
-def ustaw_lovelace(klucz):
+def _skrot(cfg):
+    return hashlib.sha256(json.dumps(cfg, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def _odswiez_nasze_karty(o, fabryczne):
+    """Podmienia tylko karty custom:rotenso-pro (świeży klucz, encje, taryfa); reszta pulpitu klienta zostaje."""
+    n = 0
+    if isinstance(o, dict):
+        if o.get("type") == "custom:rotenso-pro" and o.get("karta") in fabryczne:
+            nowa = fabryczne[o["karta"]]
+            for k in list(o):
+                if k not in nowa:
+                    del o[k]
+            o.update(nowa)
+            return 1
+        for v in o.values():
+            n += _odswiez_nasze_karty(v, fabryczne)
+    elif isinstance(o, list):
+        for v in o:
+            n += _odswiez_nasze_karty(v, fabryczne)
+    return n
+
+
+def _wyglada_fabrycznie(cfg):
+    """Dla instalacji sprzed 1.4.2 (brak zapisanego skrótu): czy pulpit ma nasz układ 3 widoków po 1 karcie."""
+    try:
+        w = cfg.get("views") or []
+        return [v.get("path") for v in w] == ["pompa", "koszty", "raport"] and all(
+            len(v.get("cards") or []) == 1 and (v["cards"][0].get("type") == "custom:rotenso-pro") for v in w)
+    except Exception:
+        return False
+
+
+def ustaw_lovelace(klucz, fabrycznie=False):
+    """Pulpit „Pompa”: nowy albo nietknięty → układ fabryczny; zmieniony przez klienta → zostaje,
+    odświeżamy tylko nasze karty. fabrycznie=True (przycisk w „Zaawansowane”) → układ fabryczny zawsze."""
     ws = WS()
     try:
         zasob = f"/local/rotenso/pro.js?v={WERSJA}-{int(time.time()) % 100000}"
@@ -493,7 +529,8 @@ def ustaw_lovelace(klucz):
         else:
             ws.wywolaj("lovelace/resources/create", res_type="module", url=zasob)
         pulpity = ws.wywolaj("lovelace/dashboards/list") or []
-        if not any(d.get("url_path") == PULPIT for d in pulpity):
+        nowy = not any(d.get("url_path") == PULPIT for d in pulpity)
+        if nowy:
             ws.wywolaj(
                 "lovelace/dashboards/create",
                 url_path=PULPIT,
@@ -503,7 +540,24 @@ def ustaw_lovelace(klucz):
                 require_admin=False,
                 mode="storage",
             )
-        ws.wywolaj("lovelace/config/save", url_path=PULPIT, config=widoki(klucz))
+        fabryka = widoki(klucz)
+        obecny = None
+        if not nowy and not fabrycznie:
+            try:
+                obecny = ws.wywolaj("lovelace/config", url_path=PULPIT)
+            except RuntimeError:
+                obecny = None
+        zapisany = stan.get("pulpit_skrot")
+        nietkniety = (obecny is None) or (_skrot(obecny) == zapisany if zapisany else _wyglada_fabrycznie(obecny))
+        if fabrycznie or nietkniety:
+            ws.wywolaj("lovelace/config/save", url_path=PULPIT, config=fabryka)
+            stan["pulpit_skrot"] = _skrot(fabryka)
+            zapisz_stan()
+            return "Pulpit „Pompa” w układzie fabrycznym" + (" (przywrócony na Twoje żądanie)" if fabrycznie else "") + "."
+        karty = {v["cards"][0]["karta"]: v["cards"][0] for v in fabryka["views"]}
+        n = _odswiez_nasze_karty(obecny, karty)
+        ws.wywolaj("lovelace/config/save", url_path=PULPIT, config=obecny)
+        return f"Pulpit „Pompa” zmieniony przez Ciebie: zostawiam Twój układ, odświeżyłem tylko karty Pro ({n})."
     finally:
         ws.zamknij()
 
@@ -643,8 +697,7 @@ def instaluj(klucz, tryb_lan_host=None):
         kopia.przywroc()
         raise
 
-    ustaw_lovelace(klucz)
-    krok("Pulpit „Pompa” i zasób kart gotowe.")
+    krok(ustaw_lovelace(klucz) + " Zasób kart gotowy.")
     stan.update({"klucz": klucz, "zainstalowano": datetime.datetime.now().isoformat(timespec="seconds"), "wersja_inst": WERSJA})
     if tryb_lan_host:
         stan["bramka_host"] = tryb_lan_host
@@ -1251,6 +1304,12 @@ class Obsluga(http.server.BaseHTTPRequestHandler):
         try:
             if akcja == "instaluj":
                 return self._odp(200, {"ok": True, "kroki": instaluj(dane.get("klucz") or stan.get("klucz"), dane.get("bramka"))})
+            if akcja == "pulpit/fabryczny":
+                if not stan.get("klucz"):
+                    raise Blad("Najpierw zainstaluj klucz.")
+                if dane.get("potwierdzam") != "PRZYWRÓĆ":
+                    raise Blad("Wpisz PRZYWRÓĆ, żeby potwierdzić.")
+                return self._odp(200, {"ok": True, "kroki": [ustaw_lovelace(stan["klucz"], fabrycznie=True)]})
             if akcja == "odinstaluj":
                 odinstaluj()
                 return self._odp(200, {"ok": True})
