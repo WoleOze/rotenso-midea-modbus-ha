@@ -19,7 +19,7 @@ const SERWER =
 const LINK_ZAKUP = 'https://buy.stripe.com/3cIeVd9SIgVa9rS6aL3Je03';
 const KONTAKT = 'mailto:pompa@woleoze.pl';
 const KARTY_OK = ['pompa', 'koszty', 'raport'];
-const CACHE_MS = 7 * 24 * 60 * 60 * 1000; // 7 dni
+const CACHE_MS = 30 * 24 * 60 * 60 * 1000; // 30 dni (praca bez serwera; zablokowany klucz – od razu komunikat)
 
 // Krótki, stabilny hash hosta (do identyfikatora instalacji).
 function hashHost(s) {
@@ -37,6 +37,20 @@ function instId(cfg) {
   let host = 'local';
   try { host = location.host || 'local'; } catch (e) { /* noop */ }
   return 'h.' + hashHost(host);
+}
+
+// Identyfikator modułu (od 3.12.2026): skrót adresu MAC urządzenia ESPHome, do którego należą encje pompa_modbus_*.
+// Licencja obejmuje jedną pompę: serwer przypisuje klucz do pierwszego modułu. Wysyłamy skrót, nie sam MAC.
+// Bramka LAN i inne marki nie mają takiego urządzenia → pusty (bez sprawdzania).
+function modId(hass) {
+  try {
+    if (!hass || !hass.entities || !hass.devices) return '';
+    const e = Object.keys(hass.entities).find((id) => id.indexOf('.pompa_modbus_') > 0 && hass.entities[id].device_id);
+    const d = e && hass.devices[hass.entities[e].device_id];
+    const c = d && (d.connections || []).find((x) => x && x[0] === 'mac');
+    if (!c) return '';
+    return 'm.' + hashHost('rotenso:' + String(c[1]).toLowerCase().replace(/[^0-9a-f]/g, ''));
+  } catch (e) { return ''; }
 }
 
 // Podmiana nazw elementów na wersję „-pro”, żeby nie kolidowały z kartą Start.
@@ -87,12 +101,15 @@ class RotensoPro extends HTMLElement {
     // 1) spróbuj z sieci; 2) w razie błędu – z cache (offline)
     const cacheKey = 'rotenso-pro-kod-' + karta;
     let kod = null;
+    // hass przychodzi chwilę po setConfig: czekamy do 5 s, żeby rozpoznać moduł
+    for (let i = 0; i < 25 && !this._hass; i++) await new Promise((r) => setTimeout(r, 200));
     try {
-      const url = SERWER + '/v1/karta/' + karta + '.js?klucz=' + encodeURIComponent(klucz) + '&inst=' + encodeURIComponent(instId(this._config));
+      const url = SERWER + '/v1/karta/' + karta + '.js?klucz=' + encodeURIComponent(klucz) + '&inst=' + encodeURIComponent(instId(this._config)) + '&mod=' + encodeURIComponent(modId(this._hass));
       const r = await fetch(url, { method: 'GET' });
       if (r.status === 403) {
         let info = {};
         try { info = await r.json(); } catch (e) { /* noop */ }
+        try { localStorage.removeItem(cacheKey); } catch (e) { /* noop */ }
         return this._bladLicencji(info);
       }
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -129,6 +146,7 @@ class RotensoPro extends HTMLElement {
     const st = info && info.status;
     if (st === 'wycofany') return this._blad('Licencja wycofana', 'Ta licencja została wycofana (np. po zwrocie płatności).');
     if (st === 'czeka') return this._blad('Klucz zadziała później', (info.blad ? 'Ten ' + String(info.blad).replace(/[<>&]/g, '') : 'Ten klucz jeszcze nie działa') + '. Przy zakupie wybrałeś wykonanie po 14 dniach od zakupu.');
+    if (st === 'inny_modul') return this._blad('Klucz przypisany do innego modułu', 'Licencja Pro obejmuje jedną pompę, a ten klucz działa już z innym modułem. Wymieniłeś moduł? Napisz na pompa@woleoze.pl, przepniemy klucz.');
     if (st === 'limit_instalacji') return this._blad('Za dużo instalacji', 'Ten klucz działa już na 3 instalacjach Home Assistant. Napisz na pompa@woleoze.pl, odblokujemy.');
     if (st === 'zablokowany_naduzycie') return this._blad('Klucz zablokowany', 'Ten klucz działa na zbyt wielu instalacjach. Napisz do nas, pomożemy.');
     return this._blad('Klucz nieważny', 'Nie rozpoznaję tego klucza. Sprawdź, czy wpisany jest dokładnie tak jak w mailu.');

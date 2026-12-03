@@ -1,5 +1,9 @@
 # Zmiany
 
+## 1.5.0
+- Klucz Pro przypisuje się do pierwszego modułu, z którym go użyjesz (licencja obejmuje jedną pompę). Wymiana modułu: napisz na pompa@woleoze.pl, przepniemy klucz.
+- Karty Pro działają z kopii w przeglądarce do 30 dni, gdy serwer licencji nie odpowiada (było 7).
+
 ## 1.4.2
 - Twoje zmiany na pulpicie „Pompa” zostają: „Zainstaluj ponownie” i zmiana ustawień odświeżają tylko karty Pro, a resztę pulpitu zostawiają.
 - W panelu, w części „Zaawansowane”: przycisk „Przywróć fabryczny pulpit „Pompa”” (z potwierdzeniem słowem PRZYWRÓĆ).
