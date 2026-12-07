@@ -31,13 +31,32 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-WERSJA = "1.5.0"
+WERSJA = "1.5.1"
 SERWER = os.environ.get("POMPA_SERWER", "https://rotenso-licencje.strefa-tradingu.workers.dev")
 PRO_JS = os.environ.get(
     "POMPA_PRO_JS",
     "https://raw.githubusercontent.com/WoleOze/rotenso-midea-modbus-ha/main/homeassistant/www/rotenso/pro.js",
 )
-TOKEN = os.environ.get("SUPERVISOR_TOKEN") or os.environ.get("HA_TOKEN", "")
+def _czytaj_token():
+    """Token Supervisora: zmienna środowiskowa albo plik s6-overlay (v3: /run/s6/…, v2: /var/run/s6/…).
+    W obrazach z s6-overlay v3 program uruchomiony przez CMD nie dostaje zmiennych od Supervisora,
+    a token leży tylko w pliku (zgłoszenie klienta 7.12.2026, HA OS na Proxmoksie)."""
+    t = os.environ.get("SUPERVISOR_TOKEN") or os.environ.get("HASSIO_TOKEN") or os.environ.get("HA_TOKEN", "")
+    if t:
+        return t.strip()
+    for d in ("/run/s6/container_environment", "/var/run/s6/container_environment"):
+        for n in ("SUPERVISOR_TOKEN", "HASSIO_TOKEN"):
+            try:
+                with open(os.path.join(d, n), encoding="utf-8") as f:
+                    t = f.read().strip()
+                if t:
+                    return t
+            except OSError:
+                pass
+    return ""
+
+
+TOKEN = _czytaj_token()
 HA_API = os.environ.get("HA_API", "http://supervisor/core/api")
 HA_WS = os.environ.get("HA_WS", "ws://supervisor/core/websocket")
 SUP_API = os.environ.get("SUP_API", "http://supervisor")
@@ -597,7 +616,7 @@ def instaluj(klucz, tryb_lan_host=None):
     if not RE_KLUCZ.match(klucz):
         raise Blad("To nie wygląda na klucz. Skopiuj go z maila w całości: RPRO-XXXX-XXXX-XXXX-XXXX.")
     if not TOKEN:
-        raise Blad("Brak tokenu Home Assistant (dodatek musi mieć włączony dostęp do API).")
+        raise Blad("Brak tokenu Home Assistant. Zrestartuj dodatek „Pompa w HA” (Ustawienia → Dodatki → Pompa w HA → Uruchom ponownie). Jeśli nie pomoże, kliknij „Wyślij raport” i odpisz na maila.")
     kroki = []
 
     def krok(t):
@@ -1367,7 +1386,7 @@ def main():
     global stan
     stan = wczytaj_stan()
     zapisz_stan()
-    log(f"Start dodatku Pompa w HA {WERSJA}.")
+    log(f"Start dodatku Pompa w HA {WERSJA}. Dostęp do API Home Assistant: {'jest' if TOKEN else 'BRAK tokenu'}.")
     threading.Thread(target=petla_poprawek, daemon=True).start()
     http.server.ThreadingHTTPServer(("0.0.0.0", PORT), Obsluga).serve_forever()
 

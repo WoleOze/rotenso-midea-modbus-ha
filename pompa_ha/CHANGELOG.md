@@ -1,5 +1,8 @@
 # Zmiany
 
+## 1.5.1
+- Poprawka: na części instalacji (m.in. Home Assistant OS na Proxmoksie) instalator pisał „Brak tokenu Home Assistant”. Dodatek czyta teraz token także z pliku środowiska kontenera.
+
 ## 1.5.0
 - Klucz Pro przypisuje się do pierwszego modułu, z którym go użyjesz (licencja obejmuje jedną pompę). Wymiana modułu: napisz na pompa@woleoze.pl, przepniemy klucz.
 - Karty Pro działają z kopii w przeglądarce do 30 dni, gdy serwer licencji nie odpowiada (było 7).
