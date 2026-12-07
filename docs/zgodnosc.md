@@ -63,7 +63,8 @@ Rotenso Mirai, Versu, Revio, Imoto, Ukura i klimatyzatory Midea (później Elis,
 
 ## ❌ Nie pasuje (inna platforma)
 
-- **Rotenso Airmi**, **Kaisai KHX R290**: inne mapy rejestrów.
+- **Rotenso Airmi**: inna mapa rejestrów.
+- **Kaisai KHX i KHY R290**: platforma PHNIX (płyta PC4003-G, kod płyty 82400644 na ekranie „Informacje”; KHY potwierdzony zdjęciami klienta 7.12.2026). Program w planie, szukamy testera.
 - **Thermatec** (PREMIUM to płyta PHNIX, PLUS to Solareast): inna platforma.
 - **Kospel** HPMI2/HPMO2, **Hewalex** PCCO MONO, **Galmet Airmax3**, **Viessmann Vitocal 100-A**, **Immergas Magis Pro V2 / Combo V2** (jednostka Samsung).
 
