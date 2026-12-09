@@ -31,7 +31,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-WERSJA = "1.5.2"
+WERSJA = "1.5.3"
 SERWER = os.environ.get("POMPA_SERWER", "https://rotenso-licencje.strefa-tradingu.workers.dev")
 PRO_JS = os.environ.get(
     "POMPA_PRO_JS",
@@ -1008,6 +1008,8 @@ def diagnostyka():
                 ok("Dane z integracji: " + str((zr or {}).get("state") or MARKI[marka["id"]][1]) + ".")
         elif online and online.get("state") != "on" and not stan.get("bramka_host"):
             zle("Moduł jest offline.", "Sprawdź zasilanie modułu i Wi-Fi (sieć „pompa-setup” oznacza, że moduł nie zna twojej sieci).")
+        elif online and online.get("state") != "on":
+            zle("Bramka LAN nie podaje bieżących danych z pompy (temperatury, sprężarka).", RADA_BRAMKA)
         else:
             ok("Moduł połączony z Home Assistant.")
         plat = platforma()
@@ -1023,6 +1025,9 @@ def diagnostyka():
                 ok(f"Pompa odpowiada ({len(liczbowe) - len(martwe)} z {len(liczbowe)} encji ma wartość; puste = marka ich nie podaje).")
         elif liczbowe and len(martwe) / len(liczbowe) > 0.7:
             zle(f"Brak odczytów z pompy ({len(martwe)} z {len(liczbowe)} encji bez wartości).", PLATFORMY[plat][1])
+        elif str((nasze.get("sensor.pompa_modbus_t4_temperatura_zewnetrzna") or {}).get("state")) in NIEDOSTEPNE:
+            zle(f"Pompa odpowiada tylko częściowo ({len(liczbowe) - len(martwe)} z {len(liczbowe)} odczytów): brak bieżących danych.",
+                RADA_BRAMKA if stan.get("bramka_host") else PLATFORMY[plat][1])
         else:
             ok(f"Pompa odpowiada ({len(liczbowe) - len(martwe)} z {len(liczbowe)} odczytów ma wartość).")
         if stan.get("klucz") and not marka and not any(e.startswith("number.pompa_modbus_") for e in nasze):
@@ -1181,7 +1186,7 @@ def modbus_tcp_odczyt(host, rejestr=0, ile=1, unit=1, timeout=1.5):
         b = s.recv(260)
     if len(b) >= 2 and b[:2] != b"\x50\x50":
         return ("bramka odpowiada, ale nie ramką Modbus TCP: włącz w bramce tryb „Modbus TCP ↔ RTU”, "
-                "wyłącz pakiet serca (Custom Heartbeat), pakiet rejestracyjny i odpytywanie przez bramkę (Modbus Polling)")
+                "wyłącz UART AutoFrame, pakiet serca (Custom Heartbeat), pakiet rejestracyjny i odpytywanie przez bramkę (Modbus Polling)")
     if len(b) >= 9 and b[7] == 3 and len(b) >= 9 + b[8]:
         return [struct.unpack(">H", b[9 + 2 * i: 11 + 2 * i])[0] for i in range(b[8] // 2)]
     if len(b) >= 9 and b[7] == 0x83:
@@ -1213,6 +1218,9 @@ def rozpoznaj_daikin(host):
     if st not in (0, 1, 2) or not (pod == 32766 or pod <= 99) or not all(c.isdigit() or c.isupper() or c in "- " for c in znaki):
         return None
     return "daikin-a4" if modbus_tcp(host, 1, 0, 3) else "daikin-ekrhh"
+
+
+RADA_BRAMKA = ("Bramka LAN (USR-DR404): wyłącz UART AutoFrame (albo długość ramki co najmniej 256), Custom Heartbeat, pakiet rejestracyjny i Modbus Polling; zostaw Modbus TCP ↔ RTU, TCP Server 502, 9600 8N1. Wyłącz w HA własną, starą konfigurację Modbus pompy (dwa programy naraz na jednej bramce się zderzają). Potem restart HA.")
 
 
 def szukaj_bramki():

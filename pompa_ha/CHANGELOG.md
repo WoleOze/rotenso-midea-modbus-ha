@@ -1,5 +1,8 @@
 # Zmiany
 
+## 1.5.3
+- Diagnostyka z bramką LAN: gdy bramka podaje tylko część danych (bez temperatur i sprężarki), raport pokazuje problem i mówi, co ustawić w bramce (m.in. wyłączyć UART AutoFrame, który tnie dłuższe odpowiedzi pompy). Wcześniej raport był wtedy cały zielony.
+
 ## 1.5.2
 - Poprawka: „Szukaj bramki LAN” nie kończy się już błędem „unpack requires a buffer”, gdy bramka odpowiada czymś innym niż Modbus TCP. Zamiast tego podpowiada, co przestawić w bramce (tryb Modbus TCP ↔ RTU, wyłączony pakiet serca i odpytywanie przez bramkę).
 
