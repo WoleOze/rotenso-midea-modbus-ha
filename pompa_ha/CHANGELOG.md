@@ -1,5 +1,9 @@
 # Zmiany
 
+## 1.6.0
+- Dodatek sam sprawdza co godzinę, czy na serwerze są nowe pakiety Pro. Gdy są, dostajesz powiadomienie w Home Assistant, a w panelu przycisk „Zaktualizuj teraz” (ustawienia i zmiany na pulpicie zostają).
+- Bramka LAN: pakiet czyta pompę małymi porcjami, więc bieżące dane (temperatury, sprężarka) działają też z bramkami ustawionymi fabrycznie (UART AutoFrame).
+
 ## 1.5.3
 - Diagnostyka z bramką LAN: gdy bramka podaje tylko część danych (bez temperatur i sprężarki), raport pokazuje problem i mówi, co ustawić w bramce (m.in. wyłączyć UART AutoFrame, który tnie dłuższe odpowiedzi pompy). Wcześniej raport był wtedy cały zielony.
 

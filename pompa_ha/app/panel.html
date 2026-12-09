@@ -54,6 +54,7 @@ a{color:var(--ak)}
     <h2>1. Klucz i instalacja</h2>
     <p>Wklej klucz z maila po zakupie. Dodatek sam zapisze pakiety, karty i pulpit „Pompa”, sprawdzi konfigurację i zrestartuje Home Assistant.</p>
     <input type="text" id="klucz" aria-label="Klucz Pro z maila" placeholder="RPRO-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+    <p id="nowe" hidden style="background:#ffb02022;border:1px solid #ffb020;border-radius:8px;padding:10px 12px"><b>Jest nowa wersja pakietów Pro.</b> Kliknij „Zaktualizuj teraz”. Twoje ustawienia i zmiany na pulpicie zostają, Home Assistant zrestartuje się sam.</p>
     <div class="rz">
       <button class="g" id="bInst">Zainstaluj</button>
     </div>
@@ -135,7 +136,8 @@ async function odswiezStan() {
       (s.zainstalowano ? ' · zainstalowano ' + s.zainstalowano.replace('T', ' ') : '') + (s.bramka_host ? ' · bramka LAN ' + s.bramka_host : '') +
       (s.marka_opis ? ' · pompa: ' + s.marka_opis : '');
     $('bModul').hidden = !s.marka;
-    $('bInst').textContent = s.klucz ? 'Zainstaluj ponownie' : 'Zainstaluj';
+    $('bInst').textContent = s.pakiety_nowe ? 'Zaktualizuj teraz' : (s.klucz ? 'Zainstaluj ponownie' : 'Zainstaluj');
+    $('nowe').hidden = !s.pakiety_nowe;
     $('auto').checked = !!s.auto_poprawki;
     $('log').textContent = (s.dziennik || []).slice().reverse().join('\n');
   } catch (e) { $('naglowek').textContent = 'Błąd: ' + e.message; }

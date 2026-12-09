@@ -31,7 +31,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-WERSJA = "1.5.3"
+WERSJA = "1.6.0"
 SERWER = os.environ.get("POMPA_SERWER", "https://rotenso-licencje.strefa-tradingu.workers.dev")
 PRO_JS = os.environ.get(
     "POMPA_PRO_JS",
@@ -590,6 +590,30 @@ def stan_klucza(klucz):
     return (odp or {}).get("status") if st in (200, 404) else None
 
 
+def wersja_pakietow_serwera(klucz):
+    st, odp = serwer("GET", "/v1/stan?" + q(klucz=klucz))
+    return (odp or {}).get("pakiety") if st == 200 else None
+
+
+def sprawdz_nowe_pakiety():
+    """Nowa wersja pakietów na serwerze → znacznik w panelu i jedno powiadomienie w HA na wersję."""
+    if not stan.get("klucz") or not stan.get("zainstalowano"):
+        return
+    w = wersja_pakietow_serwera(stan["klucz"])
+    if not w or w == stan.get("pakiety_wersja"):
+        if stan.pop("pakiety_nowe", None):
+            zapisz_stan()
+        return
+    stan["pakiety_nowe"] = w
+    if stan.get("pakiety_powiadomiono") != w:
+        powiadom("Pompa w HA: jest nowa wersja",
+                 "Są poprawki pakietów Pro. Otwórz Ustawienia → Dodatki → Pompa w HA → „Otwórz interfejs” i kliknij "
+                 "„Zaktualizuj teraz”. Twoje ustawienia i zmiany na pulpicie zostają, Home Assistant zrestartuje się sam.")
+        stan["pakiety_powiadomiono"] = w
+        log("Nowa wersja pakietów na serwerze – czeka na „Zaktualizuj teraz”.")
+    zapisz_stan()
+
+
 def pobierz_pakiety(klucz):
     st, zipb = serwer("GET", "/v1/pakiety?" + q(klucz=klucz), surowe=True, timeout=60)
     if st != 200:
@@ -718,6 +742,8 @@ def instaluj(klucz, tryb_lan_host=None):
 
     krok(ustaw_lovelace(klucz) + " Zasób kart gotowy.")
     stan.update({"klucz": klucz, "zainstalowano": datetime.datetime.now().isoformat(timespec="seconds"), "wersja_inst": WERSJA})
+    stan["pakiety_wersja"] = wersja_pakietow_serwera(klucz) or stan.get("pakiety_wersja")
+    stan.pop("pakiety_nowe", None)
     if tryb_lan_host:
         stan["bramka_host"] = tryb_lan_host
         stan.pop("marka", None)
@@ -1135,8 +1161,13 @@ def zastosuj_poprawke(p):
 
 
 def petla_poprawek():
-    time.sleep(300)
+    time.sleep(90)
     while True:
+        try:
+            with blokada:
+                sprawdz_nowe_pakiety()
+        except Exception as e:
+            print("[pompa] nowe pakiety:", e, flush=True)
         try:
             if stan.get("auto_poprawki") and stan.get("klucz"):
                 with blokada:
@@ -1268,6 +1299,7 @@ def stan_publiczny():
         "auto_poprawki": stan.get("auto_poprawki"),
         "ostatnia_poprawka": stan.get("ostatnia_poprawka"),
         "bramka_host": stan.get("bramka_host"),
+        "pakiety_nowe": bool(stan.get("pakiety_nowe")),
         "marka": (stan.get("marka") or {}).get("id"),
         "marka_opis": MARKI[stan["marka"]["id"]][1] if (stan.get("marka") or {}).get("id") in MARKI else None,
         "dziennik": stan.get("dziennik", [])[-25:],
