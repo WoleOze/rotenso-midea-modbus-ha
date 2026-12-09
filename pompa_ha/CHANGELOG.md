@@ -1,5 +1,8 @@
 # Zmiany
 
+## 1.5.2
+- Poprawka: „Szukaj bramki LAN” nie kończy się już błędem „unpack requires a buffer”, gdy bramka odpowiada czymś innym niż Modbus TCP. Zamiast tego podpowiada, co przestawić w bramce (tryb Modbus TCP ↔ RTU, wyłączony pakiet serca i odpytywanie przez bramkę).
+
 ## 1.5.1
 - Poprawka: na części instalacji (m.in. Home Assistant OS na Proxmoksie) instalator pisał „Brak tokenu Home Assistant”. Dodatek czyta teraz token także z pliku środowiska kontenera.
 

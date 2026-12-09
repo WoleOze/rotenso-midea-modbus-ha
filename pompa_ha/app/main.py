@@ -31,7 +31,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-WERSJA = "1.5.1"
+WERSJA = "1.5.2"
 SERWER = os.environ.get("POMPA_SERWER", "https://rotenso-licencje.strefa-tradingu.workers.dev")
 PRO_JS = os.environ.get(
     "POMPA_PRO_JS",
@@ -1179,7 +1179,10 @@ def modbus_tcp_odczyt(host, rejestr=0, ile=1, unit=1, timeout=1.5):
         s.settimeout(timeout)
         s.sendall(struct.pack(">HHHBBHH", 0x5050, 0, 6, unit, 3, rejestr, ile))
         b = s.recv(260)
-    if len(b) >= 9 and b[7] == 3:
+    if len(b) >= 2 and b[:2] != b"\x50\x50":
+        return ("bramka odpowiada, ale nie ramką Modbus TCP: włącz w bramce tryb „Modbus TCP ↔ RTU”, "
+                "wyłącz pakiet serca (Custom Heartbeat), pakiet rejestracyjny i odpytywanie przez bramkę (Modbus Polling)")
+    if len(b) >= 9 and b[7] == 3 and len(b) >= 9 + b[8]:
         return [struct.unpack(">H", b[9 + 2 * i: 11 + 2 * i])[0] for i in range(b[8] // 2)]
     if len(b) >= 9 and b[7] == 0x83:
         return f"wyjątek {b[8]}"
@@ -1232,9 +1235,12 @@ def szukaj_bramki():
         try:
             r = modbus_tcp_odczyt(h, 0, 10)
             pompa = isinstance(r, list)
-        except OSError as e:
+        except (OSError, struct.error) as e:
             r, pompa = f"błąd: {e}", False
-        daikin = rozpoznaj_daikin(h)
+        try:
+            daikin = rozpoznaj_daikin(h)
+        except (OSError, struct.error):
+            daikin = None
         wynik.append({"host": h, "pompa_odpowiada": pompa or bool(daikin), "odczyt": r if pompa else str(r),
                       "daikin": daikin, "daikin_opis": MARKI[daikin][1] if daikin else None})
     log(f"Szukanie bramki: sieci {sieci}, port 502 otwarty na {len(kand)} adresach.")
