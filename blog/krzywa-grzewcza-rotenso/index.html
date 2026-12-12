@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/krzywa-grzewcza-rotenso/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/krzywa-grzewcza-rotenso/">
+<meta property="og:title" content="Krzywa grzewcza Rotenso Aquami: jak ustawić i czego nie robi fabryka">
+<meta property="og:description" content="Krzywa grzewcza Rotenso Aquami krok po kroku: fabryczne 35°C przy −5°C, granica −15°C, dwie strefy i podgląd wody, którą liczy pompa.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-rotenso.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-rotenso.jpg">
+<title>Krzywa grzewcza Rotenso Aquami: jak ustawić (2026) – Pompa w HA</title>
+<meta name="description" content="Krzywa grzewcza Rotenso Aquami krok po kroku: fabryczne 35°C przy −5°C, granica −15°C, dwie strefy i podgląd wody, którą liczy pompa.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Krzywa grzewcza Rotenso Aquami: jak ustawić (2026)","description":"Krzywa grzewcza Rotenso Aquami krok po kroku: fabryczne 35°C przy −5°C, granica −15°C, dwie strefy i podgląd wody, którą liczy pompa.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/krzywa-grzewcza-rotenso/","image":"https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-rotenso.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jaka jest fabryczna krzywa grzewcza w Rotenso Aquami?", "acceptedAnswer": {"@type": "Answer", "text": "Krzywa 9 z punktami 35°C wody przy −5°C na dworze i 28°C przy +7°C. Poniżej −5°C woda zostaje na 35°C, powyżej +7°C na 28°C."}}, {"@type": "Question", "name": "Gdzie zobaczyć, jaką temperaturę wody liczy krzywa?", "acceptedAnswer": {"@type": "Answer", "text": "W MENU › PARAMETR OPERACJI, strona 4/9, wiersz KRZYW. TEMP. KLIM. TIS' C1 (strefa 1) i TIS2' C2 (strefa 2)."}}, {"@type": "Question", "name": "Czy Aquami grzeje poniżej −15°C?", "acceptedAnswer": {"@type": "Answer", "text": "Fabrycznie T4HMIN, czyli minimalna temperatura otoczenia dla grzania, to −15°C. Zakres ustawienia to od −25°C do 30°C. Zmianę tego parametru zostaw instalatorowi."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Krzywa grzewcza Rotenso: jak ustawić ją w Aquami i co jest źle z fabryki</h1>
+    <p class="meta">12 grudnia 2026 · 5 min czytania</p>
+    <p class="lead">Pompa <b>Rotenso Aquami</b> (monobloki AQM60X1–AQM160X3) wychodzi z fabryki z krzywą grzewczą ustawioną na <b>35°C wody przy −5°C</b> i <b>28°C przy +7°C</b> na dworze. Dla wielu domów w Polsce to za mało przy mrozie. W tym wpisie: co dokładnie jest ustawione fabrycznie według instrukcji Rotenso, które trzy parametry sprawdzić najpierw i jak zobaczyć na sterowniku, jaką temperaturę wody pompa właśnie wyliczyła z krzywej.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>Fabrycznie krzywa 9 to prosta od 35°C przy −5°C do 28°C przy +7°C (parametry 3.8–3.11).</li>
+      <li>Poniżej −5°C woda już nie rośnie. Przy −15°C pompa daje te same 35°C co przy −5°C.</li>
+      <li>T4HMIN fabrycznie −15°C: to najniższa temperatura na dworze, przy której pompa grzeje dom. Sprawdź ją, jeśli u Ciebie bywa zimniej.</li>
+      <li>Wyliczoną wodę widać w MENU › PARAMETR OPERACJI, na stronie 4/9: KRZYW. TEMP. KLIM. TIS' C1.</li>
+      <li>Przy dwóch strefach strefa 2 dostaje temperaturę T1S2 liczoną z krzywej. Fabrycznie strefa 1 to grzejniki, strefa 2 to podłogówka.</li>
+    </ul></div>
+
+    <h2>Krzywa grzewcza Rotenso: jaki sterownik ma Aquami</h2>
+    <p>Aquami to monoblok na płycie Midea M-Thermal. Na ścianie wisi sterownik przewodowy Rotenso Reni, czyli Midea KJRH-120. Dlatego menu i nazwy parametrów są takie same jak w pompach Midea i ich bliźniakach.</p>
+    <p>Jak krok po kroku wybrać numer krzywej (1–9), jak działają gotowe krzywe 1–8 i tryb EKO, opisaliśmy w artykule <a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza Midea i Rotenso</a>. Tutaj skupiamy się na tym, co jest ustawione w Aquami po wyjęciu z pudełka i co z tym zrobić.</p>
+    <p>Rotenso Windmi i Heatmi to inne serie. Ten wpis opisuje Aquami.</p>
+
+    <h2>Fabryczna krzywa grzewcza Rotenso Aquami</h2>
+    <p>Wartości z tabeli parametrów serwisowych w instrukcji montażu i obsługi Aquami (menu DLA SERWISANTA › 3. KONF. TRYB GRZANIA):</p>
+    <table><tr><th>Nr</th><th>Parametr</th><th>Co robi</th><th>Fabrycznie</th><th>Zakres</th></tr>
+      <tr><td>3.2</td><td>t_T4_FRESH_H</td><td>co ile pompa przelicza wodę z krzywej</td><td>0,5 h w tabeli</td><td>0,5–6 h</td></tr>
+      <tr><td>3.3</td><td>T4HMAX</td><td>powyżej tej temperatury na dworze pompa nie grzeje domu</td><td>25°C</td><td>20–35°C</td></tr>
+      <tr><td>3.4</td><td>T4HMIN</td><td>najniższa temperatura na dworze dla grzania pompą</td><td>−15°C</td><td>−25–30°C</td></tr>
+      <tr><td>3.5</td><td>dT1SH</td><td>o ile woda musi spaść poniżej zadanej, żeby pompa ruszyła</td><td>5°C</td><td>2–20°C</td></tr>
+      <tr><td>3.8</td><td>T1SetH1</td><td>woda w punkcie „mróz”</td><td>35°C</td><td>25–65°C</td></tr>
+      <tr><td>3.9</td><td>T1SetH2</td><td>woda w punkcie „cieplej”</td><td>28°C</td><td>25–60°C</td></tr>
+      <tr><td>3.10</td><td>T4H1</td><td>temperatura na dworze dla punktu „mróz”</td><td>−5°C</td><td>−25–35°C</td></tr>
+      <tr><td>3.11</td><td>T4H2</td><td>temperatura na dworze dla punktu „cieplej”</td><td>7°C</td><td>−25–35°C</td></tr>
+      <tr><td>3.12</td><td>EMISJA GRZ. STREFY1</td><td>typ ogrzewania w strefie 1</td><td>grzejnik</td><td>klimakonwektor / grzejnik / podłogówka</td></tr>
+      <tr><td>3.13</td><td>EMISJA GRZ. STREFY2</td><td>typ ogrzewania w strefie 2</td><td>podłogówka</td><td>jw.</td></tr>
+    </table>
+    <p>Przy t_T4_FRESH_H tabela podaje 0,5 h, a przykładowy ekran w tej samej instrukcji pokazuje 2 godz. Sprawdź, co masz na swoim sterowniku.</p>
+
+    <h2>Trzy rzeczy do sprawdzenia najpierw</h2>
+    <h3>1. Punkt „mróz” ustawiony na −5°C</h3>
+    <p>Prosta krzywej kończy się na T4H1. Poniżej tej temperatury woda zostaje na poziomie T1SetH1. Przy fabrycznym −5°C pompa daje 35°C wody zarówno przy −5°C, jak i przy −15°C.</p>
+    <p>Projektowa temperatura zewnętrzna w Polsce to od −16°C do −24°C, zależnie od strefy (<a href="/blog/projektowa-temperatura-zewnetrzna/">sprawdź swoją</a>). Jeśli przy mrozie w domu robi się chłodno, przesuń T4H1 na tę wartość i podnieś T1SetH1 tak, żeby przy niej dom się dogrzewał.</p>
+    <h3>2. T4HMIN −15°C</h3>
+    <p>Instrukcja opisuje T4HMIN jako minimalną temperaturę otoczenia dla trybu grzania. Jeśli u Ciebie zimą bywa −18°C, zobacz, co wtedy robi pompa i czy grzanie przejmuje grzałka. O tym, kiedy włącza się grzałka i ile kosztuje, piszemy w artykule <a href="/blog/grzalka-w-pompie-ciepla/">Grzałka w pompie ciepła</a>.</p>
+    <h3>3. Typ ogrzewania w strefach</h3>
+    <p>Fabrycznie strefa 1 to grzejniki, a strefa 2 podłogówka. Jeśli masz tylko podłogówkę na jednej strefie, sprawdź z instalatorem, czy EMISJA GRZ. STREFY1 odpowiada temu, co jest w domu. Od tego zależy, który komplet krzywych 1–8 pokazuje sterownik (niska albo wysoka temperatura). Różnice między podłogówką a grzejnikami opisujemy w artykule <a href="/blog/krzywa-grzewcza-podlogowka-grzejniki/">Krzywa grzewcza dla podłogówki i grzejników</a>.</p>
+
+    <h2>Jak sprawdzić, jaką wodę pompa wyliczyła z krzywej</h2>
+    <p>Nie trzeba liczyć z wykresu. Sterownik pokazuje wynik krzywej na żywo:</p>
+    <ul>
+      <li>Na ekranie głównym naciśnij MENU i wybierz PARAMETR OPERACJI.</li>
+      <li>Przewiń do strony 4/9.</li>
+      <li>Wiersz <b>KRZYW. TEMP. KLIM. TIS' C1</b> to temperatura wody wyliczona z krzywej dla strefy 1, a <b>TIS2' C2</b> dla strefy 2.</li>
+      <li>Na stronie 3/9 masz <b>TEMP. WODY WYCH. T1</b>, czyli wodę, która faktycznie wychodzi z pompy.</li>
+    </ul>
+    <p>Porównaj obie liczby w mroźny poranek. Jeśli T1 długo nie dochodzi do wyliczonej, pompa nie nadąża. Jeśli dochodzi, a w domu jest chłodno, za niska jest sama krzywa.</p>
+
+    <div class="wskrocie"><b>Zamiast zaglądać do menu co rano</b>
+      <p>Sterownik pokaże Ci jedną liczbę naraz, w menu na stronie 4/9. Moduł <b>Pompa w HA</b> podłączasz do sterownika Aquami dwiema żyłami (zaciski H1/H2). W Home Assistant widzisz wtedy na jednym wykresie wodę wyliczoną z krzywej, wodę faktyczną, temperaturę na dworze, starty sprężarki i COP, bez chmury producenta.</p>
+      <p>Dzięki temu po jednej mroźnej nocy wiesz, czy za niska jest krzywa, czy pompa nie nadąża. Bez zgadywania i bez czekania tygodnia.</p>
+      <p><b>Start kosztuje 0 zł</b> (odczyty i panel). Pro z kosztami w zł, raportem i alarmami: 149 zł. Gotowy zestaw z modułem: od 499 zł.</p>
+      <p><a href="/?src=blog-krzywa-rotenso#start">Zobacz, co pokaże Twoja pompa →</a></p>
+    </div>
+
+    <h2>Dwie strefy w Aquami</h2>
+    <p>Gdy instalator ustawi PODW. STREF. (menu 5. KONF. TYPU TEMP.), strefa 1 ma zadaną T1S, a strefa 2 T1S2. Instrukcja mówi, że T1S2 jest obliczana na podstawie krzywych grzewczych. Typowy układ to grzejniki na wyższej wodzie w strefie 1 i podłogówka na niższej w strefie 2.</p>
+    <p>Przy dwóch strefach każda ma własną krzywą w menu pogodowym (wiersze STREFA1 i STREFA2). Ustaw najpierw strefę, która potrzebuje cieplejszej wody, bo ona decyduje o pracy sprężarki.</p>
+
+    <h2>Jak ustawić krzywą grzewczą Rotenso krok po kroku</h2>
+    <ul>
+      <li>Zrób zdjęcie każdej strony menu 3. KONF. TRYB GRZANIA, zanim cokolwiek zmienisz.</li>
+      <li>Zmieniaj jeden parametr naraz, po 1–2°C.</li>
+      <li>Za zimno tylko przy mrozie: podnieś T1SetH1 albo obniż T4H1.</li>
+      <li>Za ciepło w łagodne dni: obniż T1SetH2.</li>
+      <li>Po każdej zmianie odczekaj co najmniej dobę.</li>
+    </ul>
+    <p>Menu DLA SERWISANTA jest dla instalatora. Instrukcja Aquami podaje do niego hasło 234. Po wyjściu z tego menu sterownik wyłącza jednostkę, więc na ekranie głównym włącz ponownie grzanie i ciepłą wodę klawiszem ON/OFF.</p>
+    <p>Punkty do krzywej 9 policzysz w <a href="/kalkulator-krzywej-grzewczej/">darmowym kalkulatorze krzywej grzewczej</a>. Ogólne zasady korekty: <a href="/blog/korekta-krzywej-grzewczej/">jak poprawić krzywą grzewczą</a>.</p>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Jaka jest fabryczna krzywa grzewcza w Rotenso Aquami?</h3><p>Krzywa 9 z punktami 35°C wody przy −5°C na dworze i 28°C przy +7°C. Poniżej −5°C woda zostaje na 35°C, powyżej +7°C na 28°C.</p>
+    <h3>Gdzie zobaczyć, jaką temperaturę wody liczy krzywa?</h3><p>W MENU › PARAMETR OPERACJI, strona 4/9, wiersz KRZYW. TEMP. KLIM. TIS' C1 (strefa 1) i TIS2' C2 (strefa 2).</p>
+    <h3>Czy Aquami grzeje poniżej −15°C?</h3><p>Fabrycznie T4HMIN, czyli minimalna temperatura otoczenia dla grzania, to −15°C. Zakres ustawienia to od −25°C do 30°C. Zmianę tego parametru zostaw instalatorowi.</p>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Instrukcja instalacji i użytkowania Rotenso Aquami (AQM60X1–AQM160X3), wersja polska: rozdz. 10.5.3 (KONF. TRYB GRZANIA), 10.5.5 (KONF. TYPU TEMP.), tabela parametrów serwisowych z wartościami domyślnymi i zakresami, rozdz. PARAMETR OPERACJI (strony 3/9 i 4/9), hasło menu DLA SERWISANTA.</li>
+      <li>Instrukcja obsługi sterownika przewodowego Rotenso Reni (Midea KJRH-120H): funkcja pogodowa, krzywe 1–9, wyjście z menu serwisanta.</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza Midea i Rotenso: krzywe 1–8, 9 i EKO</a></li><li><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami w Home Assistant</a></li><li><a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">Jak wyznaczyć krzywą grzewczą</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>
