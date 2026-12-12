@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/kaisai-khx-khy-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/kaisai-khx-khy-home-assistant/">
+<meta property="og:title" content="Kaisai KHX i KHY R290 w Home Assistant: płyta PHNIX i Modbus">
+<meta property="og:description" content="Kaisai KHX i KHY R290 w Home Assistant: płyta PHNIX, Modbus RTU 9600 8N1, gotowe integracje (phnix-khx, FoxAir) i czemu to nie jest Kaisai Arctic.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-kaisai-khx-khy-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-kaisai-khx-khy-home-assistant.jpg">
+<title>Kaisai KHX i KHY R290 w Home Assistant (2026) – Pompa w HA</title>
+<meta name="description" content="Kaisai KHX i KHY R290 w Home Assistant: płyta PHNIX, Modbus RTU 9600 8N1, gotowe integracje (phnix-khx, FoxAir) i czemu to nie jest Kaisai Arctic.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Kaisai KHX i KHY R290 w Home Assistant (2026)","description":"Kaisai KHX i KHY R290 w Home Assistant: płyta PHNIX, Modbus RTU 9600 8N1, gotowe integracje (phnix-khx, FoxAir) i czemu to nie jest Kaisai Arctic.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/kaisai-khx-khy-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-kaisai-khx-khy-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy Kaisai KHX to Midea?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. KHX i KHY R290 mają płytę PHNIX. Midea to tylko seria Arctic (KHC, KHA)."}}, {"@type": "Question", "name": "Jakie parametry Modbus ma Kaisai KHX?", "acceptedAnswer": {"@type": "Answer", "text": "Modbus RTU, 9600 bodów, 8N1, adres 1, odczyt funkcją 03, zapis 06 i 16."}}, {"@type": "Question", "name": "Czy moduł Pompa w HA zadziała z KHY?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Ma inną mapę rejestrów. Na liście zgodności KHX i KHY są w rubryce „nie pasuje”."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Kaisai KHX i KHY R290 w Home Assistant: jak to podłączyć</h1>
+    <p class="meta">12 grudnia 2026 · 3 min czytania</p>
+    <p class="lead">Kaisai sprzedaje dwie zupełnie różne rodziny pomp. <b>Arctic</b> (KHC, KHA) ma płytę Midea i działa z naszym modułem. <b>KHX i KHY R290</b> mają płytę <b>PHNIX</b>, inną mapę rejestrów i inne sterowanie. Do Home Assistant też da się je podłączyć, tylko inną drogą. Tu masz tę drogę i to, jak rozpoznać, którą pompę masz.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>KHX R290 (np. KHX-09PY1, KHX-14PY3, KHX-16PY3) i KHY R290 (KHY-12PY3, KHY-15PY3): platforma PHNIX, aplikacja WarmLink.</li>
+      <li>Modbus RTU 9600 8N1, adres 1. Kaisai opisał mapę rejestrów w instrukcji technicznej R290.</li>
+      <li>Gotowe projekty: phnix-khx (sprawdzony na żywej KHX), ha-foxair, FoxAir_Control.</li>
+      <li>Moduł Pompa w HA do KHX/KHY nie pasuje. Pasuje do Kaisai Arctic.</li>
+    </ul></div>
+
+    <h2>Kaisai KHX, KHY czy Arctic: jak rozpoznać</h2>
+    <table><tr><th></th><th>Arctic (KHC, KHA)</th><th>KHX / KHY R290</th></tr>
+      <tr><td>Czynnik</td><td>R32</td><td>R290 (propan)</td></tr>
+      <tr><td>Platforma</td><td>Midea M-Thermal</td><td>PHNIX, płyta PC4003-G</td></tr>
+      <tr><td>Sterownik</td><td>przewodowy KJRH-120F (czarno-biały)</td><td>ekran dotykowy, hasło 22</td></tr>
+      <tr><td>Aplikacja</td><td>chmura Midea</td><td>WarmLink</td></tr>
+      <tr><td>Nasz moduł</td><td>pasuje</td><td>nie pasuje</td></tr>
+    </table>
+    <p>Na sterowniku KHX/KHY w menu „Informacje” zobaczysz kod płyty 82400644. Jeśli masz Arctic, przejdź do wpisu <a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic w Home Assistant</a>.</p>
+
+    <h2>Gdzie w KHX jest Modbus</h2>
+    <p>Płyta PC4003-G ma trzy porty RS-485. Modem LTE DTU (aplikacja WarmLink) wisi na czterech żyłach: 12V, 485A, 485B i GND. Społeczność podłącza konwerter RS-485 równolegle do linii 485A/485B modemu, przy 9600 8N1. Ekran sterownika gada z płytą na innej magistrali (4800), więc to nie jest to samo złącze.</p>
+    <p>Dwa urządzenia pytające na jednej linii (modem i Twoja bramka) mogą sobie przeszkadzać. Odpytuj rzadko i nie zapisuj ustawień co minutę.</p>
+
+    <h2>Co odczytasz z Kaisai KHX/KHY</h2>
+    <table><tr><th>Rejestr</th><th>Co to jest</th><th>Dostęp</th></tr>
+      <tr><td>1011 / 1012</td><td>Włącz/wyłącz, tryb (CWU, grzanie, chłodzenie, CWU+grzanie…)</td><td>odczyt i zapis</td></tr>
+      <tr><td>1157 / 1158</td><td>Zadana CWU / zadana grzania (0,1°C)</td><td>odczyt i zapis</td></tr>
+      <tr><td>2013 / 2014</td><td>Zadana po ograniczeniu / po kompensacji pogodowej</td><td>odczyt</td></tr>
+      <tr><td>2045 / 2046</td><td>Woda: powrót / zasilanie</td><td>odczyt</td></tr>
+      <tr><td>2047 / 2048</td><td>Zasobnik CWU / temperatura zewnętrzna</td><td>odczyt</td></tr>
+      <tr><td>2072</td><td>Częstotliwość sprężarki (Hz)</td><td>odczyt</td></tr>
+      <tr><td>2081–2090</td><td>Bity awarii</td><td>odczyt</td></tr>
+    </table>
+    <p>Temperatury są w 0,1°C ze znakiem, a wartość 32767 oznacza uszkodzony czujnik. Pełną listę 53 sprawdzonych rejestrów ma projekt <a href="https://github.com/LukaGitH/phnix-khx">phnix-khx</a>.</p>
+
+    <h2>Gotowe integracje dla Kaisai KHX</h2>
+    <ul>
+      <li><a href="https://github.com/LukaGitH/phnix-khx">phnix-khx</a>: Kaisai/Phnix KHX R290 przez bramkę Modbus TCP, adres 1.</li>
+      <li><a href="https://github.com/tnako/ha-foxair">ha-foxair</a>: FoxAir, ta sama platforma PHNIX, testowane z bramką EW11.</li>
+      <li><a href="https://github.com/dosordie/FoxAir_Control">FoxAir_Control</a>: opis podłączenia do linii modemu DTU.</li>
+    </ul>
+    <p>To projekty społeczności, nie nasze. Nie dajemy na nie gwarancji, ale to dziś najkrótsza droga do Home Assistant.</p>
+
+    <div class="wskrocie"><b>Masz Kaisai KHX/KHY i Home Assistant? Tak przyspieszysz obsługę swojej marki</b>
+      <p>Nie sprzedamy Ci modułu, który nie pasuje. Każdą nową markę zaczynamy od <b>pierwszego testera</b>: właściciela, który ma tę pompę i Home Assistant OS. Na jego pompie sprawdzamy odczyty, zanim cokolwiek trafi do sprzedaży.</p>
+      <p>W grupie na Facebooku „Pompa Ciepła – Home Assistant” głosujemy, która marka idzie następna. Im więcej zgłoszeń z jednej marki, tym szybciej.</p>
+      <p><a href="mailto:pompa@woleoze.pl?subject=Kaisai%20KHX/KHY%3A%20chc%C4%99%20by%C4%87%20testerem%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20z%20tabliczki%3A%0AJaki%20sterownik%20na%20%C5%9Bcianie%3A%0ACzy%20masz%20Home%20Assistant%20OS%20%28tak/nie%29%3A%0A">✉️ Zgłoś się jako tester Kaisai KHX/KHY →</a></p>
+      <p>Masz jeszcze inną pompę w domu albo u rodziców? <a href="/sprawdz/?src=blog-kaisai-khx">Sprawdź za 0 zł, czy pasuje</a> po zdjęciu tabliczki.</p>
+    </div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy Kaisai KHX to Midea?</h3><p>Nie. KHX i KHY R290 mają płytę PHNIX. Midea to tylko seria Arctic (KHC, KHA).</p>
+    <h3>Jakie parametry Modbus ma Kaisai KHX?</h3><p>Modbus RTU, 9600 bodów, 8N1, adres 1, odczyt funkcją 03, zapis 06 i 16.</p>
+    <h3>Czy moduł Pompa w HA zadziała z KHY?</h3><p>Nie. Ma inną mapę rejestrów. Na liście zgodności KHX i KHY są w rubryce „nie pasuje”.</p>
+
+    <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+    </div>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Kaisai: R290 Technical Manual, rozdz. 15 „MODBUS RTU PROTOCOL” V1.1 (2021); lista części (PC4003-G, DTU1007); instrukcja KHY R290 (v7).</li>
+      <li>Repozytoria LukaGitH/phnix-khx, tnako/ha-foxair, dosordie/FoxAir_Control (HowToWarmlink_Modbus).</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic w Home Assistant</a></li><li><a href="/blog/thermatec-pompa-ciepla-home-assistant/">Thermatec w Home Assistant</a></li><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Pompa nie pasuje do modułu? Co zamiast</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

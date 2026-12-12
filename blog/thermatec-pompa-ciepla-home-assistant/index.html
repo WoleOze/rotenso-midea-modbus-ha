@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/thermatec-pompa-ciepla-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/thermatec-pompa-ciepla-home-assistant/">
+<meta property="og:title" content="Thermatec w Home Assistant: PREMIUM-LINE i PLUS S LINE">
+<meta property="og:description" content="Thermatec w Home Assistant: kto produkuje PREMIUM-LINE i PLUS S LINE, gdzie jest RS-485, jakie są gotowe integracje i czemu nasz moduł nie pasuje.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-thermatec-pompa-ciepla-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-thermatec-pompa-ciepla-home-assistant.jpg">
+<title>Thermatec pompa ciepła w Home Assistant (2026) – Pompa w HA</title>
+<meta name="description" content="Thermatec w Home Assistant: kto produkuje PREMIUM-LINE i PLUS S LINE, gdzie jest RS-485, jakie są gotowe integracje i czemu nasz moduł nie pasuje.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Thermatec pompa ciepła w Home Assistant (2026)","description":"Thermatec w Home Assistant: kto produkuje PREMIUM-LINE i PLUS S LINE, gdzie jest RS-485, jakie są gotowe integracje i czemu nasz moduł nie pasuje.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/thermatec-pompa-ciepla-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-thermatec-pompa-ciepla-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy Thermatec ma Modbus?", "acceptedAnswer": {"@type": "Answer", "text": "Płyty obu platform mają port RS-485 z Modbus RTU, ale Thermatec nie publikuje mapy rejestrów. Mapy pochodzą z dokumentów bliźniaczych pomp (Kaisai, Solareast)."}}, {"@type": "Question", "name": "Czy Thermatec to Midea?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. PREMIUM-LINE to PHNIX, PLUS S i PLUS C to Solareast. Żadna seria nie jest na płycie Midea M-Thermal."}}, {"@type": "Question", "name": "Czy podłączenie do RS-485 narusza gwarancję?", "acceptedAnswer": {"@type": "Answer", "text": "To pytanie do serwisu Thermatec przed otwarciem jednostki. Port COM2 jest na płycie głównej, więc wymaga zdjęcia obudowy."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Pompa ciepła Thermatec w Home Assistant: co działa, a co nie</h1>
+    <p class="meta">12 grudnia 2026 · 4 min czytania</p>
+    <p class="lead"><b>Thermatec</b> to polska marka (Home Star sp. z o.o., Katowice), ale pompy pochodzą z dwóch różnych fabryk. Od tego zależy, czy i jak podłączysz je do <b>Home Assistant</b>. PREMIUM-LINE ma płytę PHNIX, a PLUS S LINE płytę Solareast. Żadna nie jest na platformie Midea, więc nasz moduł do nich nie pasuje. Tu masz uczciwą mapę dróg, które istnieją.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>PREMIUM-LINE (R290, modem DTU, aplikacja WarmLink): płyta PHNIX PC4003-G, ta sama co w Kaisai KHX R290.</li>
+      <li>PLUS S LINE (TH-R290-S06/S10/S16) i PLUS C LINE: platforma Solareast (seria BLN-TC), aplikacja Smart Life (Tuya).</li>
+      <li>Do obu platform istnieją projekty społeczności dla Home Assistant, ale nikt publicznie nie opisał pompy z logo Thermatec.</li>
+      <li>Moduł Pompa w HA nie pasuje: inna płyta i inna mapa rejestrów.</li>
+    </ul></div>
+
+    <h2>Kto produkuje pompy Thermatec</h2>
+    <p>Thermatec nie podaje fabryki. W deklaracji zgodności UE jako producent występuje Home Star sp. z o.o. Na stronie są tylko marki podzespołów, m.in. Highly/Hitachi, Grundfos, SWEP i Danfoss.</p>
+    <p>Fabryki ustaliliśmy po dokumentach bliźniaczych pomp. Schemat elektryczny PREMIUM-LINE (np. R290-020-1P-DTU) zgadza się prawie znak w znak ze schematem Kaisai KHX-09PY1: ta sama płyta PC4003-G, ten sam napęd sprężarki i ten sam blok modemu DTU. Dane elektryczne PLUS S LINE są identyczne jak w kartach Solareast BLN-TC (np. S06-1P i BLN-006TC1: pobór 0,61–2,11 kW, R290 0,55 kg).</p>
+    <table><tr><th>Seria</th><th>Platforma</th><th>Aplikacja</th><th>Gdzie RS-485</th></tr>
+      <tr><td>PREMIUM-LINE (R290-…-DTU)</td><td>PHNIX, płyta PC4003-G</td><td>WarmLink</td><td>linia 485A/485B modemu DTU</td></tr>
+      <tr><td>PLUS S LINE (TH-R290-S06/S10/S16)</td><td>Solareast BLN-TC</td><td>Smart Life (Tuya)</td><td>płyta główna AP1, port COM2</td></tr>
+      <tr><td>PLUS C LINE (TH-R290-C50)</td><td>najpewniej Solareast</td><td>jak wyżej</td><td>jak PLUS S (niesprawdzone)</td></tr>
+    </table>
+
+    <h2>Thermatec PREMIUM-LINE w Home Assistant</h2>
+    <p>Płyty PHNIX mówią Modbus RTU (9600 8N1). Kaisai opisał tę mapę w instrukcji technicznej R290: włącznik, tryb, zadane CWU i grzania, temperatury zasilania i powrotu, zewnętrzna, częstotliwość sprężarki i bity awarii.</p>
+    <p>Istniejące projekty społeczności dla tej platformy:</p>
+    <ul>
+      <li><a href="https://github.com/LukaGitH/phnix-khx">phnix-khx</a>: Phnix/Kaisai KHX R290 przez bramkę Modbus TCP, rejestry sprawdzone na żywej pompie.</li>
+      <li><a href="https://github.com/tnako/ha-foxair">ha-foxair</a>: FoxAir (PHNIX), testowane z bramką EW11.</li>
+      <li><a href="https://github.com/dosordie/FoxAir_Control">FoxAir_Control</a>: opis podłączenia konwertera RS-485 równolegle do linii modemu DTU.</li>
+    </ul>
+    <p>Uwaga: modem DTU i Twoja bramka siedzą wtedy na jednej linii. Odpytuj rzadko, a zapisy mogą nadpisać serwis i chmura.</p>
+
+    <h2>Thermatec PLUS S LINE w Home Assistant</h2>
+    <p>Tu Modbus jest na porcie COM2 płyty głównej AP1 („host computer monitoring”). Instrukcja Thermatec PLUS S nie wspomina o Modbus ani RS-485 dla użytkownika, więc to wiedza z dokumentów OEM.</p>
+    <ul>
+      <li><a href="https://github.com/CNC-Buddy/R290_heatpump">R290_heatpump</a> (HACS) obsługuje platformę Solareast BLN i jej rebrandy (Sunrain, Arden, Hainzl, polski Perfexim). Thermatec nie ma na tej liście.</li>
+      <li>Właściciel podobnej pompy opisał, że przy sterowniku na tej samej magistrali odczyty były niestabilne. Pomógł koncentrator RS-485 (Ebyte E810-R21) i bramka EW11.</li>
+      <li>Zostaje też chmura Smart Life (Tuya) i integracja Tuya w Home Assistant, z mniejszą liczbą danych.</li>
+    </ul>
+    <p>Błąd <b>E11</b> („okres próbny wygasł”) to blokada czasowa producenta, a nie awaria. Hasło zna serwis Thermatec.</p>
+
+    <h2>Czemu moduł Pompa w HA nie pasuje do Thermatec</h2>
+    <p>Nasz moduł łączy się ze sterownikiem Midea (zaciski H1/H2) i zna mapę rejestrów M-Thermal. Pompy Thermatec mają inne płyty, inne adresy i inne skale temperatur. Wgranie naszego programu nic by nie odczytało, więc go nie sprzedajemy.</p>
+    <p>Jeśli serwisuje Ci pompę firma o podobnej nazwie, a na tabliczce jest Rotenso Aquami, to jest zupełnie inna historia: Aquami ma płytę Midea i pasuje. Opisujemy to we wpisie <a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami w Home Assistant</a>.</p>
+
+    <div class="wskrocie"><b>Masz Thermatec i Home Assistant? Tak przyspieszysz obsługę swojej marki</b>
+      <p>Nie sprzedamy Ci modułu, który nie pasuje. Każdą nową markę zaczynamy od <b>pierwszego testera</b>: właściciela, który ma tę pompę i Home Assistant OS. Na jego pompie sprawdzamy odczyty, zanim cokolwiek trafi do sprzedaży.</p>
+      <p>W grupie na Facebooku „Pompa Ciepła – Home Assistant” głosujemy, która marka idzie następna. Im więcej zgłoszeń z jednej marki, tym szybciej.</p>
+      <p><a href="mailto:pompa@woleoze.pl?subject=Thermatec%3A%20chc%C4%99%20by%C4%87%20testerem%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20z%20tabliczki%3A%0AJaki%20sterownik%20na%20%C5%9Bcianie%3A%0ACzy%20masz%20Home%20Assistant%20OS%20%28tak/nie%29%3A%0A">✉️ Zgłoś się jako tester Thermatec →</a></p>
+      <p>Masz jeszcze inną pompę w domu albo u rodziców? <a href="/sprawdz/?src=blog-thermatec">Sprawdź za 0 zł, czy pasuje</a> po zdjęciu tabliczki.</p>
+    </div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy Thermatec ma Modbus?</h3><p>Płyty obu platform mają port RS-485 z Modbus RTU, ale Thermatec nie publikuje mapy rejestrów. Mapy pochodzą z dokumentów bliźniaczych pomp (Kaisai, Solareast).</p>
+    <h3>Czy Thermatec to Midea?</h3><p>Nie. PREMIUM-LINE to PHNIX, PLUS S i PLUS C to Solareast. Żadna seria nie jest na płycie Midea M-Thermal.</p>
+    <h3>Czy podłączenie do RS-485 narusza gwarancję?</h3><p>To pytanie do serwisu Thermatec przed otwarciem jednostki. Port COM2 jest na płycie głównej, więc wymaga zdjęcia obudowy.</p>
+
+    <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+    </div>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Thermatec: instrukcje i karty katalogowe PREMIUM-LINE, PLUS S LINE i PLUS C LINE, katalog 2022, deklaracja zgodności UE (thermatec.pl, thermatec.eu).</li>
+      <li>Kaisai: R290 Technical Manual, rozdz. 15 „MODBUS RTU PROTOCOL” V1.1 (2021); lista części (PC4003-G, DTU1007).</li>
+      <li>Solareast / Arden: karty BLN-TC; repozytorium CNC-Buddy/R290_heatpump (tabele OEM).</li>
+      <li>Repozytoria phnix-khx, ha-foxair, FoxAir_Control; zgłoszenie w conradhagemans/adlar-heatpump #2.</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Pompa ciepła nie pasuje do modułu? Co zamiast</a></li><li><a href="/blog/kaisai-khx-khy-home-assistant/">Kaisai KHX i KHY R290 w Home Assistant</a></li><li><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami w Home Assistant</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

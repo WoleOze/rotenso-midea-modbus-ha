@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/kospel-pompa-ciepla-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/kospel-pompa-ciepla-home-assistant/">
+<meta property="og:title" content="Kospel HPM2 i HPI w Home Assistant: co jest, a czego brakuje">
+<meta property="og:description" content="Kospel w Home Assistant: dla pomp HPM2 (HPMO2/HPMI2) gotowej integracji nie ma; pompa CWU HPI-4 działa przez Modbus i ESPHome. Moduł C.MI2 i ryzyka.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-kospel-pompa-ciepla-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-kospel-pompa-ciepla-home-assistant.jpg">
+<title>Kospel pompa ciepła w Home Assistant (2026) – Pompa w HA</title>
+<meta name="description" content="Kospel w Home Assistant: dla pomp HPM2 (HPMO2/HPMI2) gotowej integracji nie ma; pompa CWU HPI-4 działa przez Modbus i ESPHome. Moduł C.MI2 i ryzyka.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Kospel pompa ciepła w Home Assistant (2026)","description":"Kospel w Home Assistant: dla pomp HPM2 (HPMO2/HPMI2) gotowej integracji nie ma; pompa CWU HPI-4 działa przez Modbus i ESPHome. Moduł C.MI2 i ryzyka.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/kospel-pompa-ciepla-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-kospel-pompa-ciepla-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy Kospel HPM2 ma Modbus?", "acceptedAnswer": {"@type": "Answer", "text": "Publicznej mapy rejestrów dla HPM2 nie znaleźliśmy. Zdalny dostęp oficjalnie daje moduł C.MI2."}}, {"@type": "Question", "name": "Czy Kospel HPI-4 działa z Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Tak, przez projekt ESPHome na Modbus RTU (adres 88). To projekt społeczności, bez gwarancji."}}, {"@type": "Question", "name": "Czy moduł Pompa w HA pasuje do Kospel?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Na liście zgodności Kospel jest w rubryce „nie pasuje”."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Pompa ciepła Kospel w Home Assistant: uczciwy stan na 2026</h1>
+    <p class="meta">12 grudnia 2026 · 2 min czytania</p>
+    <p class="lead">Dla pomp powietrze-woda <b>Kospel HPM2</b> (HPMO2 z HPMI2) w grudniu 2026 nie ma ani publicznej mapy Modbus, ani gotowej integracji <b>Home Assistant</b>. Jest za to działający projekt dla pompy do ciepłej wody <b>Kospel HPI-4</b> i kilka projektów dla kotłów elektrycznych Kospel. Tu masz, co jest, i czego nie obiecujemy.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>HPM2 (zestawy HPM2.Z, .P, .V, .C): zdalnie tylko przez moduł internetowy Kospel C.MI2. Publicznej mapy Modbus nie znaleźliśmy.</li>
+      <li>Pompa CWU HPI-4: Modbus RTU 9600 8N1, adres 88, projekt ESPHome na ESP32.</li>
+      <li>Projekty ha-kospel-cmi i esphome-kospel dotyczą kotłów elektrycznych i podgrzewaczy, nie pomp ciepła.</li>
+      <li>Moduł Pompa w HA do Kospel nie pasuje.</li>
+    </ul></div>
+
+    <h2>Jakie pompy ciepła ma Kospel</h2>
+    <p>Aktualna rodzina powietrze-woda to <b>HPM2</b>: jednostka zewnętrzna HPMO2 i moduł wewnętrzny HPMI2 ze sterownikiem pogodowym. Zestawy to HPM2.Z, HPM2.P (z wymiennikiem CWU i buforem), HPM2.V (z zasobnikiem SWVPC) i HPM2.C z jednostką „3 w 1” HPMD. Osobno są pompy do ciepłej wody HPI.</p>
+    <p>Zdalny dostęp daje moduł internetowy <b>C.MI2</b> (wyposażenie dodatkowe).</p>
+
+    <h2>Kospel HPM2 w Home Assistant</h2>
+    <p>Na GitHubie i forach nie znaleźliśmy żadnej integracji dla HPM2. Starsza instrukcja Kospel pokazuje zacisk „PNL/Modbus”, ale bez rejestrów. Bez mapy nikt nie wie, co pod którym adresem siedzi, więc nie podpowiadamy podłączania „na próbę”.</p>
+    <p>Jeśli masz HPM2 i chcesz pomóc, zgłoś się niżej. Każda nowa marka zaczyna się od właściciela, który pozwoli sprawdzić odczyty.</p>
+
+    <h2>Kospel HPI-4 (pompa CWU) w Home Assistant</h2>
+    <p><a href="https://github.com/marpi82/esphome-kospel-hpi4">esphome-kospel-hpi4</a> łączy HPI-4 przez Modbus RTU (9600 8N1, adres 88) z ESP32-S3. Odczytuje temperatury, pracę sprężarki i błędy. Pozwala zezwolić na pracę i ustawić temperaturę CWU w zakresie 20–55°C. Na forum Elektroda inny właściciel HPI-4 połączył się przez Modbus z „częściowym sukcesem”.</p>
+
+    <h2>Projekty Kospel, które nie dotyczą pomp</h2>
+    <ul>
+      <li><a href="https://github.com/JanKrl/ha-kospel-cmi">ha-kospel-cmi</a>: lokalnie przez C.MI, ale tylko kocioł EKCO.M3 i podgrzewacz PPE.4.</li>
+      <li><a href="https://github.com/ldymek/esphome-kospel">esphome-kospel</a>: ESP32 w miejsce C.MI dla kotła EKCO.MN3. Autor ostrzega, żeby ESP i C.MI nie pracowały na magistrali jednocześnie.</li>
+    </ul>
+
+    <div class="wskrocie"><b>Masz Kospel i Home Assistant? Tak przyspieszysz obsługę swojej marki</b>
+      <p>Nie sprzedamy Ci modułu, który nie pasuje. Każdą nową markę zaczynamy od <b>pierwszego testera</b>: właściciela, który ma tę pompę i Home Assistant OS. Na jego pompie sprawdzamy odczyty, zanim cokolwiek trafi do sprzedaży.</p>
+      <p>W grupie na Facebooku „Pompa Ciepła – Home Assistant” głosujemy, która marka idzie następna. Im więcej zgłoszeń z jednej marki, tym szybciej.</p>
+      <p><a href="mailto:pompa@woleoze.pl?subject=Kospel%3A%20chc%C4%99%20by%C4%87%20testerem%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20z%20tabliczki%3A%0AJaki%20sterownik%20na%20%C5%9Bcianie%3A%0ACzy%20masz%20Home%20Assistant%20OS%20%28tak/nie%29%3A%0A">✉️ Zgłoś się jako tester Kospel →</a></p>
+      <p>Masz jeszcze inną pompę w domu albo u rodziców? <a href="/sprawdz/?src=blog-kospel">Sprawdź za 0 zł, czy pasuje</a> po zdjęciu tabliczki.</p>
+    </div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy Kospel HPM2 ma Modbus?</h3><p>Publicznej mapy rejestrów dla HPM2 nie znaleźliśmy. Zdalny dostęp oficjalnie daje moduł C.MI2.</p>
+    <h3>Czy Kospel HPI-4 działa z Home Assistant?</h3><p>Tak, przez projekt ESPHome na Modbus RTU (adres 88). To projekt społeczności, bez gwarancji.</p>
+    <h3>Czy moduł Pompa w HA pasuje do Kospel?</h3><p>Nie. Na liście zgodności Kospel jest w rubryce „nie pasuje”.</p>
+
+    <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+    </div>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Kospel: karty katalogowe HPM2 i HPM2.C (11.2024); karta modułu C.MI2.PL (Onninen); instrukcja HPM2.Z.</li>
+      <li>Repozytoria marpi82/esphome-kospel-hpi4, JanKrl/ha-kospel-cmi, ldymek/esphome-kospel; forum Elektroda (HPI-4).</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Pompa nie pasuje do modułu? Co zamiast</a></li><li><a href="/blog/hewalex-pompa-ciepla-home-assistant/">Hewalex w Home Assistant</a></li><li><a href="/blog/cwu-pompa-ciepla-nastawy/">Nastawy CWU w pompie ciepła</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

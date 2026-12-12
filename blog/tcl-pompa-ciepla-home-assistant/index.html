@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/tcl-pompa-ciepla-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/tcl-pompa-ciepla-home-assistant/">
+<meta property="og:title" content="Pompa ciepła TCL w Home Assistant: złącze CN20 i Modbus">
+<meta property="og:description" content="Pompa ciepła TCL (Tri-Thermal, THF, SMKLd) w Home Assistant: złącze CN20 X/Y, Modbus 9600 8N1, rejestry od 4647 i jak przeliczyć temperatury.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-tcl-pompa-ciepla-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-tcl-pompa-ciepla-home-assistant.jpg">
+<title>Pompa ciepła TCL w Home Assistant: Modbus (2026) – Pompa w HA</title>
+<meta name="description" content="Pompa ciepła TCL (Tri-Thermal, THF, SMKLd) w Home Assistant: złącze CN20 X/Y, Modbus 9600 8N1, rejestry od 4647 i jak przeliczyć temperatury.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Pompa ciepła TCL w Home Assistant: Modbus (2026)","description":"Pompa ciepła TCL (Tri-Thermal, THF, SMKLd) w Home Assistant: złącze CN20 X/Y, Modbus 9600 8N1, rejestry od 4647 i jak przeliczyć temperatury.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/tcl-pompa-ciepla-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-tcl-pompa-ciepla-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy pompa ciepła TCL ma Modbus?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Modbus RTU na złączu CN20 (X/Y), 9600 8N1, adres 1, według opisów właścicieli na forum Home Assistant."}}, {"@type": "Question", "name": "Jak przeliczyć temperaturę z rejestru TCL?", "acceptedAnswer": {"@type": "Answer", "text": "Wartość surowa / 10 − 100. Na przykład 1450 to 45,0°C."}}, {"@type": "Question", "name": "Czy jest integracja TCL do Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Gotowej w HACS nie ma. Właściciele używają integracji Modbus w HA albo ESPHome z własną mapą."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Pompa ciepła TCL w Home Assistant: Modbus na złączu CN20</h1>
+    <p class="meta">12 grudnia 2026 · 3 min czytania</p>
+    <p class="lead">Pompy ciepła <b>TCL</b> (seria Tri-Thermal, np. THF-8D/HBpO-A z Castoramy) mają Modbus RTU na płycie, a producent wymienia go w opisie serii. Gotowej integracji dla <b>Home Assistant</b> jeszcze nie ma, ale właściciele opisali złącze, parametry i pierwsze rejestry. Tu masz to, co wiadomo, i czego jeszcze brakuje.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>Złącze CN20, piny X i Y (A i B), bez masy. Modbus RTU 9600 8N1, adres 1.</li>
+      <li>Odczytane rejestry: woda wejście/wyjście 4647/4648, Hz sprężarki 4890, napięcie i prąd 4893/4894.</li>
+      <li>Temperatura = wartość surowa / 10 − 100.</li>
+      <li>Gotowej integracji dla HA nie ma. Moduł Pompa w HA do TCL nie pasuje (inna mapa).</li>
+    </ul></div>
+
+    <h2>Jakie pompy TCL są w Polsce</h2>
+    <p>TCL weszło na polski rynek pomp powietrze-woda w 2022 roku z serią Tri-Thermal (monoblok i split). Na stronie TCL Polska są monobloki R290 i splity R32. Monoblok THF-8D/HBpO-A 8 kW sprzedaje Castorama. Producent podaje w opisie serii Modbus, SG Ready i moduł GSM/Wi-Fi.</p>
+
+    <h2>Gdzie podłączyć Modbus w pompie TCL</h2>
+    <p>Właściciele modeli SMKLd-10D/HBp-A, THF-8D/HBpO-A, THF-10D/HBpO-B i THMLD-16S/9HBP-A (sterownik HN169TD0) opisali na forum Home Assistant złącze <b>CN20</b>. Piny X i Y to linie A i B magistrali RS-485, masy nie trzeba. Parametry: 9600 bodów, 8N1, adres 1.</p>
+    <p>Działało z bramkami Waveshare RS-485 na Wi-Fi/Ethernet i z ESP32 z konwerterem RS-485. Złącze jest na płycie w jednostce, więc przy gwarancji zapytaj najpierw instalatora.</p>
+
+    <h2>Co odczytasz z pompy TCL</h2>
+    <table><tr><th>Rejestr</th><th>Co to jest</th></tr>
+      <tr><td>4647 / 4648</td><td>Woda: wejście / wyjście</td></tr>
+      <tr><td>4650 / 4651</td><td>Czynnik: wejście / wyjście</td></tr>
+      <tr><td>4890</td><td>Częstotliwość sprężarki (Hz)</td></tr>
+      <tr><td>4893 / 4894</td><td>Napięcie / prąd</td></tr>
+    </table>
+    <p>Temperatury przeliczasz wzorem: wartość surowa podzielona przez 10, minus 100. Przykład: 1450 to 45,0°C.</p>
+    <p>Pełna mapa to chiński dokument „RS485 Modbus RTU Register for TCL Heat Pumps”, krążący na forum i częściowo nieaktualny. Jeden z użytkowników pisze, że steruje pompą z HA według tego dokumentu, ale nie podał rejestrów zapisu. Zanim cokolwiek zapiszesz, sprawdź to na swojej pompie odczytem.</p>
+
+    <h2>Czemu nasz moduł nie pasuje do TCL</h2>
+    <p>Moduł Pompa w HA łączy się ze sterownikiem Midea przez zaciski H1/H2 i zna mapę Midea. TCL ma inne złącze, inne adresy i inną skalę temperatur. Gotowego profilu TCL nie mamy, bo nie sprawdziliśmy go jeszcze na żadnej pompie.</p>
+
+    <div class="wskrocie"><b>Masz TCL i Home Assistant? Tak przyspieszysz obsługę swojej marki</b>
+      <p>Nie sprzedamy Ci modułu, który nie pasuje. Każdą nową markę zaczynamy od <b>pierwszego testera</b>: właściciela, który ma tę pompę i Home Assistant OS. Na jego pompie sprawdzamy odczyty, zanim cokolwiek trafi do sprzedaży.</p>
+      <p>W grupie na Facebooku „Pompa Ciepła – Home Assistant” głosujemy, która marka idzie następna. Im więcej zgłoszeń z jednej marki, tym szybciej.</p>
+      <p><a href="mailto:pompa@woleoze.pl?subject=TCL%3A%20chc%C4%99%20by%C4%87%20testerem%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20z%20tabliczki%3A%0AJaki%20sterownik%20na%20%C5%9Bcianie%3A%0ACzy%20masz%20Home%20Assistant%20OS%20%28tak/nie%29%3A%0A">✉️ Zgłoś się jako tester TCL →</a></p>
+      <p>Masz jeszcze inną pompę w domu albo u rodziców? <a href="/sprawdz/?src=blog-tcl">Sprawdź za 0 zł, czy pasuje</a> po zdjęciu tabliczki.</p>
+    </div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy pompa ciepła TCL ma Modbus?</h3><p>Tak. Modbus RTU na złączu CN20 (X/Y), 9600 8N1, adres 1, według opisów właścicieli na forum Home Assistant.</p>
+    <h3>Jak przeliczyć temperaturę z rejestru TCL?</h3><p>Wartość surowa / 10 − 100. Na przykład 1450 to 45,0°C.</p>
+    <h3>Czy jest integracja TCL do Home Assistant?</h3><p>Gotowej w HACS nie ma. Właściciele używają integracji Modbus w HA albo ESPHome z własną mapą.</p>
+
+    <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+    </div>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Forum Home Assistant: wątek „TCL water heat pump SMKLD-10D-HBP-A / THF-8D-HBPO-A” (złącze CN20, rejestry, wzór temperatury).</li>
+      <li>TCL Polska: strony pomp R290 i R32 split; Castorama: karta THF-8D/HBpO-A.</li>
+      <li>Gramwzielone.pl: „Nowa marka pomp ciepła TCL” (2022).</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Pompa nie pasuje do modułu? Co zamiast</a></li><li><a href="/blog/haier-pompa-ciepla-home-assistant/">Haier w Home Assistant</a></li><li><a href="/blog/gree-versati-home-assistant/">Gree Versati w Home Assistant</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

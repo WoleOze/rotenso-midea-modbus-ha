@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/taryfa-g12-pompa-ciepla/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/taryfa-g12-pompa-ciepla/">
+<meta property="og:title" content="Taryfa G12 a pompa ciepła: godziny, ceny 2026 i przykład">
+<meta property="og:description" content="G12, G12w czy G11 do pompy ciepła w 2026: godziny taniej strefy, ceny w PGE, Tauronie, Enei i Enerdze, przykład wyliczenia i kiedy to się opłaca.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-taryfa-g12-pompa-ciepla.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-taryfa-g12-pompa-ciepla.jpg">
+<title>Taryfa G12 a pompa ciepła: czy się opłaca (2026) – Pompa w HA</title>
+<meta name="description" content="G12, G12w czy G11 do pompy ciepła w 2026: godziny taniej strefy, ceny w PGE, Tauronie, Enei i Enerdze, przykład wyliczenia i kiedy to się opłaca.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Taryfa G12 a pompa ciepła: czy się opłaca (2026)","description":"G12, G12w czy G11 do pompy ciepła w 2026: godziny taniej strefy, ceny w PGE, Tauronie, Enei i Enerdze, przykład wyliczenia i kiedy to się opłaca.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/taryfa-g12-pompa-ciepla/","image":"https://pompa.woleoze.pl/docs/og/blog-taryfa-g12-pompa-ciepla.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy G12 opłaca się z pompą ciepła?", "acceptedAnswer": {"@type": "Answer", "text": "Zwykle tak, jeśli większość pracy pompy wypada w taniej strefie. Przy 70% oszczędność to ok. 25% kosztu prądu pompy, przy 40% tylko ok. 9%."}}, {"@type": "Question", "name": "G12 czy G12w do pompy ciepła?", "acceptedAnswer": {"@type": "Answer", "text": "G12w ma tanie całe weekendy i święta, ale droższą strefę dzienną. Opłaca się, gdy w weekendy zużywasz dużo prądu, np. grzejesz wodę i dom na zapas."}}, {"@type": "Question", "name": "W jakich godzinach jest tani prąd w G12?", "acceptedAnswer": {"@type": "Answer", "text": "U PGE, Tauron i Energa 13–15 i 22–6. Enea wyznacza 8 godzin w nocy i 2 po południu. Sprawdź taryfę swojego operatora."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Taryfa G12 a pompa ciepła: kiedy się opłaca w 2026</h1>
+    <p class="meta">12 grudnia 2026 · 4 min czytania</p>
+    <p class="lead">Pompa ciepła to zwykle największy odbiornik prądu w domu, więc taryfa ma znaczenie. W <b>G12</b> prąd w nocy i po południu jest o ok. 40% tańszy niż w G11, ale tylko wtedy, gdy pompa naprawdę pracuje w tych godzinach. Tu masz godziny stref, ceny na 2026, przykład wyliczenia i to, jak sprawdzić u siebie, ile prądu zużywasz w taniej strefie.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>G12 u PGE, Tauron i Energa: tanio 13–15 i 22–6. Enea: 8 godzin w oknie 22–7 i 2 godziny w oknie 13–17. G12w dodatkowo całe weekendy i święta.</li>
+      <li>Strefa tania z dystrybucją kosztuje średnio ok. 0,60 zł/kWh brutto, G11 ok. 1,02 zł/kWh (wyliczenie globenergia.pl na 2026).</li>
+      <li>G12 opłaca się, gdy w taniej strefie zużywasz większość prądu pompy. Przy 70% oszczędność to ok. 25%, przy 40% już tylko ok. 9%.</li>
+      <li>Najpierw zmierz, potem zmieniaj taryfę.</li>
+    </ul></div>
+
+    <h2>Godziny taniej strefy G12 w 2026</h2>
+    <table><tr><th>Operator</th><th>G12: tania strefa</th><th>G12w: dodatkowo</th></tr>
+      <tr><td>PGE</td><td>13–15 i 22–6</td><td>weekendy i święta całe</td></tr>
+      <tr><td>Tauron</td><td>13–15 i 22–6</td><td>weekendy i święta całe</td></tr>
+      <tr><td>Energa</td><td>13–15 i 22–6</td><td>weekendy i święta całe</td></tr>
+      <tr><td>Enea</td><td>8 kolejnych godzin w oknie 22–7 i 2 w oknie 13–17 (wyznacza operator)</td><td>w dni robocze 21–6, weekendy całe</td></tr>
+    </table>
+    <p>Portale podają te godziny różnie, a niektóre operatory przesuwają je latem. Ostateczne źródło to tabela stref w taryfie Twojego operatora sieci na 2026 rok.</p>
+
+    <h2>Ceny prądu G12 i G11 w 2026</h2>
+    <p>Od 2026 roku nie ma już zamrożenia cen. Prezes URE zatwierdził taryfy sprzedawców: średnio 495,16 zł/MWh netto za samą energię, a dystrybucja podrożała średnio o 9,36%.</p>
+    <table><tr><th>Sama energia, brutto</th><th>G12 dzień</th><th>G12 noc</th></tr>
+      <tr><td>PGE</td><td>0,7018 zł</td><td>0,4635 zł</td></tr>
+      <tr><td>Tauron</td><td>0,67 zł</td><td>0,51 zł</td></tr>
+      <tr><td>Enea</td><td>0,7170 zł</td><td>0,4205 zł</td></tr>
+      <tr><td>Energa</td><td>0,7182 zł</td><td>0,4678 zł</td></tr>
+    </table>
+    <p>Do tego dochodzi dystrybucja. Według wyliczenia globenergia.pl strefa tania G12 z dystrybucją kosztuje średnio ok. 0,60 zł/kWh brutto, a G11 ok. 1,02 zł/kWh. Tania strefa jest więc o ok. 41% tańsza niż G11 (od 34% w Tauronie do 47% w PGE).</p>
+    <p>Od 24.08.2024 duzi sprzedawcy muszą też oferować umowę z ceną dynamiczną (godzinowe ceny z giełdy). Wymaga licznika zdalnego odczytu.</p>
+
+    <h2>Przykład: dom, w którym pompa zużywa 5000 kWh rocznie</h2>
+    <p>Założenia (szacunek, nie oferta): G11 1,02 zł/kWh, tania strefa G12 0,60 zł/kWh, droga strefa G12 ok. 1,15 zł/kWh brutto.</p>
+    <table><tr><th>Wariant</th><th>Średnia cena kWh</th><th>Rocznie</th></tr>
+      <tr><td>G11</td><td>1,02 zł</td><td>ok. 5100 zł</td></tr>
+      <tr><td>G12, 70% w taniej strefie</td><td>0,765 zł</td><td>ok. 3825 zł (−25%)</td></tr>
+      <tr><td>G12, 40% w taniej strefie</td><td>0,93 zł</td><td>ok. 4650 zł (−9%)</td></tr>
+    </table>
+    <p>Cała różnica zależy od jednej liczby: jaki procent prądu pompy idzie w taniej strefie. Tej liczby nie zgadniesz z rachunku, bo rachunek obejmuje cały dom.</p>
+
+    <h2>Jak przesunąć pracę pompy do taniej strefy</h2>
+    <ul>
+      <li><b>Ciepła woda w oknie 13–15.</b> To najcieplejsza pora dnia, więc COP jest wyższy, a prąd tańszy. Podwójny zysk.</li>
+      <li><b>Podłogówka jako magazyn.</b> Wylewka 6–8 cm trzyma ciepło kilka godzin. Podnieś zadaną o 1–2°C w taniej strefie, nie więcej.</li>
+      <li><b>Bufor lub zasobnik 200–300 l</b> pokrywa część drogich godzin.</li>
+      <li><b>Uwaga na noc.</b> To najzimniejsze godziny, więc COP jest niższy. Każdy 1°C wyższej wody to ok. 2–3% gorszy COP (więcej: <a href="/blog/temperatura-zasilania-a-cop/">temperatura zasilania a COP</a>).</li>
+    </ul>
+    <p>Przesunięcie opłaca się, dopóki COP spada mniej, niż wynosi różnica cen (ok. 40–48%). W praktyce spada o kilka do kilkunastu procent, więc zwykle się opłaca, o ile nie przegrzewasz domu.</p>
+
+    <div class="wskrocie"><b>Ile prądu Twoja pompa zużywa w taniej strefie?</b>
+      <p>Rachunek tego nie pokaże. Pro w dodatku <b>Pompa w HA</b> liczy koszt ogrzewania godzina po godzinie: każdą godzinę w jej cenie, z Twoimi stawkami taniej i drogiej strefy oraz oknami taryfy. Potrzebny jest licznik prądu pompy w Home Assistant. Po tygodniu widzisz, ile realnie zostawiasz w drogich godzinach i czy G12 ma u Ciebie sens.</p>
+      <p><b>Start kosztuje 0 zł</b> (odczyty i panel). Pro z kosztami w zł, COP, raportem i alarmami: 149 zł. Gotowy zestaw z modułem: od 499 zł. Moduł pasuje do pomp na płycie Midea (Rotenso Aquami, Kaisai Arctic, Galmet Prima i inne); dla kilku innych marek Pro działa na ich integracji.</p>
+      <p><a href="/sprawdz/?src=blog-taryfa-g12">📷 Sprawdź swoją pompę za 0 zł →</a></p>
+    </div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy G12 opłaca się z pompą ciepła?</h3><p>Zwykle tak, jeśli większość pracy pompy wypada w taniej strefie. Przy 70% oszczędność to ok. 25% kosztu prądu pompy, przy 40% tylko ok. 9%.</p>
+    <h3>G12 czy G12w do pompy ciepła?</h3><p>G12w ma tanie całe weekendy i święta, ale droższą strefę dzienną. Opłaca się, gdy w weekendy zużywasz dużo prądu, np. grzejesz wodę i dom na zapas.</p>
+    <h3>W jakich godzinach jest tani prąd w G12?</h3><p>U PGE, Tauron i Energa 13–15 i 22–6. Enea wyznacza 8 godzin w nocy i 2 po południu. Sprawdź taryfę swojego operatora.</p>
+
+    <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+    </div>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>URE: zatwierdzenie taryf dla gospodarstw domowych na 2026 rok.</li>
+      <li>Interia Biznes: „Czy prąd nocą jest tańszy? Stawki obowiązujące w 2026 roku” (ceny energii G12, G12w, godziny stref).</li>
+      <li>Globenergia.pl: „Masz pompę ciepła? … wybierz tę taryfę w 2026 roku” (ceny z dystrybucją); „Ceny prądu w 2026 roku”.</li>
+      <li>Enerad.pl: strefy czasowe w taryfach domowych; Gramwzielone.pl: taryfa dynamiczna.</li>
+      <li>Wyliczenie przykładu: własne, na liczbach z tabel powyżej.</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/temperatura-zasilania-a-cop/">Temperatura zasilania a COP</a></li><li><a href="/blog/cwu-pompa-ciepla-nastawy/">Nastawy CWU w pompie ciepła</a></li><li><a href="/blog/cop-pompy-ciepla-zima/">COP pompy ciepła zimą</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

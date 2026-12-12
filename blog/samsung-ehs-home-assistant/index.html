@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/samsung-ehs-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/samsung-ehs-home-assistant/">
+<meta property="og:title" content="Samsung EHS w Home Assistant: moduł MIM-B19N, NASA i SmartThings">
+<meta property="og:description" content="Samsung EHS (Mono R290, HT Quiet, ClimateHub) w Home Assistant: moduł Modbus MIM-B19N, projekty NASA na ESP32 i SmartThings. Co odczytasz i co wybrać.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-samsung-ehs-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-samsung-ehs-home-assistant.jpg">
+<title>Samsung EHS w Home Assistant: Modbus i NASA (2026) – Pompa w HA</title>
+<meta name="description" content="Samsung EHS (Mono R290, HT Quiet, ClimateHub) w Home Assistant: moduł Modbus MIM-B19N, projekty NASA na ESP32 i SmartThings. Co odczytasz i co wybrać.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Samsung EHS w Home Assistant: Modbus i NASA (2026)","description":"Samsung EHS (Mono R290, HT Quiet, ClimateHub) w Home Assistant: moduł Modbus MIM-B19N, projekty NASA na ESP32 i SmartThings. Co odczytasz i co wybrać.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/samsung-ehs-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-samsung-ehs-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jaki moduł Modbus do Samsung EHS?", "acceptedAnswer": {"@type": "Answer", "text": "Oficjalny to MIM-B19N (lub MIM-B19NT), montowany w jednostce zewnętrznej. Modbus RTU 9600 8E1 na zaciskach R1/R2."}}, {"@type": "Question", "name": "Czy Samsung EHS działa z ESPHome?", "acceptedAnswer": {"@type": "Answer", "text": "Są projekty czytające magistralę NASA na ESP32, ale to nie oficjalne rozwiązanie Samsunga i nie każde dane EHS są w nich opisane."}}, {"@type": "Question", "name": "Czy Samsung EHS to Midea?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. To platforma Samsunga z własnym protokołem NASA."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Pompa ciepła Samsung EHS w Home Assistant: trzy drogi</h1>
+    <p class="meta">12 grudnia 2026 · 3 min czytania</p>
+    <p class="lead"><b>Samsung EHS</b> to własna platforma Samsunga z protokołem NASA, a nie Midea. Do <b>Home Assistant</b> prowadzą trzy drogi: oficjalny moduł Modbus <b>MIM-B19N</b>, projekty społeczności czytające magistralę NASA i chmura SmartThings. Każda daje coś innego. Tu masz porównanie i to, czego nie dostaniesz.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>MIM-B19N: oficjalny moduł Samsunga w jednostce zewnętrznej, Modbus RTU 9600 8E1. Temperatury, zadane CWU i wody, tryby, błędy.</li>
+      <li>NASA na ESP32 (esphome_samsung_hvac_bus) albo na F3/F4 (samsung-nasa-mqtt): więcej danych, bez dokupowania modułu, ale na własną odpowiedzialność.</li>
+      <li>SmartThings: najprostsze, ale użytkownicy oceniają je słabo, a CWU to tylko włącz/wyłącz.</li>
+      <li>Moduł Pompa w HA do Samsunga nie pasuje. Samsung jest w ankiecie na następną markę.</li>
+    </ul></div>
+
+    <h2>Samsung EHS to nie Midea</h2>
+    <p>Samsung komunikuje się po szynach F1/F2 (jednostki) i F3/F4 (sterownik przewodowy) własnym protokołem NASA. Nie ma zacisków H1/H2 jak sterowniki Midea, więc nasz moduł nie ma się do czego podłączyć. Dotyczy to EHS Mono R290 (5, 8, 12, 16 kW), Mono HT Quiet i ClimateHub.</p>
+    <p>Uwaga: Immergas Magis Pro V2 i Combo V2 mają jednostkę Samsunga, więc wszystko poniżej dotyczy też ich.</p>
+
+    <h2>Droga 1: moduł Modbus MIM-B19N</h2>
+    <p>MIM-B19N (lub MIM-B19NT) montuje się w jednostce zewnętrznej. Łączy się z nią po F1/F2, a zasilanie 12 V bierze z płyty głównej. Na zaciskach R1/R2 wystawia Modbus RTU: 9600 bodów, 8E1.</p>
+    <table><tr><th>Rejestr</th><th>Co to jest</th><th>Dostęp</th></tr>
+      <tr><td>65 / 66</td><td>Temperatura powrotu / zasilania</td><td>odczyt</td></tr>
+      <tr><td>68</td><td>Zadana temperatura wody</td><td>odczyt i zapis</td></tr>
+      <tr><td>74 / 75</td><td>Zadana CWU / temperatura zasobnika</td><td>zapis / odczyt</td></tr>
+      <tr><td>52 / 53</td><td>Włącz/wyłącz, tryb pracy</td><td>odczyt i zapis</td></tr>
+      <tr><td>78 / 79</td><td>Tryb cichy / nieobecność</td><td>odczyt i zapis</td></tr>
+      <tr><td>0, 1, 63</td><td>Kody błędów</td><td>odczyt</td></tr>
+    </table>
+    <p>W podstawowej mapie nie ma mocy elektrycznej ani przesunięcia krzywej. Projekt <a href="https://github.com/ZimKev/MIM-B19n_Modbus">MIM-B19n_Modbus</a> pokazuje, jak przez rejestry 6000/7000 wyciągnąć dodatkowe dane NASA (Hz sprężarki, przepływ, krzywą). Autor sam nazywa to eksperymentem. Moduł obsługuje jednego klienta Modbus, a przy zrywaniu połączenia pomagał rezystor 120 Ω na końcu linii.</p>
+
+    <h2>Droga 2: magistrala NASA bez modułu Samsunga</h2>
+    <ul>
+      <li><a href="https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus">esphome_samsung_hvac_bus</a>: ESP32 z RS-485 na F1/F2, ESPHome. Aktywny projekt, głównie dla klimatyzatorów; przy pompach powietrze-woda autorzy piszą o zgłoszeniach, że działa.</li>
+      <li><a href="https://github.com/70p4z/samsung-nasa-mqtt">samsung-nasa-mqtt</a>: Python na małym komputerze, podłączony do F3/F4. Autor ma Mono Gen 7 R290 i steruje prawie wszystkim, łącznie z ustawieniami FSV. Na F1/F2 mu nie działało.</li>
+    </ul>
+    <p>Wpięcie się w magistralę jednostek to ingerencja w instalację. Przy pompie na gwarancji najpierw zapytaj instalatora.</p>
+
+    <h2>Droga 3: SmartThings</h2>
+    <p>Potrzebny jest moduł Wi-Fi Samsunga. Oficjalna integracja SmartThings w Home Assistant tworzy termostat tylko wtedy, gdy strefa ma komplet funkcji, inaczej dostajesz pojedyncze czujniki. Użytkownicy zgłaszają braki ustawień, a CWU to tylko włącz/wyłącz. To dobre na start, słabe do analizy.</p>
+
+    <div class="wskrocie"><b>Masz Samsung EHS i Home Assistant? Tak przyspieszysz obsługę swojej marki</b>
+      <p>Nie sprzedamy Ci modułu, który nie pasuje. Każdą nową markę zaczynamy od <b>pierwszego testera</b>: właściciela, który ma tę pompę i Home Assistant OS. Na jego pompie sprawdzamy odczyty, zanim cokolwiek trafi do sprzedaży.</p>
+      <p>W grupie na Facebooku „Pompa Ciepła – Home Assistant” głosujemy, która marka idzie następna. Im więcej zgłoszeń z jednej marki, tym szybciej.</p>
+      <p><a href="mailto:pompa@woleoze.pl?subject=Samsung%20EHS%3A%20chc%C4%99%20by%C4%87%20testerem%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20z%20tabliczki%3A%0AJaki%20sterownik%20na%20%C5%9Bcianie%3A%0ACzy%20masz%20Home%20Assistant%20OS%20%28tak/nie%29%3A%0A">✉️ Zgłoś się jako tester Samsung EHS →</a></p>
+      <p>Masz jeszcze inną pompę w domu albo u rodziców? <a href="/sprawdz/?src=blog-samsung">Sprawdź za 0 zł, czy pasuje</a> po zdjęciu tabliczki.</p>
+    </div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Jaki moduł Modbus do Samsung EHS?</h3><p>Oficjalny to MIM-B19N (lub MIM-B19NT), montowany w jednostce zewnętrznej. Modbus RTU 9600 8E1 na zaciskach R1/R2.</p>
+    <h3>Czy Samsung EHS działa z ESPHome?</h3><p>Są projekty czytające magistralę NASA na ESP32, ale to nie oficjalne rozwiązanie Samsunga i nie każde dane EHS są w nich opisane.</p>
+    <h3>Czy Samsung EHS to Midea?</h3><p>Nie. To platforma Samsunga z własnym protokołem NASA.</p>
+
+    <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+    </div>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Samsung: instrukcja „Modbus Interface Module MIM-B19N/MIM-B19NT”, s. 17–18; karty EHS Mono R290 i Mono HT Quiet.</li>
+      <li>TapHome: zgodność Samsung MIM-B19N EHS (mapa rejestrów).</li>
+      <li>Repozytoria ZimKev/MIM-B19n_Modbus, glynhudson/samsung-modbus-mim-b19n, omerfaruk-aran/esphome_samsung_hvac_bus, 70p4z/samsung-nasa-mqtt.</li>
+      <li>Home Assistant: dokumentacja integracji SmartThings; forum OpenEnergyMonitor (tabela komunikatów NASA).</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Pompa nie pasuje do modułu? Co zamiast</a></li><li><a href="/blog/lg-therma-v-home-assistant/">LG Therma V w Home Assistant</a></li><li><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma w Home Assistant</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

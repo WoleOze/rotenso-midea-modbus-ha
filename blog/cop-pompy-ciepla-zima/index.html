@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/cop-pompy-ciepla-zima/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/cop-pompy-ciepla-zima/">
+<meta property="og:title" content="COP pompy ciepła zimą: pomiary z prawdziwych domów">
+<meta property="og:description" content="Jaki COP ma pompa ciepła zimą? Dane z kart (−7°C, −15°C) i pomiary z setek domów (Fraunhofer, UK): od ok. 2 w mroźnym miesiącu do 3,4 w skali roku.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-cop-pompy-ciepla-zima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-cop-pompy-ciepla-zima.jpg">
+<title>COP pompy ciepła zimą: ile naprawdę przy mrozie – Pompa w HA</title>
+<meta name="description" content="Jaki COP ma pompa ciepła zimą? Dane z kart (−7°C, −15°C) i pomiary z setek domów (Fraunhofer, UK): od ok. 2 w mroźnym miesiącu do 3,4 w skali roku.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"COP pompy ciepła zimą: ile naprawdę przy mrozie","description":"Jaki COP ma pompa ciepła zimą? Dane z kart (−7°C, −15°C) i pomiary z setek domów (Fraunhofer, UK): od ok. 2 w mroźnym miesiącu do 3,4 w skali roku.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/cop-pompy-ciepla-zima/","image":"https://pompa.woleoze.pl/docs/og/blog-cop-pompy-ciepla-zima.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jaki COP ma pompa ciepła przy −15°C?", "acceptedAnswer": {"@type": "Answer", "text": "Przy wodzie 35°C zwykle ok. 2,3–2,7 według kart katalogowych. Przy grzejnikach (55°C) wyraźnie mniej."}}, {"@type": "Question", "name": "Czy COP 2 w styczniu to awaria?", "acceptedAnswer": {"@type": "Answer", "text": "Niekoniecznie. W pomiarach Fraunhofera mroźny miesiąc dawał średnio 2,3, a najsłabsze instalacje 1,6. Sprawdź temperaturę wody, grzałkę i taktowanie."}}, {"@type": "Question", "name": "Czemu w domu wychodzi mniej niż SCOP z karty?", "acceptedAnswer": {"@type": "Answer", "text": "SCOP liczy się dla klimatu łagodniejszego niż polski i w warunkach laboratoryjnych. Roczny wynik w domu wychodzi zwykle 20–30% niższy."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>COP pompy ciepła zimą: ile wychodzi przy mrozie naprawdę</h1>
+    <p class="meta">12 grudnia 2026 · 3 min czytania</p>
+    <p class="lead">Karta katalogowa podaje COP 4 albo 5, a w styczniu licznik pokazuje coś zupełnie innego. To nie musi być awaria. <b>COP pompy ciepła zimą</b> zależy od mrozu, temperatury wody i odszraniania. Tu masz liczby z kart katalogowych i z pomiarów setek prawdziwych domów, żeby wiedzieć, co jest normalne, a co powinno zaniepokoić.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>Z kart (woda 35°C): przy −7°C COP zwykle ok. 2,7–3,3, przy −15°C ok. 2,3–2,7, przy −20°C zwykle około 2.</li>
+      <li>Pomiary w domach: w mroźnym miesiącu średnio ok. 2,0–2,3, w skali roku 2,8–3,4 (Fraunhofer, UK).</li>
+      <li>Każdy 1°C niższej wody to ok. 2,5% lepszy wynik. To największa dźwignia, jaką masz.</li>
+      <li>Roczny wynik w domu wychodzi zwykle 20–30% poniżej SCOP z karty.</li>
+    </ul></div>
+
+    <h2>COP, SCOP i SPF: trzy różne liczby</h2>
+    <p><b>COP</b> to wynik w jednym punkcie pomiaru, np. A7/W35 (7°C na dworze, 35°C wody). <b>SCOP</b> to wynik ważony całym sezonem, liczony według normy, zwykle dla klimatu „średniego” (Strasburg). Dla Polski bliższy jest klimat „chłodny”, w którym SCOP wychodzi niższy. <b>SPF</b> to to, co naprawdę zmierzysz w domu: ciepło podzielone przez prąd za okres.</p>
+
+    <h2>COP przy mrozie według kart katalogowych</h2>
+    <table><tr><th>Pompa (woda 35°C)</th><th>−7°C</th><th>−15°C</th></tr>
+      <tr><td>Stiebel HPA-O 07.2 Plus (R290)</td><td>3,25</td><td>brak w karcie</td></tr>
+      <tr><td>Stiebel WPL 15/25</td><td>2,83–2,93</td><td>2,51–2,69</td></tr>
+      <tr><td>Bosch Compress 3000 AWS</td><td>2,42–2,72</td><td>brak w karcie</td></tr>
+    </table>
+    <p>Przy wodzie 55°C (grzejniki) każda z tych wartości jest niższa o ok. 0,7–1,0. Punktu −20°C prawie żadna karta nie podaje. Uczciwie: zwykle około 2.</p>
+
+    <h2>COP zimą w prawdziwych domach</h2>
+    <ul>
+      <li><b>Fraunhofer ISE</b> (77 pomp w starszych domach, 4 lata): pompy powietrze-woda mają średnio 3,4 w skali roku, od 2,6 do 4,9.</li>
+      <li>W tym samym badaniu w lutym 2021 (średnio −3,6°C) miesięczny wynik wyniósł średnio 2,3, od 1,6 do 2,8.</li>
+      <li><b>Projekt brytyjski EoH</b> (428 pomp powietrznych): średnio 2,80 w skali roku.</li>
+      <li><b>heatpumpmonitor.org</b> (170 pomp z otwartymi danymi): średnio 3,86 w skali roku, ale to pasjonaci, którzy dbają o ustawienia.</li>
+    </ul>
+    <p>Polskiego niezależnego badania z rocznym wynikiem nie znaleźliśmy. Klimat mamy chłodniejszy niż w Niemczech i Wielkiej Brytanii, więc 2–2,5 w mroźnym miesiącu to normalny wynik, a nie usterka.</p>
+
+    <h2>Co obniża COP zimą</h2>
+    <ul>
+      <li><b>Temperatura wody.</b> Z danych heatpumpmonitor.org: każdy 1°C średniej wody to ok. −0,1 w rocznym wyniku (30°C → 4,4; 35°C → 3,9; 40°C → 3,4). Żeby mieć wynik 4, w najzimniejsze dni potrzeba wody ok. 37°C.</li>
+      <li><b>Odszranianie.</b> W skali roku zabiera ok. 0,1. W wilgotny mróz od 0 do −5°C bywa częste i wtedy dzienny wynik spada wyraźniej (więcej: <a href="/blog/odszranianie-pompy-ciepla/">odszranianie pompy ciepła</a>).</li>
+      <li><b>Grzałka.</b> Każda godzina grzałki to COP 1. Zbyt wysoko ustawiony próg włączenia grzałki potrafi zjeść cały zysk (<a href="/blog/grzalka-w-pompie-ciepla/">grzałka w pompie ciepła</a>).</li>
+      <li><b>Taktowanie.</b> Częste starty sprężarki obniżają wynik i zużywają sprężarkę (<a href="/blog/taktowanie-pompy-ciepla/">taktowanie pompy ciepła</a>).</li>
+    </ul>
+
+    <div class="wskrocie"><b>Jaki COP ma Twoja pompa dziś w nocy?</b>
+      <p>Sterownik tego nie pokazuje, a chmura producenta pokazuje najwyżej sumy. Moduł <b>Pompa w HA</b> czyta pompę po kablu i w Home Assistant liczy COP na bieżąco, obok temperatury na dworze, wody i startów sprężarki. Po jednej mroźnej nocy wiesz, czy 2,3 to u Ciebie mróz, czy za gorąca woda, czy grzałka.</p>
+      <p><b>Start kosztuje 0 zł</b> (odczyty i panel). Pro z kosztami w zł, COP, raportem i alarmami: 149 zł. Gotowy zestaw z modułem: od 499 zł. Moduł pasuje do pomp na płycie Midea (Rotenso Aquami, Kaisai Arctic, Galmet Prima i inne); dla kilku innych marek Pro działa na ich integracji.</p>
+      <p><a href="/sprawdz/?src=blog-cop-zima">📷 Sprawdź swoją pompę za 0 zł →</a></p>
+    </div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Jaki COP ma pompa ciepła przy −15°C?</h3><p>Przy wodzie 35°C zwykle ok. 2,3–2,7 według kart katalogowych. Przy grzejnikach (55°C) wyraźnie mniej.</p>
+    <h3>Czy COP 2 w styczniu to awaria?</h3><p>Niekoniecznie. W pomiarach Fraunhofera mroźny miesiąc dawał średnio 2,3, a najsłabsze instalacje 1,6. Sprawdź temperaturę wody, grzałkę i taktowanie.</p>
+    <h3>Czemu w domu wychodzi mniej niż SCOP z karty?</h3><p>SCOP liczy się dla klimatu łagodniejszego niż polski i w warunkach laboratoryjnych. Roczny wynik w domu wychodzi zwykle 20–30% niższy.</p>
+
+    <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+    </div>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Fraunhofer ISE: komunikat o zakończeniu projektu WP-QS im Bestand (3.11.2025).</li>
+      <li>OpenEnergyMonitor: analiza projektu EoH; analiza temperatury zasilania i zalecenia (heatpumpmonitor.org).</li>
+      <li>Stiebel Eltron: karta HPA-O 07.2 Plus; kb.pl: dane COP Stiebel WPL i Bosch Compress 3000 AWS.</li>
+      <li>se.pl (materiał partnera, 31.08.2026): dane miesięczne Fraunhofera z lutego 2021.</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/temperatura-zasilania-a-cop/">Temperatura zasilania a COP</a></li><li><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie pompy ciepła</a></li><li><a href="/blog/taryfa-g12-pompa-ciepla/">Taryfa G12 a pompa ciepła</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

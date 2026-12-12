@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/hewalex-pompa-ciepla-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/hewalex-pompa-ciepla-home-assistant/">
+<meta property="og:title" content="Hewalex PCCO i PCWU w Home Assistant: protokół GECO i gotowe projekty">
+<meta property="og:description" content="Hewalex PCCO MONO, SPLIT i PCWU w Home Assistant: protokół GECO zamiast Modbus, port RS-485, gotowe projekty (hewalex2mqtt, ESPHome) i ryzyka.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-hewalex-pompa-ciepla-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-hewalex-pompa-ciepla-home-assistant.jpg">
+<title>Hewalex PCCO i PCWU w Home Assistant (2026) – Pompa w HA</title>
+<meta name="description" content="Hewalex PCCO MONO, SPLIT i PCWU w Home Assistant: protokół GECO zamiast Modbus, port RS-485, gotowe projekty (hewalex2mqtt, ESPHome) i ryzyka.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Hewalex PCCO i PCWU w Home Assistant (2026)","description":"Hewalex PCCO MONO, SPLIT i PCWU w Home Assistant: protokół GECO zamiast Modbus, port RS-485, gotowe projekty (hewalex2mqtt, ESPHome) i ryzyka.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/hewalex-pompa-ciepla-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-hewalex-pompa-ciepla-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy Hewalex PCCO ma Modbus?", "acceptedAnswer": {"@type": "Answer", "text": "Nie publikuje go. PCCO komunikuje się protokołem GECO po RS-485. Opisany Modbus ma tylko seria PCOPi dla dużych obiektów."}}, {"@type": "Question", "name": "Czy EKONTROL działa z Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Oficjalnej integracji nie ma. Projekty społeczności łączą się lokalnie przez konwerter RS-485, zwykle w miejsce modemu EKO-LAN."}}, {"@type": "Question", "name": "Czy da się sterować Hewalex PCWU z Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Tak, Hewalex2Mqtt pozwala m.in. zmienić temperaturę CWU i włączyć lub wyłączyć pompę. To projekt społeczności na licencji GPL, bez gwarancji."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Pompa ciepła Hewalex w Home Assistant: co działa i czym to grozi</h1>
+    <p class="meta">12 grudnia 2026 · 3 min czytania</p>
+    <p class="lead">Pompy <b>Hewalex</b> (PCCO MONO, PCCO SPLIT i pompy do ciepłej wody PCWU) nie mówią Modbusem, tylko własnym protokołem <b>GECO</b> po RS-485. Oficjalna droga to modem EKO-LAN i chmura EKONTROL. Do <b>Home Assistant</b> właściciele dochodzą przez projekty społeczności. Tu masz, które działają, czego potrzebujesz i co tracisz.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>PCCO (panel PG-426, moduł MG-426) i PCWU (sterownik G-422): protokół GECO, nie Modbus. Hewalex nie publikuje mapy dla tych pomp.</li>
+      <li>Oficjalnie: modem EKO-LAN i EKONTROL. Lokalnie: hewalex-pcco-mqtt, hewalex2mqtt_pcco, Hewalex2Mqtt dla PCWU, ESPHome dla G-422.</li>
+      <li>Zwykle zastępujesz modem EKO-LAN konwerterem, więc tracisz EKONTROL.</li>
+      <li>Moduł Pompa w HA do Hewalex nie pasuje.</li>
+    </ul></div>
+
+    <h2>Jak Hewalex komunikuje się ze światem</h2>
+    <p>W pompach PCCO panel PG-426 ma zakładkę „Port RS485” (prędkość, adres fizyczny i logiczny). Według instrukcji ten port służy do modemu <b>EKO-LAN</b>, który wysyła dane do <b>EKONTROL</b>. Instrukcja dla instalatora (wersja 3a z marca 2025) nie wspomina o Modbus.</p>
+    <p>Opisany Modbus (9600 8N1, adres 1, z tabelą rejestrów) Hewalex ma tylko w nowej serii <b>PCOPi</b> R290 dla dużych obiektów (40,6 i 67,2 kW). Do domowych PCCO i PCWU to nie dotyczy.</p>
+
+    <h2>Hewalex PCCO w Home Assistant</h2>
+    <ul>
+      <li><a href="https://github.com/strzempa/hewalex-pcco-mqtt">hewalex-pcco-mqtt</a>: most do MQTT z mapą rejestrów PG-426/MG-426, aktualizowany w grudniu 2026. Wiele rejestrów jest jeszcze nieznanych, a zapis ustawień to własne ryzyko.</li>
+      <li><a href="https://github.com/oley83/hewalex2mqtt_pcco">hewalex2mqtt_pcco</a>: dodatek do HA dla PCCO MONO, tylko odczyt. Potrzebny Mosquitto i konwerter RS-485 na Ethernet.</li>
+      <li><a href="https://github.com/ratajczykmarcin/hewalex">ha-hewalex</a>: PCCO SPLIT lokalnie przez konwerter Waveshare. Starsza wersja przez chmurę EKONTROL według autora przestała działać.</li>
+    </ul>
+    <p>Sprzęt według hewalex-pcco-mqtt: konwerter RS-485 na Wi-Fi (np. USR-DR164) w miejsce modemu EKO-LAN, na zaciskach MG-426 w jednostce wewnętrznej, 38400 bodów. Panel PG-426 musi być włączony, inaczej moduł ignoruje zapisy.</p>
+
+    <h2>Hewalex PCWU (pompa do ciepłej wody) w Home Assistant</h2>
+    <p><a href="https://github.com/Chibald/Hewalex2Mqtt">Hewalex2Mqtt</a> obsługuje PCWU 2,5 i 3,0 kW oraz sterowniki solarne G-422-P09. Odczytuje temperatury T1–T10, stan sprężarki, wentylatora i grzałki, a przez MQTT ustawisz m.in. temperaturę CWU. Port RS-485 jest w puszce bezpieczników (38400, adres 2). Są też wersje ESPHome dla G-422, np. <a href="https://github.com/smaksimowicz/esphome-hewalex-g422">esphome-hewalex-g422</a> (zaciski 9 A+ i 10 B−).</p>
+
+    <h2>Ryzyka, zanim otworzysz obudowę</h2>
+    <ul>
+      <li>Zaciski są w obudowie z napięciem 230 V. Wyłącz zasilanie, a jeśli nie masz uprawnień, poproś instalatora.</li>
+      <li>Dwa urządzenia pytające na jednej linii (modem i Twój konwerter) kolidują. Dlatego zwykle odpinasz EKO-LAN.</li>
+      <li>Zapis do nieopisanych rejestrów może zmienić nastawy serwisowe. Wpływ na gwarancję sprawdź u Hewalex lub instalatora.</li>
+    </ul>
+
+    <h2>Czemu moduł Pompa w HA nie pasuje do Hewalex</h2>
+    <p>Nasz moduł zna Modbus i mapę Midea. Hewalex to inny protokół (GECO), inna prędkość i inne rejestry. Nie sprzedajemy go do Hewalex.</p>
+
+    <div class="wskrocie"><b>Masz Hewalex i Home Assistant? Tak przyspieszysz obsługę swojej marki</b>
+      <p>Nie sprzedamy Ci modułu, który nie pasuje. Każdą nową markę zaczynamy od <b>pierwszego testera</b>: właściciela, który ma tę pompę i Home Assistant OS. Na jego pompie sprawdzamy odczyty, zanim cokolwiek trafi do sprzedaży.</p>
+      <p>W grupie na Facebooku „Pompa Ciepła – Home Assistant” głosujemy, która marka idzie następna. Im więcej zgłoszeń z jednej marki, tym szybciej.</p>
+      <p><a href="mailto:pompa@woleoze.pl?subject=Hewalex%3A%20chc%C4%99%20by%C4%87%20testerem%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20z%20tabliczki%3A%0AJaki%20sterownik%20na%20%C5%9Bcianie%3A%0ACzy%20masz%20Home%20Assistant%20OS%20%28tak/nie%29%3A%0A">✉️ Zgłoś się jako tester Hewalex →</a></p>
+      <p>Masz jeszcze inną pompę w domu albo u rodziców? <a href="/sprawdz/?src=blog-hewalex">Sprawdź za 0 zł, czy pasuje</a> po zdjęciu tabliczki.</p>
+    </div>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Czy Hewalex PCCO ma Modbus?</h3><p>Nie publikuje go. PCCO komunikuje się protokołem GECO po RS-485. Opisany Modbus ma tylko seria PCOPi dla dużych obiektów.</p>
+    <h3>Czy EKONTROL działa z Home Assistant?</h3><p>Oficjalnej integracji nie ma. Projekty społeczności łączą się lokalnie przez konwerter RS-485, zwykle w miejsce modemu EKO-LAN.</p>
+    <h3>Czy da się sterować Hewalex PCWU z Home Assistant?</h3><p>Tak, Hewalex2Mqtt pozwala m.in. zmienić temperaturę CWU i włączyć lub wyłączyć pompę. To projekt społeczności na licencji GPL, bez gwarancji.</p>
+
+    <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+    </div>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Hewalex: instrukcja PCCO dla instalatora i serwisanta (wersja 3a, 14.03.2025); instrukcja montażu PCOPi (16.10.2025); opis modemu EKO-LAN i EKONTROL.</li>
+      <li>Repozytoria strzempa/hewalex-pcco-mqtt, oley83/hewalex2mqtt_pcco, ratajczykmarcin/hewalex, Chibald/Hewalex2Mqtt, smaksimowicz/esphome-hewalex-g422, aelias-eu/hewalex-geco-protocol.</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Pompa nie pasuje do modułu? Co zamiast</a></li><li><a href="/blog/kospel-pompa-ciepla-home-assistant/">Kospel w Home Assistant</a></li><li><a href="/blog/cwu-pompa-ciepla-nastawy/">Nastawy CWU w pompie ciepła</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>
