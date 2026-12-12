@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/krzywa-grzewcza-de-dietrich/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/krzywa-grzewcza-de-dietrich/">
+<meta property="og:title" content="Krzywa grzewcza De Dietrich Modena: menu, krzywa 9 i zalecane nastawy">
+<meta property="og:description" content="Krzywa grzewcza De Dietrich Modena (4–16 MR/TR): dwie nazwy menu w dokumentach DD, krzywe 1–9, przykłady krzywej 9 i zalecane T4HMIN −20°C.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-de-dietrich.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-de-dietrich.jpg">
+<title>Krzywa grzewcza De Dietrich Modena: jak ustawić – Pompa w HA</title>
+<meta name="description" content="Krzywa grzewcza De Dietrich Modena (4–16 MR/TR): dwie nazwy menu w dokumentach DD, krzywe 1–9, przykłady krzywej 9 i zalecane T4HMIN −20°C.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Krzywa grzewcza De Dietrich Modena: jak ustawić","description":"Krzywa grzewcza De Dietrich Modena (4–16 MR/TR): dwie nazwy menu w dokumentach DD, krzywe 1–9, przykłady krzywej 9 i zalecane T4HMIN −20°C.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/krzywa-grzewcza-de-dietrich/","image":"https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-de-dietrich.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gdzie jest krzywa grzewcza w De Dietrich Modena?", "acceptedAnswer": {"@type": "Answer", "text": "W MENU › NASTAWA TEMP., w pozycji USTAW. TEMP. OTOCZ. (instrukcja sterownika), którą poradnik nazywa NASTAWA KRZYW. GRZEW."}}, {"@type": "Question", "name": "Który numer krzywej daje cieplejszą wodę?", "acceptedAnswer": {"@type": "Answer", "text": "Niższy. Krzywa 1 jest najcieplejsza, krzywa 8 najchłodniejsza."}}, {"@type": "Question", "name": "Jakie T4HMIN ustawić w Modenie?", "acceptedAnswer": {"@type": "Answer", "text": "De Dietrich podaje jako wartość zalecaną −20°C. Zmianę zostaw instalatorowi."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Krzywa grzewcza De Dietrich Modena: jak ją ustawić krok po kroku</h1>
+    <p class="meta">12 grudnia 2026 · 4 min czytania</p>
+    <p class="lead">W pompie <b>De Dietrich Modena</b> (4, 6, 8, 10 MR i 12, 16 TR) krzywą grzewczą wybierasz w menu <b>NASTAWA TEMP.</b> Kłopot w tym, że dwa dokumenty De Dietrich nazywają tę pozycję inaczej i podają różne przykłady krzywej 9. Tu zebraliśmy obie wersje, wartości zalecane przez producenta i sposób, żeby sprawdzić, co pompa naprawdę liczy.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>Instrukcja sterownika: NASTAWA TEMP. › USTAW. TEMP. OTOCZ. › STREFA1 TRYB GRZ. NISKA TEMP.</li>
+      <li>Poradnik pierwszego uruchomienia: NASTAWA TEMP. › NASTAWA KRZYW. GRZEW. To to samo miejsce.</li>
+      <li>Niski numer krzywej daje wyższą temperaturę wody (krzywe 1–8), krzywa 9 to dwa punkty.</li>
+      <li>De Dietrich zaleca T4HMIN −20°C, T4HMAX 35°C i t_T4_FRESH_H 0,5 h.</li>
+    </ul></div>
+
+    <h2>Krzywa grzewcza De Dietrich: jaki sterownik ma Modena</h2>
+    <p>Modena to monoblok R32. W instrukcji sterownika nazywa się „Modena Mono 2 AWHP 4-10MR / 12-16TR”. Menu, hasło serwisowe 234 i tabele krzywych są takie same jak w pompach na płycie Midea M-Thermal, dlatego liczby z tabel 1–8 znajdziesz w artykule <a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza Midea i Rotenso</a>.</p>
+    <p>Na stronie De Dietrich Modena jest w dziale „Archiwum”. Pompy działają w domach dalej, a ich właściciele nadal szukają ustawień.</p>
+
+    <h2>Gdzie w menu Modeny jest krzywa (dwie nazwy)</h2>
+    <p>Instrukcja sterownika:</p>
+    <ul>
+      <li>MENU › NASTAWA TEMP.</li>
+      <li>USTAW. TEMP. OTOCZ.</li>
+      <li>Wiersz STREFA1 TRYB GRZ. NISKA TEMP., włącz i wybierz numer krzywej.</li>
+    </ul>
+    <p>Poradnik pierwszego uruchomienia nazywa tę samą pozycję <b>NASTAWA KRZYW. GRZEW.</b> Jeśli na ekranie widzisz jedną z tych nazw, jesteś we właściwym miejscu.</p>
+    <p>Typ ogrzewania w strefie De Dietrich opisuje skrótami FCU (klimakonwektor), RAD. (grzejnik) i OGP (ogrzewanie podłogowe). Od tego zależy, czy sterownik pokaże niski, czy wysoki komplet krzywych.</p>
+
+    <h2>Krzywa 9 w Modenie: przykłady z dokumentów DD</h2>
+    <p>Dokumenty De Dietrich podają trzy różne przykłady krzywej 9. To przykłady, nie wartości fabryczne:</p>
+    <table><tr><th>Dokument</th><th>T1SetH1</th><th>T1SetH2</th><th>T4H1</th><th>T4H2</th></tr>
+      <tr><td>poradnik, zrzut ekranu</td><td>45°C</td><td>30°C</td><td>−20°C</td><td>15°C</td></tr>
+      <tr><td>poradnik, tabela nastaw</td><td>np. 40°C</td><td>np. 30°C</td><td>−20°C</td><td>15°C</td></tr>
+      <tr><td>instrukcja sterownika</td><td>60°C</td><td>30°C</td><td>0°C</td><td>16°C</td></tr>
+    </table>
+    <p>Najbardziej życiowy jest wariant z poradnika: punkt „mróz” na −20°C. Sterownik rysuje prostą tylko między T4H1 a T4H2. Gdy punkt „mróz” leży na 0°C, przy −15°C woda jest taka sama jak przy zerze. Dobierz T4H1 do <a href="/blog/projektowa-temperatura-zewnetrzna/">projektowej temperatury swojej strefy</a>, a T1SetH1 do tego, ile wody dom potrzebuje przy takim mrozie.</p>
+
+    <h2>Zalecane nastawy De Dietrich</h2>
+    <p>Poradnik pierwszego uruchomienia podaje „wartości nastaw pierwszego uruchomienia”:</p>
+    <table><tr><th>Parametr</th><th>Co robi</th><th>Zalecane przez DD</th></tr>
+      <tr><td>T4HMIN</td><td>najniższa temperatura na dworze dla grzania pompą</td><td>−20°C</td></tr>
+      <tr><td>T4HMAX</td><td>powyżej tej temperatury pompa nie grzeje domu</td><td>35°C</td></tr>
+      <tr><td>t_T4_FRESH_H</td><td>co ile pompa przelicza krzywą</td><td>0,5 h</td></tr>
+    </table>
+    <p>W pompach na płycie Midea fabrycznie jest T4HMIN −15°C i T4HMAX 25°C. Jeśli instalator nie przestawił tych wartości, przy silnym mrozie pompa może przestać grzać dom. Sprawdź to w menu DLA SERWISANTA › KONF. TRYB GRZANIA.</p>
+    <p>Modena ma też TRYB ECO z TIMEREM ECO (URUCHOM / ZAKOŃCZ), czyli drugą krzywą na wybrane godziny. Po wyłączeniu ECO włącz krzywą ponownie.</p>
+
+    <h2>Jak sprawdzić, jaką wodę liczy krzywa De Dietrich</h2>
+    <p>Nie trzeba liczyć z wykresu. W MENU › PARAMETR OPERACJI sterownik pokazuje wiersz <b>T1S' C1</b> (w części instrukcji „KRZYW. TEMP. KLIM. TIS' C1”), czyli temperaturę wody wyliczoną z krzywej dla strefy 1. Obok jest <b>T1</b>, czyli woda, która naprawdę wychodzi z pompy.</p>
+    <p>Porównaj obie liczby w mroźny poranek. Jeśli T1 długo nie dochodzi do wyliczonej, pompa nie nadąża. Jeśli dochodzi, a w domu jest chłodno, za niska jest sama krzywa.</p>
+
+    <div class="wskrocie"><b>Zamiast zaglądać do menu co rano</b>
+      <p>Sterownik pokazuje jedną liczbę naraz, i to schowaną w menu. Moduł <b>Pompa w HA</b> podłączasz dwiema żyłami do sterownika De Dietrich Modena (zaciski H1/H2). W Home Assistant widzisz wtedy na jednym wykresie wodę wyliczoną z krzywej, wodę faktyczną, temperaturę na dworze, starty sprężarki i COP, bez chmury producenta.</p>
+      <p>Po jednej mroźnej nocy wiesz, czy za niska jest krzywa, czy pompa nie nadąża. Bez zgadywania i bez czekania tygodnia.</p>
+      <p><b>Start kosztuje 0 zł</b> (odczyty i panel). Pro z kosztami w zł, raportem i alarmami: 149 zł. Gotowy zestaw z modułem: od 499 zł. Czy Twój sterownik pasuje, sprawdzisz po zdjęciu tabliczki.</p>
+      <p><a href="/sprawdz/?src=blog-krzywa-de-dietrich">📷 Sprawdź swoją pompę za 0 zł →</a></p>
+    </div>
+
+    <h2>Jak ustawić krzywą grzewczą De Dietrich krok po kroku</h2>
+    <ul>
+      <li>Zrób zdjęcie każdej strony menu KONF. TRYB GRZANIA, zanim cokolwiek zmienisz.</li>
+      <li>Krzywe 1–8: niższy numer to cieplejsza woda. Zmieniaj o jeden numer.</li>
+      <li>Krzywa 9, za zimno tylko przy mrozie: podnieś T1SetH1 albo obniż T4H1.</li>
+      <li>Krzywa 9, za ciepło w łagodne dni: obniż T1SetH2.</li>
+      <li>Zmieniaj jeden parametr naraz, po 1–2°C, i czekaj co najmniej dobę.</li>
+    </ul>
+    <p>Menu DLA SERWISANTA jest dla instalatora, hasło według instrukcji to 234. Po wyjściu z niego sterownik wyłącza jednostkę, więc na ekranie głównym włącz ponownie grzanie i ciepłą wodę klawiszem ON/OFF. Punkty krzywej 9 policzysz w <a href="/kalkulator-krzywej-grzewczej/">darmowym kalkulatorze krzywej grzewczej</a>.</p>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Gdzie jest krzywa grzewcza w De Dietrich Modena?</h3><p>W MENU › NASTAWA TEMP., w pozycji USTAW. TEMP. OTOCZ. (instrukcja sterownika), którą poradnik nazywa NASTAWA KRZYW. GRZEW.</p>
+    <h3>Który numer krzywej daje cieplejszą wodę?</h3><p>Niższy. Krzywa 1 jest najcieplejsza, krzywa 8 najchłodniejsza.</p>
+    <h3>Jakie T4HMIN ustawić w Modenie?</h3><p>De Dietrich podaje jako wartość zalecaną −20°C. Zmianę zostaw instalatorowi.</p>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>De Dietrich: „Poradnik pierwszego uruchomienia Modena” (2024), s. 1, 3, 16 i 19.</li>
+      <li>De Dietrich: instrukcja obsługi sterownika przewodowego Modena Mono 2 AWHP (NOT-7812338-03), s. 11–13 i 23.</li>
+      <li>De Dietrich: folder Modena; strona produktu (dział Archiwum), stan na grudzień 2026.</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/de-dietrich-modena-home-assistant/">De Dietrich Modena w Home Assistant</a></li><li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza Midea i Rotenso</a></li><li><a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">Jak wyznaczyć krzywą grzewczą</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

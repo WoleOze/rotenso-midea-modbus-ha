@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/krzywa-grzewcza-kaisai/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/krzywa-grzewcza-kaisai/">
+<meta property="og:title" content="Krzywa grzewcza Kaisai Arctic: jak ustawić na obu sterownikach">
+<meta property="og:description" content="Krzywa grzewcza Kaisai Arctic (KHC, KHA): ścieżka w menu, krzywe 1–9, pułapki tłumaczenia, kolorowy sterownik z odchyłką i fabryczne nastawy.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-kaisai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-kaisai.jpg">
+<title>Krzywa grzewcza Kaisai Arctic: jak ustawić (2026) – Pompa w HA</title>
+<meta name="description" content="Krzywa grzewcza Kaisai Arctic (KHC, KHA): ścieżka w menu, krzywe 1–9, pułapki tłumaczenia, kolorowy sterownik z odchyłką i fabryczne nastawy.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Krzywa grzewcza Kaisai Arctic: jak ustawić (2026)","description":"Krzywa grzewcza Kaisai Arctic (KHC, KHA): ścieżka w menu, krzywe 1–9, pułapki tłumaczenia, kolorowy sterownik z odchyłką i fabryczne nastawy.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/krzywa-grzewcza-kaisai/","image":"https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-kaisai.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gdzie w Kaisai Arctic jest krzywa grzewcza?", "acceptedAnswer": {"@type": "Answer", "text": "Na czarno-białym sterowniku: MENU › NASTAWA TEMP. › POGODA UST. TEMP. › NISKA TEMP. TRYB-G STREFA1 › WŁ. i numer krzywej 1–9."}}, {"@type": "Question", "name": "Czy Kaisai ma przesunięcie krzywej?", "acceptedAnswer": {"@type": "Answer", "text": "Kolorowy sterownik ma „Odchyłkę temp.”. Czarno-biały nie ma: korygujesz numerem krzywej albo punktami krzywej 9."}}, {"@type": "Question", "name": "Czy to dotyczy Kaisai KHY?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. KHY (R290) ma inny, dotykowy sterownik z innymi parametrami."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Krzywa grzewcza Kaisai Arctic: jak ją ustawić i na co uważać</h1>
+    <p class="meta">12 grudnia 2026 · 5 min czytania</p>
+    <p class="lead">W pompach <b>Kaisai Arctic</b> (monobloki KHC-06RY1-B do KHC-16RY3-B i splity KHA z modułem KMK) krzywą grzewczą ustawiasz w menu <b>NASTAWA TEMP. › POGODA UST. TEMP.</b> Masz krzywe 1–8 z tabel i krzywą 9 z dwóch punktów. Kaisai ma jednak dwa różne sterowniki i polską instrukcję z błędami tłumaczenia. Tu znajdziesz obie ścieżki i fabryczne nastawy z instrukcji Kaisai.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>Czarno-biały sterownik (KJRH-120F): NASTAWA TEMP. › POGODA UST. TEMP. › NISKA TEMP. TRYB-G STREFA1 › WŁ. › numer krzywej 1–9.</li>
+      <li>Kolorowy sterownik (opcja): Ust. temp. otocz. › Typ krzywej (Standardowe / ECO / Niest.), Poziom temp. 1–8 i Odchyłka temp.</li>
+      <li>Fabryczna krzywa 9: 35°C wody przy −5°C i 28°C przy +7°C. T4HMIN −15°C, T4HMAX 25°C.</li>
+      <li>Kaisai KHY (R290) ma zupełnie inne sterowanie. Ten wpis go nie dotyczy.</li>
+    </ul></div>
+
+    <h2>Krzywa grzewcza Kaisai: który masz sterownik</h2>
+    <p>Arctic to pompy na płycie Midea M-Thermal. Standardowo na ścianie wisi czarno-biały sterownik przewodowy <b>KAISAI-KJRH-120F/BMKO</b> (tak podaje lista części do KHC-08RY3-B). Kaisai oferuje też sterownik kolorowy jako dodatek. Według ulotki Kaisai montuje go i konfiguruje tylko partner Klima-Therm.</p>
+    <p>Kaisai KHY-12PY3 i KHY-15PY3 (R290) to inna konstrukcja: ekran dotykowy, hasło serwisowe 22 i parametry Z16/Z17. Jeśli masz KHY, poniższe menu Cię nie dotyczy.</p>
+
+    <h2>Czarno-biały sterownik: gdzie włączyć krzywą</h2>
+    <ul>
+      <li>Na ekranie głównym naciśnij MENU i wybierz NASTAWA TEMP.</li>
+      <li>Wejdź w POGODA UST. TEMP.</li>
+      <li>Wybierz wiersz NISKA TEMP. TRYB-G STREFA1 (grzanie, strefa 1) i ustaw WŁ.</li>
+      <li>W oknie TYP UST.TEMP. OTOCZ. wybierz numer krzywej od 1 do 9 i zatwierdź OK.</li>
+    </ul>
+    <p><b>Pułapka tłumaczenia:</b> polska instrukcja Kaisai nazywa to samo menu raz „OBECNA TEMP.”, raz „NASTAWA TEMP.”, a obie tabele krzywych podpisuje jako „wysoka temperatura”. Pierwsza tabela to w rzeczywistości niska temperatura (podłogówka), co widać po liczbach. Szczegóły tabel 1–8 i krzywej 9 opisujemy w artykule <a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza Midea i Rotenso</a>, bo liczby są te same.</p>
+    <p>Obok jest TRYB EKO z MINUTNIKIEM EKO: druga krzywa na całą dobę albo na wybrane godziny. EKO ma najwyższy priorytet, a po jego wyłączeniu funkcję pogodową trzeba włączyć ponownie.</p>
+
+    <h2>Kolorowy sterownik Kaisai: typ krzywej i odchyłka</h2>
+    <p>Kolorowy sterownik ma inne nazwy. W „Ust. temp. otocz.” › Tryb ogrz. wybierasz <b>Typ krzywej temperatury</b>: Standardowe, ECO albo Niest. (niestandardowa). Dalej <b>Poziom temp.</b> to wybór jednej z 8 krzywych, a <b>Odchyłka temp.</b> pozwala nieznacznie podnieść albo obniżyć całą krzywą.</p>
+    <p>To wygodniejsze niż czarno-biały sterownik, który przesunięcia krzywej nie ma. Tam korygujesz numerem krzywej albo punktami krzywej 9. Zakresu odchyłki instrukcja nie podaje.</p>
+    <p>„32 krzywe pogodowe” z katalogu Kaisai to 8 krzywych w 4 wariantach, a nie 32 różne ustawienia.</p>
+
+    <h2>Fabryczne nastawy krzywej w Kaisai Arctic</h2>
+    <table><tr><th>Nr</th><th>Parametr</th><th>Fabrycznie</th><th>Zakres</th></tr>
+      <tr><td>3.2</td><td>t_T4_FRESH_H (co ile przelicza krzywą)</td><td>0,5 h</td><td>0,5–6 h</td></tr>
+      <tr><td>3.3</td><td>T4HMAX (powyżej nie grzeje domu)</td><td>25°C</td><td>20–35°C</td></tr>
+      <tr><td>3.4</td><td>T4HMIN (dolna granica grzania pompą)</td><td>−15°C</td><td>od −25°C</td></tr>
+      <tr><td>3.8</td><td>T1SetH1 (woda przy mrozie)</td><td>35°C</td><td>25–60°C</td></tr>
+      <tr><td>3.9</td><td>T1SetH2 (woda, gdy cieplej)</td><td>28°C</td><td>25–60°C</td></tr>
+      <tr><td>3.10</td><td>T4H1 (punkt „mróz”)</td><td>−5°C</td><td>−25–35°C</td></tr>
+      <tr><td>3.11</td><td>T4H2 (punkt „cieplej”)</td><td>7°C</td><td>−25–35°C</td></tr>
+    </table>
+    <p>Najczęstszy problem: punkt „mróz” na −5°C. Poniżej tej temperatury woda już nie rośnie, więc przy −15°C pompa daje te same 35°C. Ustaw T4H1 bliżej <a href="/blog/projektowa-temperatura-zewnetrzna/">projektowej temperatury dla swojej strefy</a> (w Polsce od −16°C do −24°C).</p>
+
+    <h2>Jak sprawdzić, jaką wodę liczy krzywa Kaisai</h2>
+    <p>Nie trzeba liczyć z wykresu. W MENU › PARAMETR OPERACJI sterownik pokazuje wiersz <b>T1S' C1</b> (w części instrukcji „KRZYW. TEMP. KLIM. TIS' C1”), czyli temperaturę wody wyliczoną z krzywej dla strefy 1. Obok jest <b>T1</b>, czyli woda, która naprawdę wychodzi z pompy.</p>
+    <p>Porównaj obie liczby w mroźny poranek. Jeśli T1 długo nie dochodzi do wyliczonej, pompa nie nadąża. Jeśli dochodzi, a w domu jest chłodno, za niska jest sama krzywa.</p>
+
+    <div class="wskrocie"><b>Zamiast zaglądać do menu co rano</b>
+      <p>Sterownik pokazuje jedną liczbę naraz, i to schowaną w menu. Moduł <b>Pompa w HA</b> podłączasz dwiema żyłami do sterownika Kaisai Arctic (zaciski H1/H2). W Home Assistant widzisz wtedy na jednym wykresie wodę wyliczoną z krzywej, wodę faktyczną, temperaturę na dworze, starty sprężarki i COP, bez chmury producenta.</p>
+      <p>Po jednej mroźnej nocy wiesz, czy za niska jest krzywa, czy pompa nie nadąża. Bez zgadywania i bez czekania tygodnia.</p>
+      <p><b>Start kosztuje 0 zł</b> (odczyty i panel). Pro z kosztami w zł, raportem i alarmami: 149 zł. Gotowy zestaw z modułem: od 499 zł. Czy Twój sterownik pasuje, sprawdzisz po zdjęciu tabliczki.</p>
+      <p><a href="/sprawdz/?src=blog-krzywa-kaisai">📷 Sprawdź swoją pompę za 0 zł →</a></p>
+    </div>
+
+    <h2>Jak ustawić krzywą grzewczą Kaisai krok po kroku</h2>
+    <ul>
+      <li>Zrób zdjęcie każdej strony menu KONF. TRYB GRZANIA, zanim cokolwiek zmienisz.</li>
+      <li>Krzywe 1–8: niższy numer to cieplejsza woda. Zmieniaj o jeden numer.</li>
+      <li>Krzywa 9, za zimno tylko przy mrozie: podnieś T1SetH1 albo obniż T4H1.</li>
+      <li>Krzywa 9, za ciepło w łagodne dni: obniż T1SetH2.</li>
+      <li>Zmieniaj jeden parametr naraz, po 1–2°C, i czekaj co najmniej dobę.</li>
+    </ul>
+    <p>Menu DLA SERWISANTA jest dla instalatora, hasło według instrukcji to 234. Po wyjściu z niego sterownik wyłącza jednostkę, więc na ekranie głównym włącz ponownie grzanie i ciepłą wodę klawiszem ON/OFF. Punkty krzywej 9 policzysz w <a href="/kalkulator-krzywej-grzewczej/">darmowym kalkulatorze krzywej grzewczej</a>.</p>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Gdzie w Kaisai Arctic jest krzywa grzewcza?</h3><p>Na czarno-białym sterowniku: MENU › NASTAWA TEMP. › POGODA UST. TEMP. › NISKA TEMP. TRYB-G STREFA1 › WŁ. i numer krzywej 1–9.</p>
+    <h3>Czy Kaisai ma przesunięcie krzywej?</h3><p>Kolorowy sterownik ma „Odchyłkę temp.”. Czarno-biały nie ma: korygujesz numerem krzywej albo punktami krzywej 9.</p>
+    <h3>Czy to dotyczy Kaisai KHY?</h3><p>Nie. KHY (R290) ma inny, dotykowy sterownik z innymi parametrami.</p>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Kaisai: instrukcja montażu i obsługi Arctic (v18), tabela parametrów s. 65; instrukcja sterownika przewodowego, s. 13–14 i 28.</li>
+      <li>Kaisai: instrukcja obsługi kolorowego kontrolera Arctic R32, s. 36–40; ulotka „Kolorowa nowość w ofercie Kaisai”.</li>
+      <li>Kaisai: instrukcja KHY R290 (v7), s. 7–12; katalog pomp ciepła 2026, s. 31–33; lista części KHC-08RY3-B, s. 9.</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic w Home Assistant: który model pasuje</a></li><li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza Midea i Rotenso</a></li><li><a href="/blog/korekta-krzywej-grzewczej/">Jak poprawić krzywą grzewczą</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>

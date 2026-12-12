@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/krzywa-grzewcza-galmet/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/krzywa-grzewcza-galmet/">
+<meta property="og:title" content="Krzywa grzewcza Galmet Prima: domyślna krzywa 4 i zalecenia Galmetu">
+<meta property="og:description" content="Krzywa grzewcza Galmet Prima (8GT–16GT): domyślna krzywa 4, ECO 6, zalecane T4HMIN −25°C zamiast −15°C i ścieżka w menu krok po kroku.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-galmet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-galmet.jpg">
+<title>Krzywa grzewcza Galmet Prima: jak ustawić (2026) – Pompa w HA</title>
+<meta name="description" content="Krzywa grzewcza Galmet Prima (8GT–16GT): domyślna krzywa 4, ECO 6, zalecane T4HMIN −25°C zamiast −15°C i ścieżka w menu krok po kroku.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Krzywa grzewcza Galmet Prima: jak ustawić (2026)","description":"Krzywa grzewcza Galmet Prima (8GT–16GT): domyślna krzywa 4, ECO 6, zalecane T4HMIN −25°C zamiast −15°C i ścieżka w menu krok po kroku.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/krzywa-grzewcza-galmet/","image":"https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-galmet.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jaka jest domyślna krzywa w Galmet Prima?", "acceptedAnswer": {"@type": "Answer", "text": "Krzywa 4, a w trybie ECO krzywa 6. Tak podaje poradnik konfiguracji Galmetu."}}, {"@type": "Question", "name": "Czy zmienić T4HMIN w Galmet Prima?", "acceptedAnswer": {"@type": "Answer", "text": "Galmet w poradniku proponuje −25°C zamiast fabrycznych −15°C we wszystkich wariantach instalacji. Zmianę zostaw instalatorowi."}}, {"@type": "Question", "name": "Gdzie jest krzywa grzewcza w Galmet Prima?", "acceptedAnswer": {"@type": "Answer", "text": "MENU › NASTAWA TEMP. › POGODA UST. TEMP › NISKA TEMP. TRYB-G STREFA 1 › WŁ. i numer krzywej."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Krzywa grzewcza Galmet Prima: jak ją ustawić i czego Galmet zaleca zmienić</h1>
+    <p class="meta">12 grudnia 2026 · 4 min czytania</p>
+    <p class="lead">W pompie <b>Galmet Prima</b> (8GT, 10GT, 3F 12GT, 3F 16GT) krzywa grzewcza jest fabrycznie ustawiona na <b>krzywą 4</b>, a w trybie ECO na <b>krzywą 6</b>. Galmet jako jedyny z tej rodziny pomp podaje to wprost. W poradniku konfiguracji zaleca też zmienić dwie granice pracy, które w fabryce mają inne wartości. Tu masz ścieżkę w menu, te różnice i to, jak sprawdzić efekt.</p>
+    <div class="wskrocie"><b>W skrócie</b><ul>
+      <li>Ścieżka: MENU › NASTAWA TEMP. › POGODA UST. TEMP › NISKA TEMP. TRYB-G STREFA 1 › WŁ. › numer krzywej.</li>
+      <li>Domyślnie krzywa 4, w trybie ECO krzywa 6 (niski i wysoki zakres temperatur).</li>
+      <li>Galmet zaleca T4HMIN −25°C (fabrycznie −15°C) i T4HMAX 35°C (fabrycznie 25°C).</li>
+      <li>Krzywa 9 fabrycznie: 35°C przy −5°C i 28°C przy +7°C, zakres T1SetH 25–65°C.</li>
+    </ul></div>
+
+    <h2>Krzywa grzewcza Galmet: co to za sterownik</h2>
+    <p>Prima R32 to monoblok, który Galmet sprzedaje pod własną marką. Na okładce instrukcji montażu stoi wprost „M-thermal Mono”, czyli płyta Midea. Dlatego krzywe 1–8, krzywa 9 i tryb ECO działają tak samo jak w Midea i Rotenso. Liczby z tabel opisujemy w artykule <a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza Midea i Rotenso</a>.</p>
+    <p>Starsza Prima Split ma na stronie Galmetu status produktu wycofanego z oferty. Menu krzywej jest w niej takie samo.</p>
+
+    <h2>Gdzie w menu Galmet Prima włączyć krzywą</h2>
+    <ul>
+      <li>Naciśnij MENU i wybierz NASTAWA TEMP.</li>
+      <li>Wejdź w POGODA UST. TEMP.</li>
+      <li>Przy wierszu NISKA TEMP. TRYB-G STREFA 1 ustaw WŁ.</li>
+      <li>W oknie TYP UST. TEMP. OTOCZ. wybierz numer krzywej i zatwierdź OK.</li>
+    </ul>
+    <p>Po włączeniu krzywej nie zmienisz temperatury wody strzałkami na ekranie głównym. Sterownik zapyta, czy wyłączyć funkcję pogodową. To normalne.</p>
+
+    <h2>Domyślna krzywa 4 i ECO 6: co to znaczy</h2>
+    <p>Poradnik Galmetu podaje, że domyślna jest krzywa 4, a w trybie ECO krzywa 6. Krzywa 4 na niskim zakresie (podłogówka) daje około 35°C wody przy −20°C i 28°C przy +20°C. Na wysokim zakresie (grzejniki) to około 50°C i 45°C.</p>
+    <p>To środek skali, ustawienie „na każdy dom”. Niższy numer daje cieplejszą wodę, wyższy chłodniejszą. Jeśli przy mrozie jest za zimno, spróbuj krzywej 3. Jeśli w łagodne dni jest za ciepło, spróbuj 5.</p>
+
+    <h2>Fabrycznie a zalecane przez Galmet</h2>
+    <p>Poradnik konfiguracji ma tabelę z kolumną „Domyślna” i proponowanymi ustawieniami dla 6 wariantów instalacji. Przy krzywej najważniejsze są dwie różnice:</p>
+    <table><tr><th>Parametr</th><th>Co robi</th><th>Fabrycznie</th><th>Galmet zaleca</th></tr>
+      <tr><td>T4HMIN</td><td>najniższa temperatura na dworze dla grzania pompą</td><td>−15°C</td><td>−25°C</td></tr>
+      <tr><td>T4HMAX</td><td>powyżej tej temperatury pompa nie grzeje domu</td><td>25°C</td><td>35°C</td></tr>
+      <tr><td>t_T4_FRESH_H</td><td>co ile pompa przelicza krzywą</td><td>0,5 h</td><td>0,5 h</td></tr>
+      <tr><td>T1SetH1 / T1SetH2</td><td>woda w punkcie „mróz” / „cieplej”</td><td>35 / 28°C</td><td>bez zmian</td></tr>
+      <tr><td>T4H1 / T4H2</td><td>temperatura na dworze dla tych punktów</td><td>−5 / 7°C</td><td>bez zmian</td></tr>
+    </table>
+    <p>Jeśli instalator zostawił wartości fabryczne, przy −18°C pompa może przestać grzać dom i oddać pracę grzałce. Sprawdź T4HMIN w menu DLA SERWISANTA › KONF. TRYB GRZANIA. Galmet zaleca też dT5_ON 5°C (fabrycznie 10°C) i T4DHWMIN −25°C dla ciepłej wody.</p>
+
+    <h2>Jak sprawdzić, jaką wodę liczy krzywa Galmet</h2>
+    <p>Nie trzeba liczyć z wykresu. W MENU › PARAMETR OPERACJI sterownik pokazuje wiersz <b>T1S' C1</b> (w części instrukcji „KRZYW. TEMP. KLIM. TIS' C1”), czyli temperaturę wody wyliczoną z krzywej dla strefy 1. Obok jest <b>T1</b>, czyli woda, która naprawdę wychodzi z pompy.</p>
+    <p>Porównaj obie liczby w mroźny poranek. Jeśli T1 długo nie dochodzi do wyliczonej, pompa nie nadąża. Jeśli dochodzi, a w domu jest chłodno, za niska jest sama krzywa.</p>
+
+    <div class="wskrocie"><b>Zamiast zaglądać do menu co rano</b>
+      <p>Sterownik pokazuje jedną liczbę naraz, i to schowaną w menu. Moduł <b>Pompa w HA</b> podłączasz dwiema żyłami do sterownika Galmet Prima (zaciski H1/H2). W Home Assistant widzisz wtedy na jednym wykresie wodę wyliczoną z krzywej, wodę faktyczną, temperaturę na dworze, starty sprężarki i COP, bez chmury producenta.</p>
+      <p>Po jednej mroźnej nocy wiesz, czy za niska jest krzywa, czy pompa nie nadąża. Bez zgadywania i bez czekania tygodnia.</p>
+      <p><b>Start kosztuje 0 zł</b> (odczyty i panel). Pro z kosztami w zł, raportem i alarmami: 149 zł. Gotowy zestaw z modułem: od 499 zł. Czy Twój sterownik pasuje, sprawdzisz po zdjęciu tabliczki.</p>
+      <p><a href="/sprawdz/?src=blog-krzywa-galmet">📷 Sprawdź swoją pompę za 0 zł →</a></p>
+    </div>
+
+    <h2>Jak ustawić krzywą grzewczą Galmet krok po kroku</h2>
+    <ul>
+      <li>Zrób zdjęcie każdej strony menu KONF. TRYB GRZANIA, zanim cokolwiek zmienisz.</li>
+      <li>Krzywe 1–8: niższy numer to cieplejsza woda. Zmieniaj o jeden numer.</li>
+      <li>Krzywa 9, za zimno tylko przy mrozie: podnieś T1SetH1 albo obniż T4H1.</li>
+      <li>Krzywa 9, za ciepło w łagodne dni: obniż T1SetH2.</li>
+      <li>Zmieniaj jeden parametr naraz, po 1–2°C, i czekaj co najmniej dobę.</li>
+    </ul>
+    <p>Menu DLA SERWISANTA jest dla instalatora, hasło według instrukcji to 234. Po wyjściu z niego sterownik wyłącza jednostkę, więc na ekranie głównym włącz ponownie grzanie i ciepłą wodę klawiszem ON/OFF. Punkty krzywej 9 policzysz w <a href="/kalkulator-krzywej-grzewczej/">darmowym kalkulatorze krzywej grzewczej</a>.</p>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Jaka jest domyślna krzywa w Galmet Prima?</h3><p>Krzywa 4, a w trybie ECO krzywa 6. Tak podaje poradnik konfiguracji Galmetu.</p>
+    <h3>Czy zmienić T4HMIN w Galmet Prima?</h3><p>Galmet w poradniku proponuje −25°C zamiast fabrycznych −15°C we wszystkich wariantach instalacji. Zmianę zostaw instalatorowi.</p>
+    <h3>Gdzie jest krzywa grzewcza w Galmet Prima?</h3><p>MENU › NASTAWA TEMP. › POGODA UST. TEMP › NISKA TEMP. TRYB-G STREFA 1 › WŁ. i numer krzywej.</p>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla">
+      <li>Galmet: „Konfiguracja sterownika i pierwsze uruchomienie Prima” (2025), s. 4–15 (warianty), s. 9–10 (tabela „Domyślna” i proponowane), s. 22–23 (krzywe, ECO), s. 39.</li>
+      <li>Galmet: instrukcja montażu i obsługi „M-thermal Mono” Prima (2022), s. 1.</li>
+      <li>Strona Galmet: Prima R32 6–16 i Prima Split R32 (produkt archiwalny), stan na grudzień 2026.</li>
+    </ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/galmet-prima-home-assistant/">Galmet Prima w Home Assistant</a></li><li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza Midea i Rotenso</a></li><li><a href="/blog/grzalka-w-pompie-ciepla/">Grzałka w pompie ciepła</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261115b" defer></script>
+</body>
+</html>
