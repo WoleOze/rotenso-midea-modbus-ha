@@ -8,21 +8,21 @@
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="Pompa w HA">
 <meta property="og:url" content="https://pompa.woleoze.pl/blog/samsung-ehs-home-assistant/">
-<meta property="og:title" content="Samsung EHS w Home Assistant: moduł MIM-B19N, NASA i SmartThings">
-<meta property="og:description" content="Samsung EHS (Mono R290, HT Quiet, ClimateHub) w Home Assistant: moduł Modbus MIM-B19N, projekty NASA na ESP32 i SmartThings. Co odczytasz i co wybrać.">
+<meta property="og:title" content="Samsung EHS w Home Assistant: ESP32, RS-485 czy Modbus">
+<meta property="og:description" content="Czy ESP32 z RS-485 zadziała z pompą Samsung EHS split lub mono? Zaciski F1/F2, protokół NASA, moduł MIM-B19N i płatne SmartThings: co wybrać do HA.">
 <meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-samsung-ehs-home-assistant.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-samsung-ehs-home-assistant.jpg">
-<title>Samsung EHS w Home Assistant: Modbus i NASA (2026) – Pompa w HA</title>
-<meta name="description" content="Samsung EHS (Mono R290, HT Quiet, ClimateHub) w Home Assistant: moduł Modbus MIM-B19N, projekty NASA na ESP32 i SmartThings. Co odczytasz i co wybrać.">
+<title>Samsung EHS w Home Assistant: ESP32, RS-485 czy Modbus</title>
+<meta name="description" content="Czy ESP32 z RS-485 zadziała z pompą Samsung EHS split lub mono? Zaciski F1/F2, protokół NASA, moduł MIM-B19N i płatne SmartThings: co wybrać do HA.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/blog/blog.css?v=1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Samsung EHS w Home Assistant: Modbus i NASA (2026)","description":"Samsung EHS (Mono R290, HT Quiet, ClimateHub) w Home Assistant: moduł Modbus MIM-B19N, projekty NASA na ESP32 i SmartThings. Co odczytasz i co wybrać.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/samsung-ehs-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-samsung-ehs-home-assistant.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"Samsung EHS w Home Assistant: ESP32, RS-485 czy Modbus","description":"Czy ESP32 z RS-485 zadziała z pompą Samsung EHS split lub mono? Zaciski F1/F2, protokół NASA, moduł MIM-B19N i płatne SmartThings: co wybrać do HA.","datePublished":"2026-12-12","dateModified":"2026-12-27","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/samsung-ehs-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-samsung-ehs-home-assistant.jpg"}
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jaki moduł Modbus do Samsung EHS?", "acceptedAnswer": {"@type": "Answer", "text": "Oficjalny to MIM-B19N (lub MIM-B19NT), montowany w jednostce zewnętrznej. Modbus RTU 9600 8E1 na zaciskach R1/R2."}}, {"@type": "Question", "name": "Czy Samsung EHS działa z ESPHome?", "acceptedAnswer": {"@type": "Answer", "text": "Są projekty czytające magistralę NASA na ESP32, ale to nie oficjalne rozwiązanie Samsunga i nie każde dane EHS są w nich opisane."}}, {"@type": "Question", "name": "Czy Samsung EHS to Midea?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. To platforma Samsunga z własnym protokołem NASA."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy gotowy moduł ESP32 z RS-485 będzie działał z Samsung EHS split 5 kW?", "acceptedAnswer": {"@type": "Answer", "text": "Nasz nie. Własny ESP32 może działać na zaciskach F1/F2 z projektem ESPHome dla protokołu NASA, jeśli płyta sterująca pompy go używa."}}, {"@type": "Question", "name": "Do których zacisków Samsunga podłączyć RS-485?", "acceptedAnswer": {"@type": "Answer", "text": "Do F1 i F2: przewód A do F1, przewód B do F2. Jeśli dane się nie pojawiają, zamień je miejscami. Zaciski F3 i F4 sterownika ściennego wymagają innego układu."}}, {"@type": "Question", "name": "Jaki moduł Modbus do Samsung EHS?", "acceptedAnswer": {"@type": "Answer", "text": "Oficjalny to MIM-B19N (lub MIM-B19NT), montowany w jednostce zewnętrznej. Modbus RTU 9600 8E1 na zaciskach R1/R2."}}, {"@type": "Question", "name": "Czy Samsung EHS działa z ESPHome?", "acceptedAnswer": {"@type": "Answer", "text": "Tak, przez projekty społeczności, takie jak esphome-samsung-nasa. To nie jest oficjalne rozwiązanie Samsunga i nie każdy model ma potwierdzone działanie."}}, {"@type": "Question", "name": "Czy Samsung EHS to Midea?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. To platforma Samsunga z własnym protokołem NASA."}}]}</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
@@ -30,19 +30,19 @@
 <main>
   <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
   <article>
-    <h1>Pompa ciepła Samsung EHS w Home Assistant: trzy drogi</h1>
-    <p class="meta">12 grudnia 2026 · 3 min czytania</p>
-    <p class="lead"><b>Samsung EHS</b> to własna platforma Samsunga z protokołem NASA, a nie Midea. Do <b>Home Assistant</b> prowadzą trzy drogi: oficjalny moduł Modbus <b>MIM-B19N</b>, projekty społeczności czytające magistralę NASA i chmura SmartThings. Każda daje coś innego. Tu masz porównanie i to, czego nie dostaniesz.</p>
+    <h1>Samsung EHS w Home Assistant: czy ESP32 z RS-485 zadziała?</h1>
+    <p class="meta">12 grudnia 2026 · aktualizacja 27 grudnia 2026 · 3 min czytania</p>
+    <p class="lead"><b>Nasz gotowy moduł z pompą Samsung EHS nie zadziała.</b> Samsung ma własny protokół NASA, a my nie mamy jeszcze do niego programu. Zwykły ESP32 z RS-485 da się podłączyć, ale program z projektu społeczności musisz wgrać sam.</p>
     <div class="wskrocie"><b>W skrócie</b><ul>
-      <li>MIM-B19N: oficjalny moduł Samsunga w jednostce zewnętrznej, Modbus RTU 9600 8E1. Temperatury, zadane CWU i wody, tryby, błędy.</li>
-      <li>NASA na ESP32 (esphome_samsung_hvac_bus) albo na F3/F4 (samsung-nasa-mqtt): więcej danych, bez dokupowania modułu, ale na własną odpowiedzialność.</li>
-      <li>SmartThings: najprostsze, ale użytkownicy oceniają je słabo, a CWU to tylko włącz/wyłącz.</li>
-      <li>Moduł Pompa w HA do Samsunga nie pasuje. Samsung jest w ankiecie na następną markę.</li>
+      <li>Moduł Pompa w HA: nie działa z Samsungiem.</li>
+      <li>Własny ESP32 z RS-485: tak, na zaciskach F1/F2 i z projektem ESPHome dla NASA.</li>
+      <li>MIM-B19N: tak, oficjalny moduł Modbus Samsunga.</li>
+      <li>SmartThings: tak, ale dostęp z Home Assistant jest płatny.</li>
     </ul></div>
 
-    <h2>Samsung EHS to nie Midea</h2>
-    <p>Samsung komunikuje się po szynach F1/F2 (jednostki) i F3/F4 (sterownik przewodowy) własnym protokołem NASA. Nie ma zacisków H1/H2 jak sterowniki Midea, więc nasz moduł nie ma się do czego podłączyć. Dotyczy to EHS Mono R290 (5, 8, 12, 16 kW), Mono HT Quiet i ClimateHub.</p>
-    <p>Uwaga: Immergas Magis Pro V2 i Combo V2 mają jednostkę Samsunga, więc wszystko poniżej dotyczy też ich.</p>
+    <h2>Split 5 kW: co sprawdzić przed zakupem</h2>
+    <p>Projekt esphome-samsung-nasa obsługuje płyty sterujące MIM-E03CN, MIM-E03DN i MIM-E03EN. Starszych pomp bez protokołu NASA nie obsługuje. Potwierdzenie znaleźliśmy dla monobloku R290 5 kW, dla splitu 5 kW nie, więc najpierw zapytaj w projekcie o swój model.</p>
+    <p>Immergas Magis Pro V2 i Combo V2 mają jednostkę Samsunga, więc dotyczy ich to samo.</p>
 
     <h2>Droga 1: moduł Modbus MIM-B19N</h2>
     <p>MIM-B19N (lub MIM-B19NT) montuje się w jednostce zewnętrznej. Łączy się z nią po F1/F2, a zasilanie 12 V bierze z płyty głównej. Na zaciskach R1/R2 wystawia Modbus RTU: 9600 bodów, 8E1.</p>
@@ -56,26 +56,40 @@
     </table>
     <p>W podstawowej mapie nie ma mocy elektrycznej ani przesunięcia krzywej. Projekt <a href="https://github.com/ZimKev/MIM-B19n_Modbus">MIM-B19n_Modbus</a> pokazuje, jak przez rejestry 6000/7000 wyciągnąć dodatkowe dane NASA (Hz sprężarki, przepływ, krzywą). Autor sam nazywa to eksperymentem. Moduł obsługuje jednego klienta Modbus, a przy zrywaniu połączenia pomagał rezystor 120 Ω na końcu linii.</p>
 
-    <h2>Droga 2: magistrala NASA bez modułu Samsunga</h2>
+    <h2>Droga 2: ESP32 z RS-485 na zaciskach F1/F2</h2>
+    <p>Dwa projekty do wyboru:</p>
     <ul>
-      <li><a href="https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus">esphome_samsung_hvac_bus</a>: ESP32 z RS-485 na F1/F2, ESPHome. Aktywny projekt, głównie dla klimatyzatorów; przy pompach powietrze-woda autorzy piszą o zgłoszeniach, że działa.</li>
-      <li><a href="https://github.com/70p4z/samsung-nasa-mqtt">samsung-nasa-mqtt</a>: Python na małym komputerze, podłączony do F3/F4. Autor ma Mono Gen 7 R290 i steruje prawie wszystkim, łącznie z ustawieniami FSV. Na F1/F2 mu nie działało.</li>
+      <li><a href="https://github.com/Beormund/esphome-samsung-nasa" target="_blank" rel="noopener">esphome-samsung-nasa</a>: ESPHome tylko do pomp ciepła Samsunga. Odczytuje m.in. temperatury zasilania i powrotu, przepływ, częstotliwość sprężarki, pobraną i oddaną energię. Pozwala zmieniać nastawy CWU i ogrzewania oraz ustawienia FSV.</li>
+      <li><a href="https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus" target="_blank" rel="noopener">esphome_samsung_hvac_bus</a>: głównie do klimatyzatorów, obejmuje też pompy ciepła.</li>
     </ul>
-    <p>Wpięcie się w magistralę jednostek to ingerencja w instalację. Przy pompie na gwarancji najpierw zapytaj instalatora.</p>
+    <p>Podłączenie według esphome-samsung-nasa:</p>
+    <table><tr><th>Płytka z RS-485</th><th>Płyta sterująca Samsunga</th></tr>
+      <tr><td>A</td><td>F1</td></tr>
+      <tr><td>B</td><td>F2</td></tr>
+      <tr><td>Zasilanie +12 V</td><td>V1</td></tr>
+      <tr><td>Masa</td><td>V2</td></tr>
+    </table>
+    <ul>
+      <li><b>Wyłącz zasilanie pompy</b>, bo w obudowie jest napięcie sieciowe. Przy gwarancji najpierw zapytaj instalatora.</li>
+      <li><b>Na V1 jest 12 V.</b> Płytkę na 5 V zasil osobnym zasilaczem, inaczej możesz ją uszkodzić.</li>
+      <li><b>Brak danych?</b> Zamień miejscami A i B.</li>
+      <li><b>Nie podłączaj się do F3/F4.</b> To zaciski sterownika ściennego i zwykły RS-485 tam nie zadziała.</li>
+    </ul>
 
     <h2>Droga 3: SmartThings</h2>
-    <p>Potrzebny jest moduł Wi-Fi Samsunga. Oficjalna integracja SmartThings w Home Assistant tworzy termostat tylko wtedy, gdy strefa ma komplet funkcji, inaczej dostajesz pojedyncze czujniki. Użytkownicy zgłaszają braki ustawień, a CWU to tylko włącz/wyłącz. To dobre na start, słabe do analizy.</p>
-
+    <p>Potrzebny jest moduł Wi-Fi Samsunga i konto SmartThings. Uwaga na koszt: dokumentacja Home Assistant podaje, że dostęp wymaga teraz <b>płatnego planu SmartThings API</b>. W USA to 4,99 dolara miesięcznie plus podatek. Bez planu integracja nie połączy się z pompą, choć sama aplikacja SmartThings pozostaje bezpłatna.</p>
     <div class="wskrocie"><b>Masz Samsung EHS i Home Assistant? Tak przyspieszysz obsługę swojej marki</b>
-      <p>Nie sprzedamy Ci modułu, który nie pasuje. Każdą nową markę zaczynamy od <b>pierwszego testera</b>: właściciela, który ma tę pompę i Home Assistant OS. Na jego pompie sprawdzamy odczyty, zanim cokolwiek trafi do sprzedaży.</p>
+      <p>Nie sprzedamy Ci modułu, który nie pasuje. Każdą nową markę zaczynamy od pierwszego testera: właściciela, który ma tę pompę i Home Assistant OS. Na jego pompie sprawdzamy odczyty, zanim cokolwiek trafi do sprzedaży.</p>
       <p>W grupie na Facebooku „Pompa Ciepła – Home Assistant” głosujemy, która marka idzie następna. Im więcej zgłoszeń z jednej marki, tym szybciej.</p>
       <p><a href="mailto:pompa@woleoze.pl?subject=Samsung%20EHS%3A%20chc%C4%99%20by%C4%87%20testerem%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20z%20tabliczki%3A%0AJaki%20sterownik%20na%20%C5%9Bcianie%3A%0ACzy%20masz%20Home%20Assistant%20OS%20%28tak/nie%29%3A%0A">✉️ Zgłoś się jako tester Samsung EHS →</a></p>
       <p>Masz jeszcze inną pompę w domu albo u rodziców? <a href="/sprawdz/?src=blog-samsung">Sprawdź za 0 zł, czy pasuje</a> po zdjęciu tabliczki.</p>
     </div>
 
     <h2>Najczęstsze pytania</h2>
+    <h3>Czy gotowy moduł ESP32 z RS-485 będzie działał z Samsung EHS split 5 kW?</h3><p>Nasz nie. Własny ESP32 może działać na zaciskach F1/F2 z projektem ESPHome dla protokołu NASA, jeśli płyta sterująca pompy go używa.</p>
+    <h3>Do których zacisków Samsunga podłączyć RS-485?</h3><p>Do F1 i F2: przewód A do F1, przewód B do F2. Jeśli dane się nie pojawiają, zamień je miejscami. Zaciski F3 i F4 sterownika ściennego wymagają innego układu.</p>
     <h3>Jaki moduł Modbus do Samsung EHS?</h3><p>Oficjalny to MIM-B19N (lub MIM-B19NT), montowany w jednostce zewnętrznej. Modbus RTU 9600 8E1 na zaciskach R1/R2.</p>
-    <h3>Czy Samsung EHS działa z ESPHome?</h3><p>Są projekty czytające magistralę NASA na ESP32, ale to nie oficjalne rozwiązanie Samsunga i nie każde dane EHS są w nich opisane.</p>
+    <h3>Czy Samsung EHS działa z ESPHome?</h3><p>Tak, przez projekty społeczności, takie jak esphome-samsung-nasa. To nie jest oficjalne rozwiązanie Samsunga i nie każdy model ma potwierdzone działanie.</p>
     <h3>Czy Samsung EHS to Midea?</h3><p>Nie. To platforma Samsunga z własnym protokołem NASA.</p>
 
     <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
@@ -86,8 +100,8 @@
     <ul class="zrodla">
       <li>Samsung: instrukcja „Modbus Interface Module MIM-B19N/MIM-B19NT”, s. 17–18; karty EHS Mono R290 i Mono HT Quiet.</li>
       <li>TapHome: zgodność Samsung MIM-B19N EHS (mapa rejestrów).</li>
-      <li>Repozytoria ZimKev/MIM-B19n_Modbus, glynhudson/samsung-modbus-mim-b19n, omerfaruk-aran/esphome_samsung_hvac_bus, 70p4z/samsung-nasa-mqtt.</li>
-      <li>Home Assistant: dokumentacja integracji SmartThings; forum OpenEnergyMonitor (tabela komunikatów NASA).</li>
+      <li>Repozytoria ZimKev/MIM-B19n_Modbus, glynhudson/samsung-modbus-mim-b19n, Beormund/esphome-samsung-nasa (także zgłoszenie nr 103 o zamianie A i B), omerfaruk-aran/esphome_samsung_hvac_bus, 70p4z/samsung-nasa-mqtt (monoblok R290 5 kW, zaciski F3/F4); stan na 27.12.2026.</li>
+      <li>Home Assistant: dokumentacja integracji SmartThings (wymagany płatny plan API); forum OpenEnergyMonitor (tabela komunikatów NASA).</li>
     </ul>
   </article>
 
