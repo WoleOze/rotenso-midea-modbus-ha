@@ -100,7 +100,7 @@ Szczegóły i pułapki: [docs/podlaczenie.md](docs/podlaczenie.md).
 [![Dodaj repozytorium dodatku do Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FWoleOze%2Frotenso-midea-modbus-ha)
 
 1. Kliknij przycisk wyżej (albo ten z maila) i zainstaluj dodatek **Pompa w HA**.
-2. Otwórz panel **Pompa – instalator**, wklej klucz i kliknij **Zainstaluj**.
+2. Otwórz panel **Pompa – instalator**, wklej klucz, zaznacz zgodę na uruchomienie licencji i kliknij **Uruchom i zainstaluj**.
 3. Dodatek sam zapisze pakiety w `packages/pompa_ha/`, dopisze jedną linię `packages:` do `configuration.yaml` (z kopią), sprawdzi konfigurację, doda pulpit **Pompa** i zrestartuje HA.
 
 W panelu jest też **Diagnostyka** (co działa, co poprawić) i **Wyślij raport** do wsparcia. Nikt nie łączy się z twoim HA z zewnątrz. HA w Dockerze: pobierz ZIP z linku w mailu i wgraj pliki ręcznie.
@@ -144,7 +144,7 @@ nie musisz wgrywać `pompa.js`/`koszty.js`/`raport.js` ręcznie.
    Dla trzech kart dodaj trzy karty z `karta: pompa`, `karta: koszty`, `karta: raport`
    (ten sam klucz).
 
-4. **Pakiety Pro** (pliki YAML + ESPHome) pobierz jako ZIP z linku z maila
+4. Uruchom klucz linkiem z maila (raz, ze zgodą). **Pakiety Pro** (pliki YAML + ESPHome) pobierz jako ZIP z linku z maila
    (`/v1/pakiety?klucz=…`) i rozpakuj do `/config/packages/` (oraz, dla modułu,
    wgraj `esphome/pompa-modbus.yaml` w ESPHome). Po zmianach: **Narzędzia
    programisty → YAML → Sprawdź konfigurację → Zrestartuj**.

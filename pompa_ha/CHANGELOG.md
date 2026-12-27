@@ -1,5 +1,8 @@
 # Zmiany
 
+## 1.7.0
+- Nowy klucz Pro uruchamiasz sam: po wklejeniu zaznaczasz zgodę i klikasz „Uruchom i zainstaluj”. Potwierdzenie przychodzi mailem. Klucze kupione wcześniej działają bez zmian.
+
 ## 1.6.0
 - Dodatek sam sprawdza co godzinę, czy na serwerze są nowe pakiety Pro. Gdy są, dostajesz powiadomienie w Home Assistant, a w panelu przycisk „Zaktualizuj teraz” (ustawienia i zmiany na pulpicie zostają).
 - Bramka LAN: pakiet czyta pompę małymi porcjami, więc bieżące dane (temperatury, sprężarka) działają też z bramkami ustawionymi fabrycznie (UART AutoFrame).

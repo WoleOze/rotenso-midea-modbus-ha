@@ -31,7 +31,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-WERSJA = "1.6.0"
+WERSJA = "1.7.0"
 SERWER = os.environ.get("POMPA_SERWER", "https://rotenso-licencje.strefa-tradingu.workers.dev")
 PRO_JS = os.environ.get(
     "POMPA_PRO_JS",
@@ -108,6 +108,14 @@ blokada = threading.Lock()
 
 class Blad(Exception):
     """Błąd z komunikatem dla klienta (po polsku, z podpowiedzią)."""
+
+
+class PotrzebnaZgoda(Blad):
+    """Nowy klucz: klient uruchamia licencję sam, po zaznaczeniu zgody (treść zgody przychodzi z serwera)."""
+
+    def __init__(self, tekst):
+        super().__init__("Zaznacz zgodę pod kluczem i kliknij „Uruchom i zainstaluj”.")
+        self.tekst = tekst
 
 
 # --- stan dodatku ----------------------------------------------------------------
@@ -590,6 +598,25 @@ def stan_klucza(klucz):
     return (odp or {}).get("status") if st in (200, 404) else None
 
 
+def uruchom_klucz(klucz, zgoda):
+    """Klucz kupiony od 27.12.2026 czeka na zgodę klienta (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta)."""
+    if not zgoda:
+        _, odp = serwer("GET", "/v1/stan?" + q(klucz=klucz))
+        tekst = (odp or {}).get("zgoda_tekst")
+        if not tekst:
+            raise Blad("Nie mogę pobrać treści zgody z serwera licencji. Spróbuj ponownie za chwilę.")
+        raise PotrzebnaZgoda(tekst)
+    st, odp = serwer("POST", "/v1/aktywuj", {"klucz": klucz, "inst": stan["inst"], "zgoda": True})
+    if st != 200 or (odp or {}).get("status") != "aktywny":
+        raise Blad("Serwer licencji nie uruchomił klucza. Spróbuj ponownie za chwilę albo napisz na pompa@woleoze.pl.")
+    # zapis na serwerze rozchodzi się do minuty: czekamy, aż klucz będzie widoczny jako aktywny
+    for _ in range(9):
+        if stan_klucza(klucz) == "aktywny":
+            return
+        time.sleep(10)
+    raise Blad("Klucz jest uruchomiony, ale serwer jeszcze go nie widzi. Kliknij „Zainstaluj” za minutę.")
+
+
 def wersja_pakietow_serwera(klucz):
     st, odp = serwer("GET", "/v1/stan?" + q(klucz=klucz))
     return (odp or {}).get("pakiety") if st == 200 else None
@@ -635,7 +662,7 @@ def przenies_reczne_pakiety(kopia):
     return przen
 
 
-def instaluj(klucz, tryb_lan_host=None):
+def instaluj(klucz, tryb_lan_host=None, zgoda=False):
     klucz = (klucz or "").strip().upper()
     if not RE_KLUCZ.match(klucz):
         raise Blad("To nie wygląda na klucz. Skopiuj go z maila w całości: RPRO-XXXX-XXXX-XXXX-XXXX.")
@@ -650,6 +677,10 @@ def instaluj(klucz, tryb_lan_host=None):
     st = stan_klucza(klucz)
     if st is None:
         raise Blad("Nie mogę połączyć się z serwerem licencji. Sprawdź internet i spróbuj ponownie.")
+    if st == "zgoda":
+        uruchom_klucz(klucz, zgoda)
+        krok("Licencja Pro uruchomiona. Potwierdzenie zgody idzie na Twój e-mail.")
+        st = "aktywny"
     if st != "aktywny":
         raise Blad({"wycofany": "Ten klucz został wycofany (np. po zwrocie).",
                     "zablokowany_naduzycie": "Ten klucz jest zablokowany: działa na zbyt wielu instalacjach. Napisz na pompa@woleoze.pl.",
@@ -1368,7 +1399,7 @@ class Obsluga(http.server.BaseHTTPRequestHandler):
             return self._odp(409, {"blad": "Trwa inna operacja. Poczekaj chwilę."})
         try:
             if akcja == "instaluj":
-                return self._odp(200, {"ok": True, "kroki": instaluj(dane.get("klucz") or stan.get("klucz"), dane.get("bramka"))})
+                return self._odp(200, {"ok": True, "kroki": instaluj(dane.get("klucz") or stan.get("klucz"), dane.get("bramka"), dane.get("zgoda") is True)})
             if akcja == "pulpit/fabryczny":
                 if not stan.get("klucz"):
                     raise Blad("Najpierw zainstaluj klucz.")
@@ -1415,6 +1446,8 @@ class Obsluga(http.server.BaseHTTPRequestHandler):
                     return self._odp(200, {"ok": True, "kroki": [f"Zapamiętano bramkę {host}. Teraz wklej klucz i zainstaluj."]})
                 return self._odp(200, {"ok": True, "kroki": instaluj(stan["klucz"], host)})
             return self._odp(404, {"blad": "nie ma takiej akcji"})
+        except PotrzebnaZgoda as e:
+            return self._odp(409, {"blad": str(e), "zgoda_tekst": e.tekst})
         except Blad as e:
             log("Błąd: " + str(e))
             return self._odp(400, {"blad": str(e)})

@@ -146,6 +146,7 @@ class RotensoPro extends HTMLElement {
     const st = info && info.status;
     if (st === 'wycofany') return this._blad('Licencja wycofana', 'Ta licencja została wycofana (np. po zwrocie płatności).');
     if (st === 'czeka') return this._blad('Klucz zadziała później', (info.blad ? 'Ten ' + String(info.blad).replace(/[<>&]/g, '') : 'Ten klucz jeszcze nie działa') + '. Przy zakupie wybrałeś wykonanie po 14 dniach od zakupu.');
+    if (st === 'zgoda') return this._blad('Uruchom klucz', 'Ten klucz czeka na uruchomienie. Wklej go w dodatku „Pompa w HA” i zaznacz zgodę albo kliknij link do uruchomienia z maila z kluczem.');
     if (st === 'inny_modul') return this._blad('Klucz przypisany do innego modułu', 'Licencja Pro obejmuje jedną pompę, a ten klucz działa już z innym modułem. Wymieniłeś moduł? Napisz na pompa@woleoze.pl, przepniemy klucz.');
     if (st === 'limit_instalacji') return this._blad('Za dużo instalacji', 'Ten klucz działa już na 3 instalacjach Home Assistant. Napisz na pompa@woleoze.pl, odblokujemy.');
     if (st === 'zablokowany_naduzycie') return this._blad('Klucz zablokowany', 'Ten klucz działa na zbyt wielu instalacjach. Napisz do nas, pomożemy.');

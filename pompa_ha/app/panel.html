@@ -54,6 +54,7 @@ a{color:var(--ak)}
     <h2>1. Klucz i instalacja</h2>
     <p>Wklej klucz z maila po zakupie. Dodatek sam zapisze pakiety, karty i pulpit „Pompa”, sprawdzi konfigurację i zrestartuje Home Assistant.</p>
     <input type="text" id="klucz" aria-label="Klucz Pro z maila" placeholder="RPRO-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+    <label id="zgodaRz" hidden style="display:none;gap:10px;align-items:flex-start;border:1px solid var(--lin);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px"><input type="checkbox" id="zgoda" style="width:20px;height:20px;flex:none;margin-top:2px"><span id="zgodaTekst"></span></label>
     <p id="nowe" hidden style="background:#ffb02022;border:1px solid #ffb020;border-radius:8px;padding:10px 12px"><b>Jest nowa wersja pakietów Pro.</b> Kliknij „Zaktualizuj teraz”. Twoje ustawienia i zmiany na pulpicie zostają, Home Assistant zrestartuje się sam.</p>
     <div class="rz">
       <button class="g" id="bInst">Zainstaluj</button>
@@ -123,7 +124,7 @@ const $ = (id) => document.getElementById(id);
 async function api(sc, body) {
   const r = await fetch('api/' + sc, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   let j = {}; try { j = await r.json(); } catch (e) {}
-  if (!r.ok) throw new Error(j.blad || ('HTTP ' + r.status));
+  if (!r.ok) { const e = new Error(j.blad || ('HTTP ' + r.status)); e.zgoda = j.zgoda_tekst; throw e; }
   return j;
 }
 function pokaz(el, tekst, typ) { el.textContent = tekst; el.className = 'wynik ' + (typ || ''); }
@@ -154,13 +155,26 @@ async function odswiezDiag() {
 }
 function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
 
+// Nowy klucz: serwer prosi o zgodę na uruchomienie licencji. Pole pojawia się tylko wtedy i nigdy nie jest zaznaczone z góry.
+function pokazZgode(tekst) {
+  $('zgoda').checked = false;
+  $('zgodaTekst').textContent = tekst || '';
+  $('zgodaRz').hidden = !tekst;
+  $('zgodaRz').style.display = tekst ? 'flex' : 'none';
+  if (tekst) $('bInst').textContent = 'Uruchom i zainstaluj';
+}
+$('klucz').oninput = () => { if (!$('zgodaRz').hidden) { pokazZgode(''); odswiezStan(); } };
 $('bInst').onclick = () => zajety($('bInst'), async () => {
   pokaz($('wInst'), 'Instaluję… (do minuty)');
   try {
-    const r = await api('instaluj', { klucz: $('klucz').value });
+    const r = await api('instaluj', { klucz: $('klucz').value, zgoda: !$('zgodaRz').hidden && $('zgoda').checked });
     pokaz($('wInst'), r.kroki.join('\n'), 'o');
     $('klucz').value = '';
-  } catch (e) { pokaz($('wInst'), e.message, 'b'); }
+    pokazZgode('');
+  } catch (e) {
+    if (e.zgoda) { pokaz($('wInst'), 'Klucz jest poprawny. ' + e.message); await odswiezStan(); return pokazZgode(e.zgoda); }
+    pokaz($('wInst'), e.message, 'b');
+  }
   odswiezStan();
 });
 $('bDiag').onclick = () => zajety($('bDiag'), odswiezDiag);
