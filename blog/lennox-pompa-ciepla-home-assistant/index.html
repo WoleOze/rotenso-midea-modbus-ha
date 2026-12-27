@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pompa.woleoze.pl/blog/lennox-pompa-ciepla-home-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Pompa w HA">
+<meta property="og:url" content="https://pompa.woleoze.pl/blog/lennox-pompa-ciepla-home-assistant/">
+<meta property="og:title" content="Pompa ciepła Lennox w Home Assistant: to Midea pod inną marką">
+<meta property="og:description" content="Lennox LV-HPS10-I5T ma te same dane co split Midea M-Thermal. Jak rozpoznać Mideę pod inną marką i podłączyć pompę do Home Assistant przez Modbus.">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-lennox-pompa-ciepla-home-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-lennox-pompa-ciepla-home-assistant.jpg">
+<title>Pompa ciepła Lennox LV-HPS w Home Assistant: to Midea – Pompa w HA</title>
+<meta name="description" content="Lennox LV-HPS10-I5T ma te same dane co split Midea M-Thermal. Jak rozpoznać Mideę pod inną marką i podłączyć pompę do Home Assistant przez Modbus.">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Pompa ciepła Lennox LV-HPS w Home Assistant: to Midea","description":"Lennox LV-HPS10-I5T ma te same dane co split Midea M-Thermal. Jak rozpoznać Mideę pod inną marką i podłączyć pompę do Home Assistant przez Modbus.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/lennox-pompa-ciepla-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-lennox-pompa-ciepla-home-assistant.jpg"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kto produkuje pompę ciepła Lennox LV-HPS10-I5T?", "acceptedAnswer": {"@type": "Answer", "text": "Dane techniczne wskazują na Mideę: moce, COP, ilość czynnika, wymiary i waga są takie same jak w modelu Midea MHA-V10W/D2N8-B z modułem HB-A100."}}, {"@type": "Question", "name": "Czy Lennox LV-HPS działa z Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Powinien, jeśli w menu serwisanta jest pozycja 17.2 „HMI ADDRESS FOR BMS”. Wtedy moduł podłącza się dwiema żyłami do zacisków H1/H2 sterownika."}}, {"@type": "Question", "name": "Czy inne moce Lennox LV-HPS też pasują?", "acceptedAnswer": {"@type": "Answer", "text": "Porównaliśmy dane modelu 10 kW. Przy innych mocach sprawdź menu 17.2 albo wyślij nam zdjęcie tabliczki i sterownika, zanim coś kupisz."}}, {"@type": "Question", "name": "Ile to kosztuje?", "acceptedAnswer": {"@type": "Answer", "text": "Zestaw Wi-Fi kosztuje 499 zł, a Wi-Fi z LAN 549 zł. Na własnym module wystarczy licencja Pro za 149 zł, a podstawowe odczyty Start są za darmo."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+</head>
+<body>
+<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
+<main>
+  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <article>
+    <h1>Pompa ciepła Lennox w Home Assistant: to Midea pod inną marką</h1>
+    <p class="meta">27 grudnia 2026 · 4 min czytania</p>
+    <p class="lead">Lennox LV-HPS10-I5T to split 10 kW na czynniku R32. Jego dane zgadzają się z pompą Midea M-Thermal, więc do Home Assistant podłączysz go tak samo jak Rotenso Aquami czy Kaisai Arctic. Niżej znajdziesz porównanie i sposób na rozpoznanie Midei pod dowolną marką.</p>
+
+    <div class="wskrocie"><b>W skrócie</b><ul><li>Lennox LV-HPS10-I5T z modułem HY-10-5T ma te same dane co split Midea MHA-V10W/D2N8-B z modułem HB-A100, od mocy po wagę kartonu.</li><li>Midea stosuje do tej serii sterownik KJRH-120F. W jego menu jest adres Modbus dla systemu nadrzędnego (17.2).</li><li>Wystarczą dwie żyły do zacisków H1/H2 sterownika. Dane trafiają do Home Assistant bez chmury.</li></ul></div>
+
+    <h2>Lennox LV-HPS10-I5T a Midea: porównanie danych</h2>
+    <p>Lennox to amerykańska marka znana z klimatyzacji i wentylacji. Tę pompę powietrze-woda zbudowano jednak na serii Midea M-Thermal Split. Zestawiliśmy dane z polskiego sklepu z podręcznikiem technicznym Midei:</p>
+    <table>
+      <tr><th>Parametr</th><th>Lennox LV-HPS10-I5T</th><th>Midea MHA-V10W/D2N8-B</th></tr>
+      <tr><td>Moc i COP, woda 35°C</td><td>10,0 kW, COP 5,00</td><td>10,0 kW, COP 5,00</td></tr>
+      <tr><td>Moc i COP, woda 45°C</td><td>10,0 kW, COP 3,80</td><td>10,0 kW, COP 3,80</td></tr>
+      <tr><td>Moc i COP, woda 55°C</td><td>9,5 kW, COP 3,10</td><td>9,5 kW, COP 3,10</td></tr>
+      <tr><td>Czynnik</td><td>R32, 1,65 kg</td><td>R32, 1,65 kg</td></tr>
+      <tr><td>Moc akustyczna</td><td>60 dB(A)</td><td>60 dB</td></tr>
+      <tr><td>Jednostka zewnętrzna</td><td>1118 × 865 × 523 mm</td><td>1118 × 865 × 523 mm</td></tr>
+      <tr><td>Waga netto / z opakowaniem</td><td>77 / 88 kg</td><td>77 / 88 kg</td></tr>
+      <tr><td>Moduł wewnętrzny</td><td>420 × 790 × 270 mm</td><td>420 × 790 × 270 mm</td></tr>
+    </table>
+    <p>Moce i COP podano przy 7°C na zewnątrz. Różni się tylko SCOP: sklep podaje 5,21, a Midea 5,19 (5,21 ma jej model 8 kW).</p>
+    <p>Dla Home Assistant to dobra wiadomość. O tym, co da się odczytać z pompy, decyduje płyta i sterownik, a nie logo na obudowie.</p>
+
+    <h2>Midea pod innymi markami: jak ją rozpoznać</h2>
+    <p>Midea produkuje pompy także dla innych firm. Tę samą rodzinę M-Thermal kupisz jako <a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a>, <a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a>, <a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a>, <a href="/blog/de-dietrich-modena-home-assistant/">De Dietrich Modena</a>, <a href="/blog/york-ykf-home-assistant/">York YKF</a>, <a href="/blog/immergas-magis-m-home-assistant/">Immergas Magis M</a> czy <a href="/blog/netsu-pompa-ciepla-home-assistant/">Netsu</a>. Swoją pompę sprawdzisz po czterech rzeczach:</p>
+    <ul>
+      <li><b>Sterownik:</b> czarno-biały ekran i osiem przycisków. To rodzina KJRH-120. W splicie Lennoxa panel jest na obudowie modułu wewnętrznego, w monoblokach zwykle wisi na ścianie.</li>
+      <li><b>Menu serwisanta:</b> pozycja 17 „HMI ADDRESS SET”, a w niej 17.2 „HMI ADDRESS FOR BMS” (po polsku „ADRES HMI DLA BMS”). To najpewniejszy znak.</li>
+      <li><b>Tył sterownika:</b> zaciski opisane H1 i H2.</li>
+      <li><b>Tabliczka:</b> bywa na niej producent, na przykład „GD Midea Heating &amp; Ventilating Equipment”.</li>
+    </ul>
+    <p>Sama marka nie wystarczy. Ten sam sprzedawca może mieć w ofercie pompy z różnych fabryk: Kaisai Arctic to Midea, ale <a href="/blog/kaisai-khx-khy-home-assistant/">Kaisai KHX i KHY</a> mają już płytę PHNIX.</p>
+
+    <h3>Jak czytać oznaczenia Midei</h3>
+    <ul>
+      <li><b>MHA</b> to jednostka zewnętrzna splitu, <b>MHC</b> to monoblok.</li>
+      <li><b>V10</b> oznacza moc około 10 kW, V16 około 16 kW.</li>
+      <li><b>D2N8</b> to zasilanie jednofazowe, <b>D2RN8</b> trójfazowe.</li>
+      <li><b>HB-A100</b> to moduł wewnętrzny splitu. U Lennoxa odpowiada mu HY-10.</li>
+    </ul>
+
+    <div class="ramka"><b>Nie wiesz, co masz?</b> <a href="/sprawdz/?src=blog-lennox">Wrzuć zdjęcie tabliczki albo sterownika</a>, odpowiedź dostaniesz od razu.</div>
+
+    <h2>Jak podłączyć Lennoxa do Home Assistant</h2>
+    <ol>
+      <li>W menu serwisanta (hasło z instrukcji, zwykle 234) ustaw <code>17.2 HMI ADDRESS FOR BMS</code> = 1 i <code>17.1 HMI SET</code> = MASTER. Po wyjściu z menu pompa się wyłącza, więc włącz ją z powrotem.</li>
+      <li>Odetnij zasilanie pompy w rozdzielnicy. Panel siedzi w obudowie modułu wewnętrznego, a w środku jest 230 V, przy grzałce 9 kW także 400 V. Jeśli żeby dostać się do zacisków, trzeba zdjąć obudowę, zleć to elektrykowi albo instalatorowi.</li>
+      <li>Podłącz dwie żyły z tyłu sterownika: H2 do A+, H1 do B−. Na H1/H2 nie podawaj żadnego zasilania.</li>
+      <li>Włącz zasilanie i dodaj moduł w Home Assistant.</li>
+    </ol>
+    <p>Moduł może łączyć się przez Wi-Fi albo kablem sieciowym. Wersję z kablem warto wybrać, gdy w kotłowni słabo działa Wi-Fi. Kroki ze zdjęciami są w <a href="/instrukcja/">instrukcji montażu</a>. Masz już moduł ESP32 z RS-485? Zobacz <a href="/wlasny-modul/">Pro na własnym module</a>.</p>
+
+    <h2>Co zobaczysz w Home Assistant</h2>
+    <ul>
+      <li>temperatury: zewnętrzną, zasilania, powrotu i ciepłej wody,</li>
+      <li>przepływ wody, częstotliwość sprężarki, pracę grzałki i odszranianie,</li>
+      <li>tryb pracy, błędy i ostrzeżenia,</li>
+      <li>w wersji Pro: COP, koszt ogrzewania w złotówkach, raport i zmianę nastaw z telefonu, w tym <a href="/blog/krzywa-grzewcza-midea-rotenso/">krzywej grzewczej</a>.</li>
+    </ul>
+    <p>Ten Lennox ma też wbudowane Wi-Fi i aplikację producenta. Do prostego sterowania z telefonu ona wystarczy. Moduł Modbus przydaje się, gdy chcesz mieć historię odczytów, koszty i automatyzacje u siebie, bez chmury.</p>
+
+    <h2>Najczęstsze pytania</h2>
+    <h3>Kto produkuje pompę ciepła Lennox LV-HPS10-I5T?</h3><p>Dane techniczne wskazują na Mideę: moce, COP, ilość czynnika, wymiary i waga są takie same jak w modelu Midea MHA-V10W/D2N8-B z modułem HB-A100.</p>
+    <h3>Czy Lennox LV-HPS działa z Home Assistant?</h3><p>Powinien, jeśli w menu serwisanta jest pozycja 17.2 „HMI ADDRESS FOR BMS”. Wtedy moduł podłącza się dwiema żyłami do zacisków H1/H2 sterownika.</p>
+    <h3>Czy inne moce Lennox LV-HPS też pasują?</h3><p>Porównaliśmy dane modelu 10 kW. Przy innych mocach sprawdź menu 17.2 albo wyślij nam zdjęcie tabliczki i sterownika, zanim coś kupisz.</p>
+    <h3>Ile to kosztuje?</h3><p>Zestaw Wi-Fi kosztuje 499 zł, a Wi-Fi z LAN 549 zł. Na własnym module wystarczy licencja Pro za 149 zł, a podstawowe odczyty Start są za darmo.</p>
+
+    <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+    </div>
+
+    <h2>Źródła</h2>
+    <ul class="zrodla"><li><a href="https://klima-sklep.pl/wycofane/20899-pompa-ciepla-lennox-lv-hps10-i5t-hy-10-5t.html" target="_blank" rel="noopener">Lennox LV-HPS10-I5T / HY-10-5T: dane techniczne</a> (klima-sklep.pl, produkt wycofany z oferty, odczyt 27.12.2026)</li><li><a href="https://www.kliimakaubamaja.ee/wp-content/uploads/2021/02/TM_Midea_A-Series-Split_M-Thermal-Heat-Pump_20200813_V7_NEW.pdf" target="_blank" rel="noopener">Midea M thermal Split Engineering Data Book, 08.2020</a> (PDF: tabela 2-1.1 i rozdział 8.20)</li><li><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md" target="_blank" rel="noopener">Lista zgodności Pompa w HA</a></li></ul>
+  </article>
+
+  <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal w Home Assistant</a></li><li><a href="/blog/netsu-pompa-ciepla-home-assistant/">Pompa ciepła Netsu w Home Assistant</a></li><li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza w pompie Midea i Rotenso</a></li></ul></aside>
+
+  <section class="koniec">
+    <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
+    <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
+    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+  </section>
+
+  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+</main>
+<script src="/docs/czat.js?v=20261227" defer></script>
+</body>
+</html>

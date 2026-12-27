@@ -26,6 +26,7 @@ Stan badania: 12.11.2026. Źródła: instrukcje producentów i zgłoszenia użyt
 |---|---|---|
 | Ferroli | Omnia M 3.2 / S 3.2 | menu 17.x i tabela Modbus w instrukcji; część rejestrów dodatkowa |
 | Clivet | EDGE (WiSAN-YME 1 S) | menu 17.2 i rozdział Modbus w instrukcji |
+| Lennox | split LV-HPS10-I5T z modułem HY-10-5T | dane techniczne takie same jak Midea MHA-V10W/D2N8-B z HB-A100 (porównanie 27.12.2026) |
 | Airwell | Wellea | autor projektu odniesienia ma taką pompę |
 | Baxi / Inventor | HP40-XX-MB, ATS/ATM/ATMH | starsza wersja: adres ustawiany przełącznikiem S3 |
 | Sinclair | pompy ze sterownikiem SWC-120F | instrukcja sterownika ma 17.2 |
