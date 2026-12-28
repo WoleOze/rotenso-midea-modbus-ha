@@ -167,15 +167,15 @@ code{font:14px ui-monospace,Menlo,monospace;background:rgba(127,140,170,.15);pad
         <ol class="kroki">
           <li>Przykręć antenę. Wepnij zasilacz z zestawu (5–12 V) w przejściówkę bramki, czyli krótki przewód z okrągłym gniazdem. W zestawie jest już przykręcona do zielonego zacisku u dołu: czerwona żyła do +, czarna do −. Zapali się czerwona dioda PWR.</li>
           <li><b>Kablem (polecamy):</b> połącz kablem sieciowym gniazdo LAN w bramce z routerem. Nic więcej nie ustawiasz, bramkę znajdzie dodatek w kroku 5.</li>
-          <li><b>Bez kabla:</b> połącz bramkę z domowym Wi-Fi według punktów niżej.</li>
+          <li><b>Bez kabla:</b> połącz bramkę z domowym Wi-Fi według punktów niżej. Kabla sieciowego wtedy nie podłączaj.</li>
         </ol>
         <p><b>Bramka przez Wi-Fi</b></p>
         <ol class="kroki">
           <li>W telefonie albo laptopie połącz się z siecią, której nazwa zaczyna się od <b>USR-DR404_</b>. Hasło jest na instrukcji z paczki. Telefon ostrzega, że nie ma internetu? Zostań w tej sieci.</li>
           <li>Wpisz w przeglądarce <b>10.10.100.254</b>. Login <b>admin</b>, hasło <b>admin</b>. Otworzy się strona „Quick Configure”.</li>
-          <li>W części <b>1F WI-FI Setting</b> ustaw <b>Mode: STA Mode</b>. Kliknij <b>Search</b> i wskaż domowe Wi-Fi (2,4 GHz). W polu <b>Key</b> wpisz jego hasło i kliknij <b>Apply</b>.</li>
-          <li>Wróć na „Quick Configure”, zjedź na dół i kliknij <b>Restart</b>.</li>
-          <li>Połącz telefon z powrotem z domowym Wi-Fi. Sieć bramki zniknie, a bramkę znajdzie dodatek w kroku 5.</li>
+          <li>W części <b>1F WI-FI Setting</b> ustaw <b>Mode: STA Mode</b>. W polu <b>AP's SSID</b> wpisz nazwę domowego Wi-Fi (2,4 GHz), a w polu <b>Key</b> jego hasło. Security Mode ma być <b>WPA2PSK</b>, a Encryption Type <b>AES</b>. Kliknij <b>Apply</b>.</li>
+          <li>Na dole strony kliknij <b>Restart</b> i poczekaj minutę. Dioda <b>Link</b> na bramce zacznie migać.</li>
+          <li>Połącz telefon z powrotem z domowym Wi-Fi. Bramkę znajdzie dodatek w kroku 5. Nie znalazł? Powtórz te punkty, najczęściej to literówka w haśle.</li>
         </ol>
         <p>Nie zmieniaj innych ustawień i nie wciskaj przycisku <b>Reload</b> na bramce, bo kasuje on nasze ustawienia.</p>
       </div>
