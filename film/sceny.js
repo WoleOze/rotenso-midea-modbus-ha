@@ -420,7 +420,7 @@ SC.push({ id: "ha", dl: 15, krok: 6, tytul: "Home Assistant",
 const LA = "M150 203C250 203 300 56 420 46C530 38 557.4 80 557.4 182";
 const LB = "M150 281C290 281 330 112 430 98C515 88 532.1 118 532.1 182";
 SC.push({ id: "lan", dl: 11.5, etykieta: "Zestaw Wi-Fi + LAN", kolor: "#ffb020", tytul: "Wariant z kablem",
-  kroki: [[.4, "Bramka ^RS-485 ^→ ^LAN: te same dwie żyły, ^H2 → ^A/T i %H1 → %B/R."], [2.8, "Zasilacz z zestawu, ^5–12 V."], [4.2, "Kabel sieciowy do routera."],
+  kroki: [[.4, "Bramka ^RS-485 ^→ ^LAN: te same dwie żyły, ^H2 → ^A/T i %H1 → %B/R."], [2.8, "Zasilacz z zestawu do przejściówki bramki."], [4.2, "Kabel sieciowy do routera."],
     [6.0, "W dodatku: ^„Szukaj ^bramki ^LAN” → ^„Użyj”."], [9.4, "Kroków z Wi-Fi nie robisz."]],
   html: () => `<svg viewBox="0 0 1140 880"><defs><clipPath id="clip9"><rect x="330" y="40" width="230" height="260" rx="14"/></clipPath></defs>
       <g transform="translate(20 100) scale(1.2) translate(-330 -40)"><g clip-path="url(#clip9)">${R.tyl({ bezDrutow: true })}</g><rect x="330" y="40" width="230" height="260" rx="14" fill="none" stroke="rgba(110,160,255,.45)" stroke-width="1.5"/></g>
@@ -428,6 +428,7 @@ SC.push({ id: "lan", dl: 11.5, etykieta: "Zestaw Wi-Fi + LAN", kolor: "#ffb020",
       <g data-r="tagi">${[["H2", 302, 106, "#3a78e0"], ["H1", 305, 195, "#a0602f"]].map(([n, x, y, k]) => `<g transform="translate(${x} ${y})"><rect x="-27" y="-20" width="54" height="40" rx="9" fill="#fff" stroke="${k}" stroke-width="4"/><text y="9" text-anchor="middle" font-family="Inter" font-weight="700" font-size="25" fill="${k}">${n}</text></g>`).join("")}</g>
       <g data-r="kDC"><path class="k1" fill="none" stroke="#060a14" stroke-width="12" stroke-linecap="round"/><path class="k2" fill="none" stroke="#2f343b" stroke-width="8" stroke-linecap="round"/></g>
       <g transform="translate(470 150) scale(1.15)">${R.bramka()}</g>
+      <g fill="none" stroke-width="7" stroke-linecap="round"><path d="M546 562V600C546 612 555 612 555 626" stroke="#d6303f"/><path d="M578 562V600C578 612 569 612 569 626" stroke="#59616b"/></g><rect x="545" y="620" width="34" height="52" rx="8" fill="#2a2e33" stroke="#59616b" stroke-width="2"/>
       <g data-r="kRJ"><path class="k1" fill="none" stroke="#060a14" stroke-width="15" stroke-linecap="round"/><path class="k2" fill="none" stroke="#8fb3d9" stroke-width="10" stroke-linecap="round"/></g>
       <g data-r="wRJ">${R.wtykRJ()}</g>
       <g data-r="wDC">${R.wtykDC()}</g>
@@ -442,9 +443,9 @@ SC.push({ id: "lan", dl: 11.5, etykieta: "Zestaw Wi-Fi + LAN", kolor: "#ffb020",
   rys(r, t) {
     rysDrut(r, "lA", eio(seg(t, .8, 2.4)), t, seg(t, 6.0, 6.4)); rysDrut(r, "lB", eio(seg(t, .9, 2.5)), t, seg(t, 6.0, 6.4));
     sop(q(r, "[data-r=tagi]"), eo(seg(t, 1.5, 1.9)));
-    const py = 572 + lerp(70, 0, eio(seg(t, 3.0, 3.6)));
-    tr(q(r, "[data-r=wDC]"), `translate(527.5 ${py.toFixed(1)}) rotate(180) scale(1.15)`); sop(q(r, "[data-r=wDC]"), eo(seg(t, 2.8, 3.1)));
-    const dDC = `M170 696C170 860 527.5 ${(py + 230).toFixed(1)} 527.5 ${(py + 58).toFixed(1)}`;
+    const py = 672 + lerp(60, 0, eio(seg(t, 3.0, 3.6)));
+    tr(q(r, "[data-r=wDC]"), `translate(562 ${py.toFixed(1)}) rotate(180) scale(1.15)`); sop(q(r, "[data-r=wDC]"), eo(seg(t, 2.8, 3.1)));
+    const dDC = `M170 696C170 850 562 ${(py + 200).toFixed(1)} 562 ${(py + 58).toFixed(1)}`;
     qa(r, "[data-r=kDC] path").forEach((p) => p.setAttribute("d", dDC)); sop(q(r, "[data-r=kDC]"), eo(seg(t, 2.8, 3.1)));
     const ry = 180 + lerp(-70, 0, eio(seg(t, 4.4, 5.0)));
     tr(q(r, "[data-r=wRJ]"), `translate(608 ${ry.toFixed(1)}) scale(.9)`); sop(q(r, "[data-r=wRJ]"), eo(seg(t, 4.3, 4.6)));

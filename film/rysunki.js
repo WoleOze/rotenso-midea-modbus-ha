@@ -194,18 +194,18 @@ R.modul = (opcje = {}) => {
 };
 
 // ── BRAMKA RS-485 → LAN na szynę DIN (160 szer., y 0…365). Wzór: USR-DR404 (zaciski, LAN u góry, zasilanie u dołu).
-// Zaciski u góry: G (32,28), B/R (54,28), A/T (76,28). RJ45 obok (120,30). Gniazdo zasilania u dołu (50,352).
-R.GB = [54, 28]; R.GA = [76, 28]; R.GZ = [50, 352]; R.GLAN = [120, 30];
+// Zaciski u góry: G (32,28), B/R (54,28), A/T (76,28). RJ45 obok (120,30). Zasilanie u dołu: zielony zacisk + (66,356), − (94,356), przejściówka z gniazdem DC z pudełka bramki.
+R.GB = [54, 28]; R.GA = [76, 28]; R.GZ = [80, 356]; R.GLAN = [120, 30];
 R.bramka = () => `<g class="bramka">
   <rect x="18" y="6" width="72" height="44" rx="4" fill="url(#gZiel)" stroke="#1b6a3c"/>${[32, 54, 76].map((x) => R.sruba(x, 28, 8.5, 25, false)).join("")}
   <rect x="98" y="10" width="44" height="40" rx="3" fill="#c4c9ce" stroke="#8b929b" stroke-width="1.5"/><rect x="104" y="16" width="32" height="28" rx="1.5" fill="#16191d"/>
   <rect x="8" y="46" width="144" height="50" rx="7" fill="url(#gBialy)" stroke="#b9bfc5" stroke-width="2"/>
   ${[["G", 32], ["B/R", 54], ["A/T", 79], ["LAN", 121]].map(([t, x]) => `<text x="${x}" y="70" text-anchor="middle" font-family="Inter" font-weight="700" font-size="12.5" fill="#333b45">${t}</text>`).join("")}
-  <rect x="0" y="80" width="160" height="262" rx="9" fill="url(#gBialy)" stroke="#b9bfc5" stroke-width="2"/><rect x="11" y="92" width="138" height="238" rx="5" fill="#dfe9f2"/>
+  <rect x="0" y="80" width="160" height="262" rx="9" fill="url(#gBialy)" stroke="#b9bfc5" stroke-width="2"/><rect x="11" y="92" width="138" height="228" rx="5" fill="#dfe9f2"/>
   ${[["gPWR", "PWR", 52, 128, "#ff3a3a"], ["gLINK", "Link", 92, 128, "#2ee66a"], ["gRX", "RX", 52, 152, "#2ee66a"], ["gTX", "TX", 92, 152, "#2ee66a"]].map(([r, t, x, y, k], i) => R.led(r, x + 8, y, k, 6.5) + `<text x="${i % 2 ? x + 20 : x - 4}" y="${y + 4}" text-anchor="${i % 2 ? "start" : "end"}" font-family="Inter" font-weight="700" font-size="11.5" fill="#333b45">${t}</text>`).join("")}
   <rect x="11" y="186" width="138" height="64" fill="#23559c"/><text x="80" y="213" text-anchor="middle" font-family="Inter" font-weight="700" font-size="17" fill="#fff">RS-485</text><text x="80" y="237" text-anchor="middle" font-family="Inter" font-weight="700" font-size="17" fill="#fff">→ LAN</text>
   <text x="80" y="276" text-anchor="middle" font-family="Inter" font-weight="500" font-size="12" fill="#333b45">DC: 5–36 V</text>
-  <circle cx="50" cy="352" r="13" fill="#2a2e33"/><circle cx="50" cy="352" r="4.5" fill="#aab1b8"/><rect x="88" y="342" width="46" height="22" rx="3" fill="url(#gZiel)"/>
+  <text x="66" y="337" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#c22a41">+</text><text x="94" y="337" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#141c30">−</text><rect x="48" y="340" width="64" height="32" rx="4" fill="url(#gZiel)" stroke="#1b6a3c"/>${[66, 94].map((x) => R.sruba(x, 356, 8.5, 25, false)).join("")}<circle cx="80" cy="106" r="8" fill="#d9a63c" stroke="#9c7420" stroke-width="1.5"/><circle cx="80" cy="106" r="3" fill="#7a5a14"/>
  </g>`;
 
 // ── ROUTER (260 × 150)
