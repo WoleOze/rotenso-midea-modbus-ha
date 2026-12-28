@@ -131,7 +131,7 @@ SC.push({ id: "tytul", dl: 7.5, bezLewej: true, poster: 6.9,
   napisy: [[0, "Pompa w Home Assistant. Montaż w 15 minut."], [3.2, "Przygotuj: moduł z zestawu, 2 żyły przewodu, mały śrubokręt płaski i ładowarkę USB-C."]],
   html: () => {
     const karty = [
-      [`<g transform="translate(78 34) scale(.27)">${R.modul({ antena: "krotka" })}</g><g transform="translate(170 20) scale(.31)">${R.bramka()}</g>`, "Moduł z zestawu", "moduł ESP32 z RS-485 albo bramka RS-485 → LAN"],
+      [`<g transform="translate(78 34) scale(.27)">${R.modul({ antena: "krotka" })}</g><g transform="translate(168 22) scale(.36)">${R.bramka()}</g>`, "Moduł z zestawu", "moduł ESP32 z RS-485 albo bramka RS-485 → LAN"],
       [["M30 72C110 22 180 132 270 62", "M30 104C110 54 180 164 270 94"].map((d, i) => `<path d="${d}" stroke="#060a14" stroke-width="18" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${i ? "#a0602f" : "#3a78e0"}" stroke-width="12" fill="none" stroke-linecap="round"/>`).join("") +
         `<path d="M14 78L30 72M14 110L30 104M270 62L286 56M270 94L286 88" stroke="#e8a85a" stroke-width="6" stroke-linecap="round"/>`, "2 żyły przewodu", "np. jedna para z kabla sieciowego"],
       [`<g transform="translate(40 96) rotate(84)">${R.srubokret()}</g>`, "Mały śrubokręt", "płaski, do zacisków śrubowych"],
@@ -417,21 +417,22 @@ SC.push({ id: "ha", dl: 15, krok: 6, tytul: "Home Assistant",
   } });
 
 // 9 ─ WARIANT LAN
-const LA = "M150 203C195 236 262 250 320 360C390 500 430 720 590.75 712C590.75 680 590.75 640 590.75 600";
-const LB = "M150 281C190 312 240 330 290 420C350 540 400 740 556.25 735C556.25 700 556.25 650 556.25 600";
+const LA = "M150 203C250 203 300 56 420 46C530 38 557.4 80 557.4 182";
+const LB = "M150 281C290 281 330 112 430 98C515 88 532.1 118 532.1 182";
 SC.push({ id: "lan", dl: 11.5, etykieta: "Zestaw Wi-Fi + LAN", kolor: "#ffb020", tytul: "Wariant z kablem",
-  kroki: [[.4, "Bramka ^RS-485 ^→ ^LAN: te same dwie żyły, ^H2 → ^A+ i %H1 → %B−."], [2.8, "Zasilacz ^5 V z zestawu."], [4.2, "Kabel sieciowy do routera."],
+  kroki: [[.4, "Bramka ^RS-485 ^→ ^LAN: te same dwie żyły, ^H2 → ^A/T i %H1 → %B/R."], [2.8, "Zasilacz z zestawu, ^5–12 V."], [4.2, "Kabel sieciowy do routera."],
     [6.0, "W dodatku: ^„Szukaj ^bramki ^LAN” → ^„Użyj”."], [9.4, "Kroków z Wi-Fi nie robisz."]],
   html: () => `<svg viewBox="0 0 1140 880"><defs><clipPath id="clip9"><rect x="330" y="40" width="230" height="260" rx="14"/></clipPath></defs>
       <g transform="translate(20 100) scale(1.2) translate(-330 -40)"><g clip-path="url(#clip9)">${R.tyl({ bezDrutow: true })}</g><rect x="330" y="40" width="230" height="260" rx="14" fill="none" stroke="rgba(110,160,255,.45)" stroke-width="1.5"/></g>
       ${drut(LB, "#a0602f", "lB", 11)}${drut(LA, "#3a78e0", "lA", 11)}
+      <g data-r="tagi">${[["H2", 302, 106, "#3a78e0"], ["H1", 305, 195, "#a0602f"]].map(([n, x, y, k]) => `<g transform="translate(${x} ${y})"><rect x="-27" y="-20" width="54" height="40" rx="9" fill="#fff" stroke="${k}" stroke-width="4"/><text y="9" text-anchor="middle" font-family="Inter" font-weight="700" font-size="25" fill="${k}">${n}</text></g>`).join("")}</g>
       <g data-r="kDC"><path class="k1" fill="none" stroke="#060a14" stroke-width="12" stroke-linecap="round"/><path class="k2" fill="none" stroke="#2f343b" stroke-width="8" stroke-linecap="round"/></g>
-      <g transform="translate(470 110) scale(1.15)">${R.bramka()}</g>
+      <g transform="translate(470 150) scale(1.15)">${R.bramka()}</g>
       <g data-r="kRJ"><path class="k1" fill="none" stroke="#060a14" stroke-width="15" stroke-linecap="round"/><path class="k2" fill="none" stroke="#8fb3d9" stroke-width="10" stroke-linecap="round"/></g>
-      <g data-r="wRJ"><rect x="-36" y="-26" width="72" height="52" rx="7" fill="rgba(215,232,255,.92)" stroke="#8fb3d9" stroke-width="3"/><rect x="-24" y="-12" width="48" height="10" rx="2" fill="#c9a64a"/></g>
+      <g data-r="wRJ">${R.wtykRJ()}</g>
       <g data-r="wDC">${R.wtykDC()}</g>
-      <g transform="translate(840 280) scale(.9)">${R.router()}</g>
-      <g transform="translate(1000 110) scale(.85)">${R.zasilacz()}</g></svg>
+      <g transform="translate(840 210) scale(.9)">${R.router()}</g>
+      <g transform="translate(170 640) scale(1)">${R.zasilacz()}</g></svg>
     <div class="okno" data-r="ok9" style="left:660px;top:520px;width:470px">
       <div class="ot"><i></i>Pompa w HA · instalator</div>
       <div style="display:flex;align-items:center;gap:16px"><div class="ob jas" data-r="bSzukaj">Szukaj bramki LAN</div><span class="spin" data-r="spin"></span></div>
@@ -440,17 +441,18 @@ SC.push({ id: "lan", dl: 11.5, etykieta: "Zestaw Wi-Fi + LAN", kolor: "#ffb020",
     <div class="kursor" data-r="kur">${R.ik.kursor()}</div><div class="klik" data-r="klik"></div>`,
   rys(r, t) {
     rysDrut(r, "lA", eio(seg(t, .8, 2.4)), t, seg(t, 6.0, 6.4)); rysDrut(r, "lB", eio(seg(t, .9, 2.5)), t, seg(t, 6.0, 6.4));
-    const dy = lerp(-70, 0, eio(seg(t, 3.0, 3.6))), py = 110 + dy;
-    tr(q(r, "[data-r=wDC]"), `translate(556.25 ${py.toFixed(1)}) scale(1.15)`); sop(q(r, "[data-r=wDC]"), eo(seg(t, 2.8, 3.1)));
-    const dDC = `M1000 160C1000 270 556.25 ${(py - 150).toFixed(1)} 556.25 ${(py - 58).toFixed(1)}`;
+    sop(q(r, "[data-r=tagi]"), eo(seg(t, 1.5, 1.9)));
+    const py = 572 + lerp(70, 0, eio(seg(t, 3.0, 3.6)));
+    tr(q(r, "[data-r=wDC]"), `translate(527.5 ${py.toFixed(1)}) rotate(180) scale(1.15)`); sop(q(r, "[data-r=wDC]"), eo(seg(t, 2.8, 3.1)));
+    const dDC = `M170 696C170 860 527.5 ${(py + 230).toFixed(1)} 527.5 ${(py + 58).toFixed(1)}`;
     qa(r, "[data-r=kDC] path").forEach((p) => p.setAttribute("d", dDC)); sop(q(r, "[data-r=kDC]"), eo(seg(t, 2.8, 3.1)));
-    const dx = lerp(140, 0, eio(seg(t, 4.4, 5.0))), px = 556.25 + dx;
-    tr(q(r, "[data-r=wRJ]"), `translate(${px.toFixed(1)} 211)`); sop(q(r, "[data-r=wRJ]"), eo(seg(t, 4.3, 4.6)));
-    const dRJ = `M${(px + 36).toFixed(1)} 211C${(px + 170).toFixed(1)} 211 957 250 957 352`;
+    const ry = 180 + lerp(-70, 0, eio(seg(t, 4.4, 5.0)));
+    tr(q(r, "[data-r=wRJ]"), `translate(608 ${ry.toFixed(1)}) scale(.9)`); sop(q(r, "[data-r=wRJ]"), eo(seg(t, 4.3, 4.6)));
+    const dRJ = `M608 ${(ry - 50).toFixed(1)}C608 ${(ry - 170).toFixed(1)} 957 60 957 290`;
     const kr = q(r, "[data-r=kRJ]"); qa(kr, "path").forEach((p) => { p.setAttribute("d", dRJ); p.setAttribute("pathLength", "1"); p.setAttribute("stroke-dasharray", "1 2");
       p.setAttribute("stroke-dashoffset", (1 - eio(seg(t, 4.9, 5.7))).toFixed(4)); }); sop(kr, eo(seg(t, 4.3, 4.6)));
-    led(r, "gPWR", t > 3.7 ? 1 : 0); led(r, "gLINK", t > 5.75 ? 1 : 0); led(r, "gLink", t > 5.75 ? 1 : 0);
-    led(r, "gRX", miga(t, 6.0)); led(r, "gTX", miga(t + .37, 6.1)); led(r, "gAct", miga(t + .2, 6.0));
+    led(r, "gPWR", t > 3.7 ? 1 : 0); led(r, "gLINK", t > 5.75 ? 1 : 0);
+    led(r, "gRX", miga(t, 6.0)); led(r, "gTX", miga(t + .37, 6.1));
     const ok = q(r, "[data-r=ok9]"); pojaw(ok, t, 6.2, .45, 30);
     op(q(r, "[data-r=spin]"), seg(t, 7.05, 7.15) * (1 - seg(t, 7.8, 7.9))); q(r, "[data-r=spin]").style.transform = `rotate(${(t * 400).toFixed(0)}deg)`;
     pojaw(q(r, "[data-r=wyn]"), t, 7.85, .35, 10); pojaw(q(r, "[data-r=okk]"), t, 8.85, .35, 10);

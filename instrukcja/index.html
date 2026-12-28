@@ -116,7 +116,7 @@ code{font:14px ui-monospace,Menlo,monospace;background:rgba(127,140,170,.15);pad
     <ol class="kroki">
       <li>Wyłącz pompę na panelu i zdejmij sterownik ze ściany.</li>
       <li>Z tyłu sterownika znajdź zaciski <b>H1</b> i <b>H2</b> (czasem na osobnej listwie obok zasilania panelu).</li>
-      <li>Połącz: <b>A+ modułu → H2</b>, <b>B− modułu → H1</b>. Masy (GND) nie łączysz. Istniejących przewodów nie odpinasz.</li>
+      <li>Połącz: <b>A+ modułu → H2</b>, <b>B− modułu → H1</b>. Masy (GND) nie łączysz. Istniejących przewodów nie odpinasz. <b>Zestaw Wi-Fi + LAN:</b> na bramce zaciski mają opis <b>A/T → H2</b> i <b>B/R → H1</b>, a G zostaje pusty (<a href="#bramka-lan">rysunek</a>).</li>
       <li>Załóż sterownik z powrotem i włącz pompę na panelu.</li>
     </ol>
     <img class="schemat" src="../docs/schemat-modbus-panel.png" alt="Schemat: zacisk A+ modułu do H2, B− do H1 na sterowniku ściennym; nie na płycie głównej jednostki" loading="lazy">
@@ -165,12 +165,13 @@ code{font:14px ui-monospace,Menlo,monospace;background:rgba(127,140,170,.15);pad
       <div class="wariant">
         <h3>Zestaw Wi-Fi + LAN</h3>
         <ol class="kroki">
-          <li>Podłącz zasilacz z zestawu do bramki.</li>
+          <li>Podłącz zasilacz z zestawu (5–12 V) do bramki.</li>
           <li>Wepnij kabel sieciowy do bramki i do routera.</li>
           <li>Nic więcej nie ustawiasz. Bramkę znajdzie dodatek w kroku 5.</li>
         </ol>
       </div>
     </div>
+    <a href="../docs/schemat-bramka-lan.png" target="_blank" rel="noopener" title="Otwórz duży rysunek"><img class="schemat" id="bramka-lan" src="../docs/schemat-bramka-lan.png" width="1800" height="1070" style="height:auto" alt="Bramka LAN USR-DR404: H2 do zacisku A/T, H1 do B/R, G pusty, zasilacz 5–12 V i kabel sieciowy do routera" loading="lazy"></a>
     <div class="uw" id="wlasny-modul"><b>Własny moduł (Pro).</b> Moduł ESP32 z RS-485 podłączasz tak samo jak w kroku 3. Program wgrywasz sam przez dodatek ESPHome: po instalacji dodatku „Pompa w HA” (krok 5) w ESPHome pojawi się plik <b>pompa-modbus-pro.yaml</b>. Kliknij przy nim „Install”. W pliku secrets.yaml w ESPHome muszą być: wifi_ssid, wifi_password, ap_password i api_key. Bez tego kroku zobaczysz odczyty, ale nie zmienisz nastaw. Nie chcesz tego robić? Wyślij moduł do <a href="https://pompa.woleoze.pl/#ceny">wgrania i konfiguracji</a>.</div>
   </section>
 

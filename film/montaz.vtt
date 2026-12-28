@@ -146,11 +146,11 @@ Po minucie w pasku bocznym jest „Pompa”. Gotowe.
 35
 00:01:33.500 --> 00:01:36.300
 Zestaw Wi-Fi + LAN: Wariant z kablem.
-Bramka RS-485 → LAN: te same dwie żyły, H2 → A+ i H1 → B−.
+Bramka RS-485 → LAN: te same dwie żyły, H2 → A/T i H1 → B/R.
 
 36
 00:01:36.300 --> 00:01:37.700
-Zasilacz 5 V z zestawu.
+Zasilacz z zestawu, 5–12 V.
 
 37
 00:01:37.700 --> 00:01:39.500
