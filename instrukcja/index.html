@@ -65,7 +65,7 @@ code{font:14px ui-monospace,Menlo,monospace;background:rgba(127,140,170,.15);pad
   <p class="pod" style="margin:0"><a href="https://pompa.woleoze.pl">← pompa.woleoze.pl</a></p>
   <h1>Instrukcja montażu</h1>
   <p class="pod">Pompa w Home Assistant: zestaw Wi-Fi, zestaw Wi-Fi + LAN albo własny moduł z Pro. Całość zajmuje ok. 20 minut. Nie trzeba otwierać jednostki zewnętrznej ani niczego programować.</p>
-  <p class="nodruk">Instrukcja z paczki do pobrania i wydruku (PDF, 2 strony):<br><a class="btn" href="/instrukcja/wifi.pdf">Zestaw Wi-Fi</a> <a class="btn" href="/instrukcja/lan.pdf">Zestaw Wi-Fi + LAN</a></p>
+  <p class="nodruk">Instrukcja z paczki do pobrania i wydruku (PDF):<br><a class="btn" href="/instrukcja/wifi.pdf">Zestaw Wi-Fi</a> <a class="btn" href="/instrukcja/lan.pdf">Zestaw Wi-Fi + LAN</a></p>
   <ul class="spis">
     <li><a href="#film">▶ Film</a></li>
     <li><a href="#zanim">1. Zanim zaczniesz</a></li>
@@ -96,7 +96,7 @@ code{font:14px ui-monospace,Menlo,monospace;background:rgba(127,140,170,.15);pad
       <li><b>Klucz Pro</b> z maila po zakupie (RPRO-…).</li>
       <li><b>Mały śrubokręt płaski</b> i dwie żyły przewodu, np. jedna para z kabla sieciowego.</li>
       <li><b>Zestaw Wi-Fi:</b> ładowarka USB-C od telefonu (5 V, min. 1 A). Nie ma jej w zestawie.</li>
-      <li><b>Zestaw Wi-Fi + LAN:</b> wolne gniazdo w routerze i kabel sieciowy do miejsca, gdzie wisi sterownik.</li>
+      <li><b>Zestaw Wi-Fi + LAN:</b> kabel sieciowy od routera do miejsca, gdzie wisi sterownik, albo nazwa i hasło domowego Wi-Fi (2,4 GHz).</li>
     </ul>
     <div class="uw"><b>Bezpieczeństwo.</b> Sterownik ścienny ma niskie napięcie, ale jednostka pompy ma 230/400 V. Pracujesz tylko przy sterowniku ściennym. Przed zdjęciem sterownika ze ściany wyłącz pompę przyciskiem na panelu. Nigdy nie podawaj zasilania na zaciski H1/H2. Nie czujesz się pewnie? Poproś instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/" target="_blank" rel="noopener">firmy od pomp ciepła w twojej okolicy (woleOZE)</a>.</div>
   </section>
@@ -165,13 +165,22 @@ code{font:14px ui-monospace,Menlo,monospace;background:rgba(127,140,170,.15);pad
       <div class="wariant">
         <h3>Zestaw Wi-Fi + LAN</h3>
         <ol class="kroki">
-          <li>Podłącz zasilacz z zestawu (5–12 V) do bramki.</li>
-          <li>Wepnij kabel sieciowy do bramki i do routera.</li>
-          <li>Nic więcej nie ustawiasz. Bramkę znajdzie dodatek w kroku 5.</li>
+          <li>Przykręć antenę. Wepnij zasilacz z zestawu (5–12 V) w przejściówkę bramki, czyli krótki przewód z okrągłym gniazdem. W zestawie jest już przykręcona do zielonego zacisku u dołu: czerwona żyła do +, czarna do −. Zapali się czerwona dioda PWR.</li>
+          <li><b>Kablem (polecamy):</b> połącz kablem sieciowym gniazdo LAN w bramce z routerem. Nic więcej nie ustawiasz, bramkę znajdzie dodatek w kroku 5.</li>
+          <li><b>Bez kabla:</b> połącz bramkę z domowym Wi-Fi według punktów niżej.</li>
         </ol>
+        <p><b>Bramka przez Wi-Fi</b></p>
+        <ol class="kroki">
+          <li>W telefonie albo laptopie połącz się z siecią, której nazwa zaczyna się od <b>USR-DR404_</b>. Hasło jest na instrukcji z paczki. Telefon ostrzega, że nie ma internetu? Zostań w tej sieci.</li>
+          <li>Wpisz w przeglądarce <b>10.10.100.254</b>. Login <b>admin</b>, hasło <b>admin</b>. Otworzy się strona „Quick Configure”.</li>
+          <li>W części <b>1F WI-FI Setting</b> ustaw <b>Mode: STA Mode</b>. Kliknij <b>Search</b> i wskaż domowe Wi-Fi (2,4 GHz). W polu <b>Key</b> wpisz jego hasło i kliknij <b>Apply</b>.</li>
+          <li>Wróć na „Quick Configure”, zjedź na dół i kliknij <b>Restart</b>.</li>
+          <li>Połącz telefon z powrotem z domowym Wi-Fi. Sieć bramki zniknie, a bramkę znajdzie dodatek w kroku 5.</li>
+        </ol>
+        <p>Nie zmieniaj innych ustawień i nie wciskaj przycisku <b>Reload</b> na bramce, bo kasuje on nasze ustawienia.</p>
       </div>
     </div>
-    <a href="../docs/schemat-bramka-lan.png" target="_blank" rel="noopener" title="Otwórz duży rysunek"><img class="schemat" id="bramka-lan" src="../docs/schemat-bramka-lan.png" width="1800" height="1070" style="height:auto" alt="Bramka LAN USR-DR404: H2 do zacisku A/T, H1 do B/R, G pusty, zasilacz 5–12 V i kabel sieciowy do routera" loading="lazy"></a>
+    <a href="../docs/schemat-bramka-lan.png" target="_blank" rel="noopener" title="Otwórz duży rysunek"><img class="schemat" id="bramka-lan" src="../docs/schemat-bramka-lan.png" width="1800" height="1100" style="height:auto" alt="Bramka LAN USR-DR404: H2 do zacisku A/T, H1 do B/R, G pusty, zasilacz 5–12 V przez przejściówkę (czerwona żyła do +, czarna do −) i kabel sieciowy do routera" loading="lazy"></a>
     <div class="uw" id="wlasny-modul"><b>Własny moduł (Pro).</b> Moduł ESP32 z RS-485 podłączasz tak samo jak w kroku 3. Program wgrywasz sam przez dodatek ESPHome: po instalacji dodatku „Pompa w HA” (krok 5) w ESPHome pojawi się plik <b>pompa-modbus-pro.yaml</b>. Kliknij przy nim „Install”. W pliku secrets.yaml w ESPHome muszą być: wifi_ssid, wifi_password, ap_password i api_key. Bez tego kroku zobaczysz odczyty, ale nie zmienisz nastaw. Nie chcesz tego robić? Wyślij moduł do <a href="https://pompa.woleoze.pl/#ceny">wgrania i konfiguracji</a>.</div>
   </section>
 
@@ -194,7 +203,7 @@ code{font:14px ui-monospace,Menlo,monospace;background:rgba(127,140,170,.15);pad
     <p>Panel „Pompa – instalator” sam sprawdza całość. Zielony ✓ = działa. Czerwony ✗ = jedna z sytuacji niżej.</p>
     <table>
       <tr><th>Komunikat</th><th>Co zrobić</th></tr>
-      <tr><td>Home Assistant nie widzi modułu pompy</td><td>Wi-Fi: dodaj „Pompa Modbus” w Urządzeniach i usługach (krok 5.1). Nie ma go? Sprawdź zasilanie i czy telefon nie widzi sieci „pompa-setup” (wtedy moduł nie zna twojej sieci, wróć do kroku 4). LAN: „Szukaj bramki LAN”.</td></tr>
+      <tr><td>Home Assistant nie widzi modułu pompy</td><td>Wi-Fi: dodaj „Pompa Modbus” w Urządzeniach i usługach (krok 5.1). Nie ma go? Sprawdź zasilanie i czy telefon nie widzi sieci „pompa-setup” (wtedy moduł nie zna twojej sieci, wróć do kroku 4). Wi-Fi + LAN: „Szukaj bramki LAN”, także gdy bramka działa przez Wi-Fi.</td></tr>
       <tr><td>Brak odczytów z pompy</td><td>1) Zamień przewody A i B. 2) Sprawdź 17.2 = 1 i 17.1 HMI SET = GŁÓWNA. 3) Przewody muszą iść do sterownika ściennego, nie płyty głównej. 4) Pompa musi być włączona.</td></tr>
       <tr><td>Moduł jest offline</td><td>Sprawdź zasilanie modułu i zasięg Wi-Fi przy sterowniku.</td></tr>
       <tr><td>Pompa zgłasza błąd</td><td>Sprawdź kod w instrukcji pompy. Gdy nie wiesz, co dalej, wyślij raport (krok 7).</td></tr>
