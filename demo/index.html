@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo 3D: pompa ciepła na żywo w Home Assistant</title>
+<meta name="description" content="Zajrzyj do środka pompy ciepła. Ustaw mróz i godzinę, a dom w 3D pokaże pracę sprężarki, COP i koszt doby. Bez logowania, na przykładowych danych.">
+<meta name="theme-color" content="#050a16">
+<link rel="canonical" href="https://pompa.woleoze.pl/demo/">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:url" content="https://pompa.woleoze.pl/demo/">
+<meta property="og:title" content="Zajrzyj do środka pompy ciepła"><meta property="og:description" content="Ustaw mróz i zobacz, co zrobi pompa i ile to będzie kosztować. Dom w 3D, bez logowania.">
+<meta property="og:image" content="https://pompa.woleoze.pl/demo/okladka.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="modulepreload" href="three.module.min.js"><link rel="modulepreload" href="scena.js">
+<style>
+:root{--bg:#050a16;--txt:#eaf0ff;--mut:#a9b8d8;--lin:rgba(150,185,255,.2);--hp:#39c0ff;--ok:#2ee6a6;--zl:#ffb627;--szk:rgba(7,13,30,.8)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--hp)}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--zl);outline-offset:3px}
+.sc{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:#0a1430 url(okladka.jpg) center/cover;user-select:none;-webkit-user-select:none}
+#plotno{position:absolute;inset:0;cursor:grab;opacity:0;transition:opacity .9s}.jest #plotno{opacity:1}#plotno:active{cursor:grabbing}#plotno canvas{display:block;width:100%!important;height:100%!important}
+.gora{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:14px 22px}.logo{font-weight:900;letter-spacing:.06em;text-decoration:none;color:var(--txt);margin-right:auto;font-size:17px}.logo span{color:var(--hp)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:12px;font-weight:800;font-size:16px;line-height:1.2;text-decoration:none;border:1px solid var(--lin);background:var(--szk);color:var(--txt);cursor:pointer;white-space:nowrap}.b1{background:linear-gradient(135deg,#ffe066,#ffb627 55%,#ff8f1f);border:0;color:#1f1300}
+.tyt{position:absolute;z-index:4;left:0;top:0;padding:78px 26px 90px;width:min(620px,100%);pointer-events:none;background:radial-gradient(ellipse 100% 100% at 0 0,rgba(4,8,22,.88),rgba(4,8,22,.55) 50%,transparent)}
+h1{margin:0;font-size:17px;font-weight:600;color:#dbe6ff;text-shadow:0 1px 10px rgba(0,0,0,.8)}.ty{font-size:clamp(40px,5vw,68px);font-weight:850;letter-spacing:-.03em;line-height:1.02;margin:6px 0 8px;text-shadow:0 2px 24px rgba(0,0,0,.5)}.zd{margin:0;font-size:19px;max-width:30ch;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.pd{position:absolute;z-index:2;left:0;top:0;margin-top:-13px;background:rgba(6,12,28,.84);color:#c5d0ea;border-radius:11px;padding:5px 11px 6px;font-size:13px;line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}.pd.on{opacity:1}.pd b{display:block;color:#fff;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.pd::after{content:"";position:absolute;left:50%;bottom:-12px;width:2px;height:12px;background:rgba(255,255,255,.8)}
+.pul{position:absolute;z-index:4;left:50%;bottom:16px;transform:translateX(-50%);width:min(1180px,calc(100% - 32px));display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.rz{display:flex;gap:8px;justify-content:space-between;align-items:center}.gr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px}.gr::-webkit-scrollbar{display:none}
+.gr button{flex:none;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--lin);background:var(--szk);font-size:15px;font-weight:700;cursor:pointer}.gr button[aria-pressed=true]{background:#fff;color:#0a1430;border-color:#fff}
+.tab{background:var(--szk);border:1px solid var(--lin);border-radius:20px;padding:16px 22px;display:grid;grid-template-columns:auto 1fr 1fr;gap:14px 34px;align-items:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.kpi{display:flex;gap:26px}.kpi div{font-size:13px;color:var(--mut);white-space:nowrap}.kpi b{display:block;font-size:27px;line-height:1.15;color:#fff;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi .zl b{color:var(--zl);min-width:92px}.kpi .zl{min-width:112px}
+.su{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;font-size:15px;font-weight:600}.su b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;min-width:58px}.su .li{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:var(--tor)}input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:var(--tor)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 12px rgba(0,0,0,.5)}input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}
+#sT{--tor:linear-gradient(90deg,#4aa8ff,#a9dcff 45%,#ffd27a 75%,#ff9a3d)}#sH{--tor:linear-gradient(90deg,#1b2a66,#243a86 28%,#ffb46b 34%,#9fd8ff 45%,#9fd8ff 58%,#ff9a5a 66%,#243a86 74%,#1b2a66)}
+#graj{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--zl);color:#1f1300;font-size:15px;cursor:pointer}
+.alarm{position:absolute;z-index:6;right:22px;top:82px;width:min(360px,calc(100% - 32px));background:#f4f7ff;color:#101a33;border-radius:20px;padding:14px 16px;display:flex;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-24px);transition:.45s cubic-bezier(.2,1.2,.4,1)}.alarm.on{opacity:1;visibility:visible;transform:none}.alarm i{flex:none;width:42px;height:42px;border-radius:11px;background:#d93636;color:#fff;font:800 24px/42px Inter,system-ui;text-align:center}.alarm b{display:block}.alarm span{font-size:15px;line-height:1.35}
+.wyT{position:absolute;z-index:5;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:min(680px,100%);background:#fff;color:#0a1430;border-radius:18px;padding:16px 20px 20px;font-size:20px;line-height:1.35;font-weight:650;text-align:center;display:none;overflow:hidden}.wyc .wyT{display:block}.wyT i{position:absolute;left:0;bottom:0;height:5px;background:var(--zl);transition:width .6s}.wyc .gr{visibility:hidden}
+.koniec{position:absolute;z-index:8;inset:0;display:none;place-items:center;background:rgba(4,8,22,.62);padding:20px}.koniec.on{display:grid}.koniec>div{background:#0c1630;border:1px solid var(--lin);border-radius:24px;padding:32px;max-width:480px;text-align:center}.koniec h2{margin:0 0 8px;font-size:30px;line-height:1.15;letter-spacing:-.02em}.koniec p{margin:0 0 20px;color:var(--mut);font-size:17px}.koniec .b{width:100%;margin-top:10px}
+.bez3d #sc .gr,.bez3d #opr{display:none}
+.tre{max-width:1040px;margin:0 auto;padding:72px 22px 90px}.tre h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.025em;line-height:1.12;margin:0 0 14px;max-width:22ch}.tre p{font-size:18px;color:#cbd6ef;max-width:62ch}.tre ul{margin:28px 0 40px;padding:0;list-style:none;border-top:1px solid var(--lin)}.tre li{display:grid;grid-template-columns:240px 1fr;gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--lin);font-size:17px;color:#cbd6ef}.tre li b{color:#fff;font-size:19px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.dro{font-size:15px!important;color:var(--mut)!important}
+@media(max-width:1000px){.tab{grid-template-columns:1fr 1fr}.kpi{grid-column:1/-1;justify-content:space-between}}
+@media(max-width:759px){.dl{display:none}.gora{padding:10px 14px;gap:8px}.b{font-size:15px;padding:9px 14px}.tyt{padding:64px 16px 60px}h1{font-size:15px}.ty{font-size:40px;margin:2px 0 4px}.zd{font-size:17px;max-width:none;text-wrap:balance}.pul{bottom:10px;width:calc(100% - 20px);gap:6px}.rz{flex-direction:column;align-items:stretch;gap:4px}.rz .gr{margin:0 -10px;padding:3px 10px}.gr button{font-size:15px;padding:8px 13px}.tab{padding:12px 14px 6px;gap:4px 16px;border-radius:18px;grid-template-columns:minmax(0,1fr)}.kpi{gap:8px;grid-column:auto}.kpi b{font-size:21px}.kpi .zl,.kpi .zl b{min-width:0}.kpi div{font-size:12px}.kpi .q{display:none}.su{font-size:15px}.su b{font-size:19px}.su input{height:38px}.pd{font-size:12px}.pd b{font-size:17px}.alarm{right:16px;top:190px}.zd{font-size:16px}.wyT{font-size:17px;padding:12px 14px 16px}.wyc .rz{display:none}.tre{padding:52px 18px 70px}.tre li{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<div class="sc" id="sc">
+  <div id="plotno" role="img" aria-label="Dom z pompą ciepła w przekroju, model 3D na przykładowych danych"></div>
+  <div class="gora"><a class="logo" href="/">POMPA<span>·HA</span></a><button class="b" id="opr" type="button">Oprowadź mnie</button><a class="b b1" href="/#ceny">Chcę to<span class="dl">&nbsp;u siebie</span></a></div>
+  <div class="tyt"><h1>Pompa ciepła na żywo · przykładowy dom</h1><div class="ty" id="ty">Grzeje dom</div><p class="zd" id="zd"></p></div>
+  <div class="alarm" id="alarm" role="status"><i>!</i><span><b>Pompa: za mały przepływ wody</b>0,5 m³/h zamiast 1,6. Sprawdź filtr i zawory.</span></div>
+  <div class="pul" id="pul">
+    <div class="wyT" aria-live="polite"><span id="wyT"></span><i id="wyP"></i></div>
+    <div class="rz"><div class="gr" role="group" aria-label="Widok"><button type="button" data-k="dom" aria-pressed="true">Dom</button><button type="button" data-k="pompa" aria-pressed="false">Środek pompy</button><button type="button" data-k="kotlownia" aria-pressed="false">Kotłownia</button></div>
+    <div class="gr" role="group" aria-label="Sytuacja"><button type="button" data-s="mroz" aria-pressed="false">Mroźna noc</button><button type="button" data-s="slonce" aria-pressed="false">Słoneczny dzień</button><button type="button" data-s="cwu" aria-pressed="false">Grzanie wody</button><button type="button" data-s="lod" aria-pressed="false">Odszranianie</button><button type="button" data-s="alarm" aria-pressed="false">Alarm</button></div></div>
+    <div class="tab">
+      <div class="kpi"><div><b id="kCop">–</b>COP teraz</div><div><b id="kMoc">–</b>prąd teraz</div><div class="q"><b id="kQ">–</b>ciepło teraz</div><div class="zl"><b id="kZl">–</b><span id="kZlO">koszt całej doby</span></div></div>
+      <label class="su"><span>Na dworze</span><b id="vT"></b><span class="li"><input id="sT" type="range" min="-20" max="15" step="1" value="-4"></span></label>
+      <div class="su"><label for="sH">Godzina</label><b id="vH"></b><span class="li"><button id="graj" type="button" aria-label="Odtwórz całą dobę">▶</button><input id="sH" type="range" min="0" max="24" step="0.0833" value="17.6"></span></div>
+    </div>
+  </div>
+  <div class="koniec" id="koniec"><div><h2>Tak samo może wyglądać twoja pompa</h2><p>Sprawdź po zdjęciu tabliczki, czy twój model pasuje. Trwa to minutę.</p><a class="b b1" href="/sprawdz/">Sprawdź moją pompę</a><button class="b" id="konX" type="button">Pobawię się jeszcze</button></div></div>
+</div>
+<section class="tre">
+  <h2>Tu dane są przykładowe. U&nbsp;ciebie będą prawdziwe.</h2>
+  <p>Demo liczy przykładowy dom: ok. 6,5 kW strat ciepła przy −15°, bufor, grzejniki, podłogówka i dwie strefy cen prądu, 0,73 i 1,07 zł za kWh. Twoje liczby będą inne, bo panel czyta je prosto z twojej pompy.</p>
+  <ul>
+    <li><b>Prąd i COP</b>Osobno na ogrzewanie domu i osobno na ciepłą wodę.</li>
+    <li><b>Koszt w złotówkach</b>W twojej taryfie, dzień po dniu, obok pelletu, gazu i ekogroszku.</li>
+    <li><b>Praca pompy</b>Sprężarka, wentylator, odszranianie i liczba startów na dobę.</li>
+    <li><b>Alarmy na telefon</b>Błąd pompy, za mały przepływ, grzałka włączona bez potrzeby.</li>
+  </ul>
+  <h2>Dwie żyły do sterownika i&nbsp;gotowe</h2>
+  <p>Zestaw przychodzi skonfigurowany, od 499 zł. Działa w twoim Home Assistancie, bez chmury producenta.</p>
+  <div class="cta"><a class="b b1" href="/#ceny">Zobacz zestawy i ceny</a><a class="b" href="/sprawdz/">Sprawdź, czy pompa pasuje</a></div>
+  <p class="dro">Widok 3D jest w wersji beta.</p>
+</section>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

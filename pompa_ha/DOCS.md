@@ -11,6 +11,7 @@ Dodatek instaluje „Pompa w Home Assistant” bez kopiowania plików i bez edyc
    - sprawdza konfigurację, rejestruje karty i tworzy pulpit **Pompa**,
    - restartuje Home Assistant.
 4. **Ustawienia** (opcjonalnie): wybierz z listy własny licznik prądu, licznik ciepła, czujnik zewnętrzny, telefon do powiadomień o anomaliach i taryfę. Dodatek sam dopasuje pakiety i karty.
+   **Dom 3D** (niżej, w tej samej części): czujnik temperatury na górze i na dole, moc fotowoltaiki, pogoda, dzień zmiany nastaw. Czego nie masz, zostaw puste. Zakładka „Dom 3D” pojawia się w pulpicie „Pompa” sama po aktualizacji dodatku do 1.8.0.
 5. **Diagnostyka** pokazuje, czy moduł i pompa odpowiadają, i rozpoznaje typ pompy. Gdy coś jest czerwone, pod spodem jest podpowiedź.
 6. **Wyślij raport** przesyła do wsparcia wynik diagnostyki i stany encji pompy (bez haseł i bez danych z reszty domu).
 7. **Poprawki**: dodatek co godzinę pyta serwer, czy wsparcie przygotowało poprawkę dla twojego klucza. Zmienia wyłącznie pliki „Pompa w HA” (`packages/pompa_ha/`, `www/rotenso/`, `raporty/dopisz.py`, `esphome/pompa-modbus-pro.yaml`). Możesz to wyłączyć przełącznikiem.

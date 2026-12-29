@@ -1,11 +1,12 @@
 // „Pompa w HA – Pro” : loader kart Pro (licencjonowanych).
 // Element: <rotenso-pro>. Konfiguracja karty:
 //   type: custom:rotenso-pro
-//   karta: pompa            # pompa | koszty | raport
+//   karta: pompa            # pompa | dom | koszty | raport
 //   klucz: RPRO-XXXX-XXXX-XXXX-XXXX
 //   inst: a.xxxxxxxxxx      # identyfikator instalacji (wpisuje dodatek „Pompa w HA”; opcjonalny)
 //   encje: { ... }          # nadpisania encji (jak w kartach)
 //   woleoze: true           # stopka
+//   opcje: { ... }          # tylko karta „dom”: taryfa z oknami, zmiana (RRRR-MM-DD), plasko
 // Loader pobiera zaciemniony kod karty z serwera licencji, trzyma go w cache
 // (7 dni, praca offline), rejestruje element pod nazwą z sufiksem „-pro”
 // (żeby nie kolidował z kartą Start) i przekazuje mu hass + konfigurację.
@@ -18,7 +19,7 @@ const SERWER =
 
 const LINK_ZAKUP = 'https://buy.stripe.com/3cIeVd9SIgVa9rS6aL3Je03';
 const KONTAKT = 'mailto:pompa@woleoze.pl';
-const KARTY_OK = ['pompa', 'koszty', 'raport'];
+const KARTY_OK = ['pompa', 'dom', 'koszty', 'raport'];
 const CACHE_MS = 30 * 24 * 60 * 60 * 1000; // 30 dni (praca bez serwera; zablokowany klucz – od razu komunikat)
 
 // Krótki, stabilny hash hosta (do identyfikatora instalacji).
@@ -57,6 +58,7 @@ function modId(hass) {
 function nazwijPro(kod) {
   return kod
     .split('rotenso-pompa').join('rotenso-pompa-pro')
+    .split('rotenso-dom').join('rotenso-dom-pro')
     .split('rotenso-koszty').join('rotenso-koszty-pro')
     .split('rotenso-raport').join('rotenso-raport-pro');
 }
@@ -77,7 +79,7 @@ function zarejestruj(kod, nazwaEl) {
 class RotensoPro extends HTMLElement {
   setConfig(config) {
     if (!config || !config.karta || KARTY_OK.indexOf(config.karta) < 0) {
-      throw new Error('rotenso-pro: ustaw `karta: pompa|koszty|raport`');
+      throw new Error('rotenso-pro: ustaw `karta: pompa|dom|koszty|raport`');
     }
     this._config = config;
     this._nazwaEl = 'rotenso-' + config.karta + '-pro';
@@ -135,6 +137,10 @@ class RotensoPro extends HTMLElement {
     const el = document.createElement(this._nazwaEl);
     const cfg = { encje: this._config.encje, woleoze: this._config.woleoze };
     if (this._config.taryfa) cfg.taryfa = this._config.taryfa;
+    // ceny z ustawień dodatku przychodzą w `encje`; bez tego karta Koszty liczyła zawsze po cenach domyślnych
+    const e = this._config.encje || {};
+    if (!cfg.taryfa && (e.taryfa_tania || e.taryfa_droga)) cfg.taryfa = { tania: e.taryfa_tania, droga: e.taryfa_droga };
+    if (this._config.opcje) Object.assign(cfg, this._config.opcje);
     try { el.setConfig(cfg); } catch (e) { console.error('[rotenso-pro] setConfig karty:', e); }
     if (this._hass) el.hass = this._hass;
     this.appendChild(el);
@@ -171,6 +177,6 @@ if (!window.customCards.some((c) => c.type === 'rotenso-pro')) {
   window.customCards.push({
     type: 'rotenso-pro',
     name: 'Pompa ciepła: Pro',
-    description: 'Karty Pro (Pompa / Koszty / Raport) na licencji. Wymaga klucza RPRO-…',
+    description: 'Karty Pro (Pompa / Dom 3D / Koszty / Raport) na licencji. Wymaga klucza RPRO-…',
   });
 }

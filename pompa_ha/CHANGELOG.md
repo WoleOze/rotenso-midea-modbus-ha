@@ -1,5 +1,10 @@
 # Zmiany
 
+## 1.8.0
+- Nowa karta Pro „Dom 3D” (beta): dom w przekroju na żywo, zajrzenie do środka pompy, ostatnia doba w kilkanaście sekund, koszt dziś, prognoza kosztu na kolejne dni i stróż pompy. Zakładka pojawia się sama po aktualizacji dodatku, obok zakładki „Pompa”. Twoje zmiany na pulpicie zostają.
+- Ustawienia: czujnik temperatury na górze i na dole, moc fotowoltaiki, pogoda i data zmiany nastaw („czy zmiana nastaw pomogła?”). Wszystko opcjonalne: czego nie masz, tego dom nie pokazuje.
+- Poprawka: karta Koszty liczy teraz po cenach prądu wpisanych w ustawieniach dodatku. Wcześniej brała ceny domyślne.
+
 ## 1.7.0
 - Nowy klucz Pro uruchamiasz sam: po wklejeniu zaznaczasz zgodę i klikasz „Uruchom i zainstaluj”. Potwierdzenie przychodzi mailem. Klucze kupione wcześniej działają bez zmian.
 

@@ -31,7 +31,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-WERSJA = "1.7.0"
+WERSJA = "1.8.0"
 SERWER = os.environ.get("POMPA_SERWER", "https://rotenso-licencje.strefa-tradingu.workers.dev")
 PRO_JS = os.environ.get(
     "POMPA_PRO_JS",
@@ -95,6 +95,12 @@ USTAWIENIA_DOMYSLNE = {
     "okno2_do": "06:00",
     "weekend_tani": True,
     "woleoze": True,
+    # karta „Dom 3D” (1.8.0), wszystko opcjonalne: puste = nie pokazuj
+    "dom_gora": "",
+    "dom_dol": "",
+    "pv_moc": "",
+    "pogoda": "",
+    "zmiana_nastaw": "",
 }
 ENCJE_KART = ("prad_moc", "prad_licznik", "cieplo_licznik", "temp_zew", "cwu_zadana_zapis", "workday")
 SZABLON_BRAMKI = "pompa_bramka_lan.szablon.yaml"
@@ -428,6 +434,16 @@ def sprawdz_ustawienia(u):
     for k, pref in oczek.items():
         if not RE_ENCJA.match(str(u[k])) or not str(u[k]).startswith(pref):
             raise Blad(f"Ustawienie „{k}”: oczekuję encji {pref}… (jest: {u[k]}).")
+    for k, pref in {"dom_gora": "sensor.", "dom_dol": "sensor.", "pv_moc": "sensor.", "pogoda": "weather."}.items():
+        u[k] = str(u[k] or "").strip()
+        if u[k] and not re.match("^" + re.escape(pref) + r"[a-z0-9_]+$", u[k]):
+            raise Blad(f"Ustawienie „{k}”: oczekuję encji {pref}… albo pustego pola (jest: {u[k]}).")
+    u["zmiana_nastaw"] = str(u["zmiana_nastaw"] or "").strip()
+    if u["zmiana_nastaw"]:
+        try:
+            datetime.date.fromisoformat(u["zmiana_nastaw"])
+        except ValueError:
+            raise Blad("Data zmiany nastaw: wybierz dzień z kalendarza albo zostaw puste.")
     if not re.match(r"^[a-z0-9_]+$", str(u["notify"])):
         raise Blad("Powiadomienia: nazwa usługi bez „notify.”, np. mobile_app_telefon.")
     for k in ("okno1_od", "okno1_do", "okno2_od", "okno2_do"):
@@ -476,6 +492,10 @@ def propozycje():
         "cieplo_licznik": lista(lambda s: s["entity_id"].startswith("sensor.") and jedn(s) in ("kWh", "Wh", "MWh", "GJ")),
         "temp_zew": lista(lambda s: s["entity_id"].startswith("sensor.") and jedn(s) == "°C"),
         "cwu_zadana_zapis": lista(lambda s: s["entity_id"].startswith("number.")),
+        "dom_gora": lista(lambda s: s["entity_id"].startswith("sensor.") and jedn(s) == "°C"),
+        "dom_dol": lista(lambda s: s["entity_id"].startswith("sensor.") and jedn(s) == "°C"),
+        "pv_moc": lista(lambda s: s["entity_id"].startswith("sensor.") and jedn(s) in ("W", "kW")),
+        "pogoda": lista(lambda s: s["entity_id"].startswith("weather.")),
         "workday": lista(lambda s: s["entity_id"].startswith("binary_sensor.") and "workday" in s["entity_id"]),
     }
     st, uslugi = ha("GET", "/services")
@@ -497,10 +517,16 @@ def widoki(klucz):
                 "woleoze": bool(u["woleoze"]), "encje": {**encje, **(dodatki or {})}}
 
     taryfa = {"taryfa_tania": u["taryfa_tania"], "taryfa_droga": u["taryfa_droga"]}
+    dom = karta("dom", {k: u[z] for k, z in (("dom", "dom_gora"), ("parter", "dom_dol"), ("pv", "pv_moc"), ("pogoda", "pogoda")) if u[z]})
+    dom["opcje"] = {"taryfa": {"tania": u["taryfa_tania"], "droga": u["taryfa_droga"], "okno1": [u["okno1_od"], u["okno1_do"]],
+                               "okno2": [u["okno2_od"], u["okno2_do"]], "weekend": bool(u["weekend_tani"])}}
+    if u["zmiana_nastaw"]:
+        dom["opcje"]["zmiana"] = u["zmiana_nastaw"]
     return {
         "title": "Pompa",
         "views": [
             {"title": "Pompa", "path": "pompa", "icon": "mdi:heat-pump", "panel": True, "cards": [karta("pompa")]},
+            {"title": "Dom 3D", "path": "dom", "icon": "mdi:home-thermometer", "panel": True, "cards": [dom]},
             {"title": "Koszty", "path": "koszty", "icon": "mdi:cash-multiple", "panel": True, "cards": [karta("koszty", taryfa)]},
             {"title": "Raport", "path": "raport", "icon": "mdi:file-chart", "panel": True, "cards": [karta("raport")]},
         ],
@@ -534,10 +560,28 @@ def _wyglada_fabrycznie(cfg):
     """Dla instalacji sprzed 1.4.2 (brak zapisanego skrótu): czy pulpit ma nasz układ 3 widoków po 1 karcie."""
     try:
         w = cfg.get("views") or []
-        return [v.get("path") for v in w] == ["pompa", "koszty", "raport"] and all(
+        return [v.get("path") for v in w] in (["pompa", "koszty", "raport"], ["pompa", "dom", "koszty", "raport"]) and all(
             len(v.get("cards") or []) == 1 and (v["cards"][0].get("type") == "custom:rotenso-pro") for v in w)
     except Exception:
         return False
+
+
+def _ma_karte(o, nazwa):
+    if isinstance(o, dict):
+        return (o.get("type") == "custom:rotenso-pro" and o.get("karta") == nazwa) or any(_ma_karte(v, nazwa) for v in o.values())
+    return isinstance(o, list) and any(_ma_karte(v, nazwa) for v in o)
+
+
+def _dodaj_dom(obecny, fabryka):
+    """Pulpit zmieniony przez klienta: zakładkę „Dom 3D” dokładamy raz, za pierwszą zakładką. Gdy ją usunie, nie wraca."""
+    w = obecny.get("views")
+    if stan.get("dom_dodany") or not isinstance(w, list) or _ma_karte(obecny, "dom"):
+        return False
+    widok = next(v for v in fabryka["views"] if v["path"] == "dom")
+    if any(isinstance(v, dict) and v.get("path") == "dom" for v in w):  # klient ma już własną zakładkę o tym adresie
+        widok = {**widok, "path": "dom-3d"}
+    w.insert(1 if w else 0, widok)
+    return True
 
 
 def ustaw_lovelace(klucz, fabrycznie=False):
@@ -579,12 +623,16 @@ def ustaw_lovelace(klucz, fabrycznie=False):
         if fabrycznie or nietkniety:
             ws.wywolaj("lovelace/config/save", url_path=PULPIT, config=fabryka)
             stan["pulpit_skrot"] = _skrot(fabryka)
+            stan["dom_dodany"] = True
             zapisz_stan()
             return "Pulpit „Pompa” w układzie fabrycznym" + (" (przywrócony na Twoje żądanie)" if fabrycznie else "") + "."
         karty = {v["cards"][0]["karta"]: v["cards"][0] for v in fabryka["views"]}
         n = _odswiez_nasze_karty(obecny, karty)
+        dodano = _dodaj_dom(obecny, fabryka)
         ws.wywolaj("lovelace/config/save", url_path=PULPIT, config=obecny)
-        return f"Pulpit „Pompa” zmieniony przez Ciebie: zostawiam Twój układ, odświeżyłem tylko karty Pro ({n})."
+        stan["dom_dodany"] = True
+        zapisz_stan()
+        return f"Pulpit „Pompa” zmieniony przez Ciebie: zostawiam Twój układ, odświeżyłem tylko karty Pro ({n})" + (" i dołożyłem zakładkę „Dom 3D”." if dodano else ".")
     finally:
         ws.zamknij()
 
@@ -772,7 +820,7 @@ def instaluj(klucz, tryb_lan_host=None, zgoda=False):
         raise
 
     krok(ustaw_lovelace(klucz) + " Zasób kart gotowy.")
-    stan.update({"klucz": klucz, "zainstalowano": datetime.datetime.now().isoformat(timespec="seconds"), "wersja_inst": WERSJA})
+    stan.update({"klucz": klucz, "zainstalowano": datetime.datetime.now().isoformat(timespec="seconds"), "wersja_inst": WERSJA, "karty_wersja": WERSJA})
     stan["pakiety_wersja"] = wersja_pakietow_serwera(klucz) or stan.get("pakiety_wersja")
     stan.pop("pakiety_nowe", None)
     if tryb_lan_host:
@@ -782,6 +830,30 @@ def instaluj(klucz, tryb_lan_host=None, zgoda=False):
     krok("Restart Home Assistant za chwilę. Po ok. minucie otwórz „Pompa” w pasku bocznym.")
     restart_ha()
     return kroki
+
+
+def odswiez_karty_po_aktualizacji():
+    """Po aktualizacji dodatku: nowy pro.js i nowe zakładki bez klikania „Zainstaluj ponownie” i bez restartu HA."""
+    if not (stan.get("klucz") and stan.get("zainstalowano") and TOKEN) or stan.get("karty_wersja", stan.get("wersja_inst")) == WERSJA:
+        return
+    if stan_klucza(stan["klucz"]) != "aktywny":
+        return
+    st_js, js = zapytanie("GET", PRO_JS, surowe=True, timeout=30)
+    if st_js != 200 or b"rotenso-pro" not in js:
+        raise Blad("Nie mogę pobrać pliku kart (pro.js).")
+    kopia = Kopia("karty-" + WERSJA)
+    sc = os.path.join(CFG, "www/rotenso/pro.js")
+    kopia.zabezpiecz(sc)
+    try:
+        zapisz_plik(sc, js)
+        log(f"Karty Pro odświeżone po aktualizacji dodatku do {WERSJA}. " + ustaw_lovelace(stan["klucz"]))
+    except Exception:
+        kopia.przywroc()
+        raise
+    stan["karty_wersja"] = WERSJA
+    zapisz_stan()
+    powiadom("Pompa w HA: nowa zakładka „Dom 3D”",
+             "Otwórz „Pompa” w pasku bocznym i wybierz „Dom 3D”. Czujniki temperatury na górze i na dole ustawisz w dodatku „Pompa w HA”, część 2. Nie widać zakładki? Odśwież stronę albo zamknij i otwórz aplikację.")
 
 
 def odinstaluj():
@@ -806,7 +878,7 @@ def odinstaluj():
                 ws.wywolaj("lovelace/dashboards/delete", dashboard_id=d["id"])
     finally:
         ws.zamknij()
-    for k in ("klucz", "zainstalowano", "bramka_host"):
+    for k in ("klucz", "zainstalowano", "bramka_host", "dom_dodany", "karty_wersja"):
         stan.pop(k, None)
     zapisz_stan()
     log("Odinstalowano „Pompa w HA” (kopia w pompa_ha_kopia/). Linia `packages:` w configuration.yaml zostaje.")
@@ -1194,6 +1266,11 @@ def zastosuj_poprawke(p):
 def petla_poprawek():
     time.sleep(90)
     while True:
+        try:
+            with blokada:
+                odswiez_karty_po_aktualizacji()
+        except Exception as e:
+            print("[pompa] karty po aktualizacji:", e, flush=True)
         try:
             with blokada:
                 sprawdz_nowe_pakiety()

@@ -396,6 +396,8 @@ nav .w{min-width:0}
 /* menu w jednej linii: przyciski bez łamania; na telefonie „Zacznij za darmo” jest w hero i w dolnym pasku, więc w menu znika */
 nav .bm{white-space:nowrap}
 @media (max-width:640px){nav a.b1{display:none}}
+.usl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1100px;margin:0 auto 20px;align-items:stretch}.usl .c small{white-space:nowrap}@media (max-width:960px){.usl{grid-template-columns:minmax(0,1fr);max-width:560px}}
+.d3d{position:relative;display:block;margin:8px 0 44px;border-radius:22px;overflow:hidden;border:1px solid var(--line2);color:#fff;text-decoration:none}.d3d img{display:block;width:100%;aspect-ratio:2.3;object-fit:cover;transition:transform .8s}.d3d:hover img{transform:scale(1.03)}.d3d span{position:absolute;inset:auto 0 0;padding:90px 28px 26px;background:linear-gradient(transparent,rgba(4,8,22,.92));display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:center}.d3d b{font-size:clamp(22px,3vw,34px);line-height:1.15;letter-spacing:-.02em}.d3d i{font-style:normal;color:#cbd6ef;grid-row:2}.d3d em{font-style:normal;grid-column:2;grid-row:1/3}@media(max-width:640px){.d3d img{aspect-ratio:1.7}.d3d span{position:static;grid-template-columns:1fr;padding:16px 18px 18px;background:#0b1530}.d3d em{grid-column:1;grid-row:3;margin-top:12px}}
 .zg span a{color:inherit;text-decoration:underline;text-decoration-color:rgba(127,127,127,.45);text-underline-offset:3px}.zg span a:hover{text-decoration-color:currentColor}.zg-por{text-align:center;margin-top:18px;line-height:1.9;color:var(--mut)}
 </style>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
@@ -411,7 +413,7 @@ nav .bm{white-space:nowrap}
   <button class="ham" id="ham" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menuTel"><span></span><span></span><span></span></button>
 </div>
 <div class="menu-tel" id="menuTel" hidden>
-  <a href="#wyniki">Wyniki</a><a href="#przed-po">Przed / po</a><a href="#jak">Jak to działa</a><a href="#ceny">Ceny i zestawy</a><a href="#pytania">Pytania</a>
+  <a href="/demo/">🏠 Demo 3D: zajrzyj do środka pompy</a><a href="#wyniki">Wyniki</a><a href="#przed-po">Przed / po</a><a href="#jak">Jak to działa</a><a href="#ceny">Ceny i zestawy</a><a href="#uslugi">🎨 Usługi: wizualizacja i przegląd nastaw</a><a href="#pytania">Pytania</a>
   <a href="/kalkulator-krzywej-grzewczej/">📈 Kalkulator krzywej grzewczej</a><a href="/blog/">📚 Poradnik o pompach ciepła</a><a href="/instrukcja/">🔧 Instrukcja montażu</a>
   <a href="/sprawdz/">📷 Sprawdź, czy pompa pasuje</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">👥 Grupa na Facebooku</a>
 </div></nav>
@@ -425,6 +427,7 @@ nav .bm{white-space:nowrap}
     <p class="lead">Sterownik na ścianie pokazuje kilka liczb. Tu widzisz całą pompę: <b>COP</b>, <b>prąd osobno na dom i ciepłą wodę</b>, <b>koszt obok pelletu i ekogroszku</b>, starty sprężarki i nastawy instalatora. 114 odczytów, parametry pracy co 5 sekund, w twoim Home Assistancie.</p>
     <div class="btns">
       <a class="b b1" href="#start">Zacznij za darmo</a>
+      <a class="b b2" href="/demo/">▶ Zobacz demo 3D</a>
       <a class="b b2" href="#ceny">Zestaw gotowy do podpięcia · od&nbsp;499&nbsp;zł</a>
     </div>
     <ul class="dowody">
@@ -505,6 +508,9 @@ nav .bm{white-space:nowrap}
   </div>
 </header>
 
+<!-- DEMO 3D -->
+<a class="d3d" href="/demo/"><img src="/demo/okladka.jpg" alt="Dom w przekroju z pompą ciepła, buforem, bojlerem i podłogówką: demo 3D" width="1200" height="630" loading="lazy"><span><b>Ustaw mróz i zobacz, co zrobi pompa</b><i>Demo na przykładowych danych. Z Pro widzisz w nim własną pompę.</i><em class="b bzl">▶ Otwórz demo</em></span></a>
+
 <!-- PAS LICZB -->
 <section id="wyniki" style="padding-top:20px">
   <div class="nag pokaz"><span class="nadt">Co pokazały dane u nas</span><h2>Panel pokazał problem. Nastawy go poprawiły.</h2><p>Jedna instalacja: 12 kW, dom ok. 200 m², bufor, grzejniki i podłogówka. Zmiany zrobione funkcjami wersji Pro.</p></div>
@@ -560,6 +566,7 @@ nav .bm{white-space:nowrap}
   <div class="nag pokaz"><span class="nadt">Co dostajesz</span><h2>Wszystko, czego nie pokaże panel w salonie</h2><p>Część działa w darmowym Starcie. Resztę dokładasz w Pro, gdy zobaczysz, że warto.</p></div>
   <div class="siatka">
     <div class="k pokaz"><span class="wer st">START</span><div class="ik">🌀</div><h3>Obieg na żywo</h3><p>Sprężarka, wentylator, ciśnienia, temperatury czynnika i wody, zawór CWU, odszranianie. Widzisz, co pompa robi w tej sekundzie.</p></div>
+    <div class="k pokaz" style="grid-column:1/-1"><span class="wer pro">PRO · NOWOŚĆ</span><div class="ik">🏠</div><h3>Dom 3D na żywo</h3><p>Twój dom w przekroju: którędy płynie ciepło, ile teraz kosztuje i ile wyjdzie w najbliższe dni. Zaglądasz też do środka pompy. <a href="/demo/">Zobacz demo →</a></p></div>
     <div class="k pokaz"><span class="wer pro">PRO</span><div class="ik">⚡</div><h3>Prąd i COP osobno</h3><p>Ile kWh poszło na ogrzewanie domu, a ile na ciepłą wodę. COP dla każdego z osobna: dziś, w tygodniu, w miesiącu.</p></div>
     <div class="k pokaz"><span class="wer pro">PRO</span><div class="ik">💰</div><h3>Koszty a inne paliwa</h3><p>Prąd pompy godzina po godzinie w twojej taryfie, obok tego samego ciepła z ekogroszku, pelletu, gazu i oleju.</p></div>
     <div class="k pokaz"><span class="wer pro">PRO</span><div class="ik">🛠️</div><h3>Nastawy z telefonu</h3><p>Krzywa grzewcza, histereza, dogrzewanie CWU, moc grzałki. Zmieniasz bez wchodzenia w menu serwisanta.</p></div>
@@ -644,7 +651,7 @@ nav .bm{white-space:nowrap}
     </div>
     <div class="kafle">
       <div class="kafel"><div class="ik">🧪</div><b>Przetestowany</b><span>Ustawiony ręcznie, zasilanie i łączność sprawdzone przed wysyłką.</span></div>
-      <div class="kafel"><div class="ik">🔑</div><b>Pro w cenie</b><span>Nastawy, COP, koszty, raport, alarmy.</span></div>
+      <div class="kafel"><div class="ik">🔑</div><b>Pro w cenie</b><span>Dom 3D, nastawy, COP, koszty, raport, alarmy.</span></div>
       <div class="kafel"><div class="ik">⚡</div><b>Sam się wykrywa</b><span>Home Assistant widzi moduł, dodatek robi panele.</span></div>
       <div class="kafel"><div class="ik">📦</div><b>Wysyłka w cenie</b><span>Paczkomat, przewód do sterownika, instrukcja z kodem QR.</span></div>
     </div>
@@ -666,6 +673,7 @@ nav .bm{white-space:nowrap}
       <h3>Pro</h3><p class="dla">Masz własny moduł ESP32 z RS-485 i umiesz go podpiąć.</p>
       <div class="c">149 <small>zł</small></div>
       <ul>
+        <li><a href="/demo/">Dom 3D</a>: dom i pompa na żywo, prognoza kosztu <b>(nowość)</b></li>
         <li>nastawy z telefonu: krzywa, histereza, CWU</li>
         <li>prąd i COP osobno: dom i ciepła woda</li>
         <li>koszty, raport, alarmy, harmonogram CWU</li>
@@ -684,6 +692,22 @@ nav .bm{white-space:nowrap}
     <a class="b b2" href="https://buy.stripe.com/3cIfZh6Gw0Wc6fGbv53Je07" data-stripe="wgranie">Zamawiam wgranie</a>
   </div>
 
+  <div class="nag pokaz" id="uslugi" style="margin-top:64px;scroll-margin-top:130px"><span class="nadt">Usługi</span><h2>Zrobimy to za ciebie</h2><p>Dla właścicieli Pro. Piszesz, my potwierdzamy zakres i termin, dopiero potem płacisz.</p></div>
+  <div class="usl">
+    <div class="ce top pokaz"><h3>Wizualizacja twojej kotłowni</h3><p class="dla">Twój bufor, twoje pompy, twoje zawory. Nie rysunek z katalogu.</p>
+      <div class="c">199 <small>zł</small></div>
+      <ul><li>przysyłasz schemat od instalatora albo zdjęcia kotłowni</li><li>dostajesz własny ekran w Home Assistant z odczytami na żywo: z pompy i z czujników, które już masz</li><li>w cenie 3 poprawki w pierwsze 30 dni, a przez kolejne 90 dni jedna zmiana w miesiącu</li><li>później 49&nbsp;zł za 3 zmiany w 30 dni, tylko gdy chcesz, bez abonamentu</li><li>zmiany widzisz do 48 godzin (dni robocze)</li></ul>
+      <div class="sp"></div><a class="b b1" href="mailto:pompa@woleoze.pl?subject=Zamawiam%3A%20wizualizacja%20kot%C5%82owni%20%28199%20z%C5%82%29&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20w%C5%82asn%C4%85%20wizualizacj%C4%99%20kot%C5%82owni.%0A%0APompa%20%28marka%20i%20model%29%3A%20%0ACo%20mam%20w%20kot%C5%82owni%20%28bufor%2C%20zasobnik%20CWU%2C%20zawory%2C%20pompy%20obiegowe%29%3A%20%0ACzujniki%2C%20kt%C3%B3re%20ju%C5%BC%20mam%20w%20Home%20Assistant%3A%20%0A%0AW%20za%C5%82%C4%85czniku%20schemat%20albo%20zdj%C4%99cia%20kot%C5%82owni.%0A">Zamawiam wizualizację</a></div>
+    <div class="ce pokaz"><h3>Przegląd nastaw</h3><p class="dla">Panel pokazuje liczby. My mówimy, co z nimi zrobić.</p>
+      <div class="c">99 <small>zł</small></div>
+      <ul><li>wysyłasz raport jednym przyciskiem z dodatku</li><li>sprawdzamy krzywą, histerezę, ciepłą wodę, grzałkę i starty sprężarki</li><li>do 3 dni roboczych dostajesz listę: co zmienić, na ile i dlaczego</li></ul>
+      <div class="sp"></div><a class="b b2" href="mailto:pompa@woleoze.pl?subject=Zamawiam%3A%20przegl%C4%85d%20nastaw%20%2899%20z%C5%82%29&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20przegl%C4%85d%20nastaw%20pompy.%20Raport%20wysy%C5%82am%20z%20dodatku%20%E2%80%9EPompa%20w%20HA%E2%80%9D.%0A%0APompa%20%28marka%20i%20model%29%3A%20%0ADom%20%28metry%2C%20ocieplenie%2C%20pod%C5%82og%C3%B3wka%20czy%20grzejniki%29%3A%20%0ACo%20mi%20przeszkadza%20%28rachunki%2C%20za%20ciep%C5%82o%2C%20za%20zimno%2C%20cz%C4%99ste%20starty%29%3A%20%0A">Zamawiam przegląd</a></div>
+    <div class="ce pokaz"><h3>Pomoc mailowa</h3><p class="dla">Gdy minęło 30 dni bezpłatnej pomocy po zakupie zestawu.</p>
+      <div class="c">50 <small>zł / 30 min</small></div>
+      <ul><li>opisujesz, co chcesz zrobić w panelu</li><li>podajemy, ile to zajmie, i zaczynamy po twojej zgodzie</li><li>wszystko mailem, nikt nie łączy się z twoim domem</li></ul>
+      <div class="sp"></div><a class="b b2" href="mailto:pompa@woleoze.pl?subject=Pomoc%3A%20Pompa%20w%20Home%20Assistant&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20zrobi%C4%87%20w%20panelu%3A%20%0A">Piszę</a></div>
+  </div>
+
   <div class="trzy">
     <div><b>Działa z pompami z listy</b>Midea M-Thermal z czarno-białym sterownikiem. Sprawdzisz w minutę: <a href="#zgodnosc">menu 17.2</a>.</div>
     <div><b>Montaż: dwie żyły, ok. 15 min</b>Robisz sam albo twój instalator. <a href="https://pompa.woleoze.pl/instrukcja/">Instrukcja montażu</a>.</div>
@@ -698,6 +722,7 @@ nav .bm{white-space:nowrap}
         <tbody>
           <tr><td>Karta na integracji Midea, bez sprzętu</td><td class="t">✓</td><td class="t">✓</td><td class="t wyr">✓</td></tr>
           <tr><td>Odczyt pompy przez moduł</td><td class="t">✓<small>wgrywasz sam</small></td><td class="t">✓<small>+ zapis</small></td><td class="t wyr">✓<small>gotowy</small></td></tr>
+          <tr><td>Dom 3D na żywo i prognoza kosztu <small>(beta)</small></td><td class="n">—<small><a href="/demo/">demo</a></small></td><td class="t">✓</td><td class="t wyr">✓</td></tr>
           <tr><td>Nastawy instalatora z HA</td><td class="n">—</td><td class="t">✓</td><td class="t wyr">✓</td></tr>
           <tr><td>Prąd i COP osobno: dom i ciepła woda</td><td class="n">—</td><td class="t">✓</td><td class="t wyr">✓</td></tr>
           <tr><td>Koszty, raport, alarmy, harmonogram CWU</td><td class="n">—</td><td class="t">✓</td><td class="t wyr">✓</td></tr>
