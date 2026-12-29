@@ -57,6 +57,9 @@ svg{max-width:100%;display:block}svg text{font-family:inherit}
 .bt a{display:inline-flex;align-items:center;padding:10px 16px;border-radius:11px;font-weight:800;font-size:14px;text-decoration:none;color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05)}
 .bt a.b1{background:linear-gradient(135deg,#39c0ff,#2ee6a6);color:#03121e;border:0}.bt a:hover{filter:brightness(1.12)}
 [data-mi]{cursor:pointer}.mini [data-mi]:hover,.duza[data-mi]:hover,.pod [data-mi]:hover,.chip[data-mi]:hover,.sw [data-mi]:hover{filter:brightness(1.25)}svg [data-mi]:hover{filter:brightness(1.5)}
+dialog{border:1px solid rgba(110,160,255,.35);border-radius:20px;background:#0b1630;color:var(--txt);padding:22px;width:min(400px,calc(100vw - 32px));box-shadow:0 30px 90px rgba(0,0,0,.7);font-size:15px;line-height:1.5;font-family:system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
+dialog::backdrop{background:rgba(2,6,16,.75)}dialog h4{margin:0 0 8px;font-size:19px}dialog p{margin:0 0 16px;color:var(--mut)}dialog .pr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog button{height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);font:inherit;font-weight:800;cursor:pointer}dialog button[data-o=tak]{background:#ffb020;border-color:#ffb020;color:#1f1300}dialog button:disabled{opacity:.4}
 .stopka{margin-top:16px;text-align:center;font-size:12px}.stopka a{color:var(--mut);opacity:.65;text-decoration:none}.stopka a:hover{opacity:1;text-decoration:underline}
 @media (max-width:1150px){.c3{grid-column:span 6}.c8,.c4{grid-column:span 12}}
 @media (max-width:640px){.c3{grid-column:span 12}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.zeg{font-size:30px}.w{padding:10px}.duza{font-size:36px}.por{grid-template-columns:auto 1fr}.por .o{grid-column:1/-1;margin-bottom:6px}}
@@ -113,19 +116,34 @@ class RotensoStart extends HTMLElement {
           <div class="uw">Prąd i ciepło z liczników Midea (statystyki HA), COP = ciepło ÷ prąd. Liczniki Midea mają rozdzielczość 1 kWh i chmura po restarcie HA milczy do 50 min – dokładne dane co 5 s daje moduł Modbus.</div></div>
         <div class="c c4"><h3>Co teraz robi pompa</h3><div class="stan" id="opis" data-mi="${E.grzanie}"></div>
           <h3 style="margin-top:18px">Przełączniki</h3><div class="prz" id="prz"></div>
-          <div class="uw">To te same przełączniki, które daje integracja Midea. Zmiana idzie do pompy od razu.</div></div>
+          <div class="uw">To te same przełączniki, które daje integracja Midea. Przed każdą zmianą karta pyta o potwierdzenie.</div></div>
         ${w ? `<div class="c c12 pro"><h3>Chcesz więcej?</h3><div class="por">
           <span class="n">Start</span><span class="cena">0 zł</span><span class="o">ta karta na integracji Midea + moduł Modbus do odczytu (114 odczytów, parametry pracy co 5 s) i panel Pompa w podglądzie.</span>
           <span class="n">Pro</span><span class="cena">149 zł</span><span class="o">zmiana nastaw z HA, prąd i COP osobno dla domu i CWU, CWU na tanie godziny, koszty a inne paliwa, raport z alarmami, dodatek do HA z diagnostyką.</span>
           <span class="n">Zestaw</span><span class="cena">od 499 zł</span><span class="o">moduł wgrany i przetestowany, z licencją Pro: podpinasz dwie żyły, dodatek robi panele.</span></div>
           <div class="bt"><a class="b1" href="${LINK_PRO}" target="_blank" rel="noopener">Pro: 149 zł</a><a href="${LINK_ZESTAW}" target="_blank" rel="noopener">Zestaw: od 499 zł</a></div></div>` : ''}
-      </div>${w ? STOPKA : ''}</div>`;
+      </div>${w ? STOPKA : ''}</div><dialog id="okno" aria-labelledby="oknoT"></dialog>`;
     if (!this._klikOk) { this._klikOk = true; this.shadowRoot.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-sw]'); if (b) { if (!b.disabled) this._h.callService('switch', 'toggle', { entity_id: b.dataset.sw }); return; }
+      const b = e.target.closest('button[data-sw]'); if (b) { if (!b.disabled) this._przelacz(b.dataset.sw, b.dataset.n); return; }
+      if (e.target.closest('dialog')) return;
       if (e.target.closest('a[href]')) return;
       const m = e.target.closest('[data-mi]'); if (m && m.dataset.mi) this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: m.dataset.mi }, bubbles: true, composed: true }));
     }); }
     this._licz = this._wykSig = null;
+  }
+
+  // Każde przełączenie dopiero po „Potwierdź”; Anuluj, Esc i stuknięcie obok nic nie zmieniają.
+  async _przelacz(id, nazwa) {
+    const byl = this.st(id), wl = byl !== 'on', d = this.$('#okno'); if (!d || !d.showModal || d.open || BRAK.includes(byl)) return;
+    d.innerHTML = `<h4 id="oknoT">${wl ? 'Włączyć' : 'Wyłączyć'}: ${nazwa}?</h4><p>Zmiana trafi od razu do pompy.</p><div class="pr"><button data-o="nie" autofocus>Anuluj</button><button data-o="tak" disabled>Potwierdź</button></div>`;
+    const tak = await new Promise((ok) => {
+      const t = d.querySelector('[data-o=tak]'), koniec = (w) => { ok(w); if (d.open) d.close(); };
+      setTimeout(() => { t.disabled = false; }, 600); // podwójne stuknięcie nie trafi od razu w „Potwierdź”
+      t.onclick = () => koniec(true); d.querySelector('[data-o=nie]').onclick = () => koniec(false);
+      d.onclick = (e) => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) koniec(false); };
+      d.onclose = () => ok(false); d.showModal();
+    });
+    if (tak && this.st(id) === byl) this._h.callService('switch', wl ? 'turn_on' : 'turn_off', { entity_id: id });
   }
 
   _odswiez() {
@@ -162,7 +180,7 @@ class RotensoStart extends HTMLElement {
     this.html('opis', opis);
 
     const sw = (k, t, pod) => { const s = this.st(E[k]), x = s === 'on', nie = BRAK.includes(s);
-      return `<div class="sw"><div data-mi="${E[k]}">${t}<small>${pod}</small></div><button class="tg${x ? ' on' : ''}" data-sw="${E[k]}"${nie ? ' disabled' : ''}>${nie ? '–' : x ? 'WŁ.' : 'WYŁ.'}</button></div>`; };
+      return `<div class="sw"><div data-mi="${E[k]}">${t}<small>${pod}</small></div><button class="tg${x ? ' on' : ''}" data-sw="${E[k]}" data-n="${t}"${nie ? ' disabled' : ''}>${nie ? '–' : x ? 'WŁ.' : 'WYŁ.'}</button></div>`; };
     this.html('prz', sw('sw_strefa1', 'Strefa 1 (dom)', 'grzanie domu') + sw('sw_cwu', 'Ciepła woda (CWU)', 'ładowanie bojlera')
       + sw('sw_eco', 'Tryb ECO', 'niższe zadane według pompy') + sw('sw_cichy', 'Tryb cichy', 'wentylator i sprężarka wolniej'));
     this._liczniki();
