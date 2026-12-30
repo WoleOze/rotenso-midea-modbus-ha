@@ -230,7 +230,7 @@ class RotensoPompa extends HTMLElement {
   _odswiez() {
     const n = (k) => this.n(C[k]), on = (k) => this.on(C[k]);
     const hz = n('hz') || 0, biegnie = hz > 0, el = this.n(this.E.prad_moc), elKW = el == null ? null : el / 1000;
-    const qhp = n('qhp'), qdt = n('qdt'), flow = n('flow'), twi = n('twi'), two = n('two'), t1 = n('t1'), t1s = n('t1s'), t4 = n('t4');
+    const qhp = n('qhp'), qdt = n('qdt'), flow = n('flow'), twi = n('twi'), two = n('two'), t1 = n('t1'), { t: t1s, stala } = this._zadana(), t4 = n('t4');
     const dT1SH = n('dT1SH'), ph = n('ph'), tc = tSat(ph), naCwu = on('sv1'), pompaWody = on('pumpi');
     const online = on('online'), kod = this.st(C.kod), blad = (kod && kod !== 'brak' && kod !== 'unknown' && kod !== 'unavailable') || on('alarm');
     const odszr = on('defr'), strefa = on('strefa');
@@ -297,9 +297,9 @@ class RotensoPompa extends HTMLElement {
     else if (blad) opis = `Pompa zgłasza błąd <b>${kod}</b>.`;
     else if (odszr) opis = 'Odszranianie parownika: pompa na chwilę odwraca obieg i zabiera ciepło z wody.';
     else if (biegnie && naCwu) opis = `Ładuje bojler: <b>${fT(n('t5'))}</b> → zadana <b>${fT(n('cwuZ'))}</b>. Dom w tym czasie nie dostaje ciepła.`;
-    else if (biegnie) opis = `Grzeje dom: woda <b>${fT(two)}</b>, zadana z krzywej <b>${fT(t1s)}</b> przy ${fT(t4)} na dworze.`;
+    else if (biegnie) opis = `Grzeje dom: woda <b>${fT(two)}</b>, ${t1s == null ? '' : stala ? `stała nastawa <b>${fT(t1s)}</b>, ` : `zadana z krzywej <b>${fT(t1s)}</b> przy `}${fT(t4)} na dworze.`;
     else if (!strefa) opis = 'Sprężarka stoi: termostaty nie wołają o ciepło (strefa 1 wyłączona).';
-    else opis = `Sprężarka stoi: woda <b>${fT(t1)}</b>. Ruszy, gdy spadnie do <b>${fT(prog)}</b> (zadana ${fT(t1s)} − histereza ${f(dT1SH)}°C).`;
+    else opis = `Sprężarka stoi: woda <b>${fT(t1)}</b>. ${prog == null ? '' : `Ruszy, gdy spadnie do <b>${fT(prog)}</b> (zadana ${fT(t1s)} − histereza ${f(dT1SH)}°C).`}`;
     if (on('ibh1') || on('ibh2')) opis += ' <b style="color:var(--bad)">Grzałka IBH pracuje.</b>';
     if (on('tbh')) opis += ' <b style="color:var(--bad)">Grzałka bojlera pracuje.</b>';
     if (this._opis !== opis) { this._opis = opis; this.$('#stan').innerHTML = opis; }
@@ -308,9 +308,11 @@ class RotensoPompa extends HTMLElement {
     if (this._dobaD) this._dobaRysuj();
   }
 
+  // Woda, do której grzeje pompa. Przy wyłączonej krzywej T1S = 255 („brak wartości”): wtedy obowiązuje stała nastawa z rej. 2 (nie przy sterowaniu temperaturą pokoju).
+  _zadana() { const v = this.n(C.t1s), stala = this.st(B + 'krzywa_grzewcza_strefa_1') === 'off', t = stala ? (this.st(B + 'strefa_1_sterowanie_pokojowe_wl') === 'on' ? null : this.n(P + 'zadana_woda_strefa_1_rej_2')) : v; return { t: t == null || t >= 100 ? null : t, stala }; }
   _krzywa() {
-    const n = (k) => this.n(C[k]), h1 = n('h1'), h2 = n('h2'), x1 = n('x1'), x2 = n('x2'), t4 = n('t4'), t1s = n('t1s'), t1 = n('t1'), hist = n('dT1SH');
-    const sig = [h1, h2, x1, x2, t4, t1s, t1, hist].join(); if (this._krzSig === sig) return; this._krzSig = sig;
+    const n = (k) => this.n(C[k]), h1 = n('h1'), h2 = n('h2'), x1 = n('x1'), x2 = n('x2'), t4 = n('t4'), { t: t1s, stala } = this._zadana(), t1 = n('t1'), hist = n('dT1SH');
+    const sig = [h1, h2, x1, x2, t4, t1s, stala, t1, hist].join(); if (this._krzSig === sig) return; this._krzSig = sig;
     const s = this.$('#krz'); if (h1 == null || h2 == null || x1 == null || x2 == null) { s.innerHTML = '<text x="260" y="150" text-anchor="middle" fill="#8ea0c4" font-size="15">Czekam na nastawy z pompy…</text>'; return; }
     const W = 520, H = 300, L = 40, R = 12, T = 14, Bm = 30, xmin = -25, xmax = 25, ymin = 20, ymax = 50;
     const X = (t) => L + (t - xmin) / (xmax - xmin) * (W - L - R), Y = (v) => H - Bm - (v - ymin) / (ymax - ymin) * (H - T - Bm);
@@ -331,7 +333,7 @@ class RotensoPompa extends HTMLElement {
     g += `<text x="${W - R}" y="${T + 12}" text-anchor="end" font-size="12" fill="#ffb020">ustawiona</text><text x="${W - R}" y="${T + 28}" text-anchor="end" font-size="12" fill="#8ea0c4">fabrycznie (przerywana)</text>`;
     s.innerHTML = g;
     this.tx('krzOpis', `${f(h1)}° przy ${f(x1)}° · ${f(h2)}° przy +${f(x2)}°`);
-    this.$('#krzUw').innerHTML = t4 == null ? '' : `Przy ${fT(t4)} na dworze zadana woda to <b>${fT(t1s)}</b>. Niebieski pas to histereza ${f(hist)}°C: sprężarka rusza ponownie, gdy woda spadnie do <b>${fT(t1s - hist)}</b> (fabrycznie przy ${fT(t1s - 5)}).`;
+    this.$('#krzUw').innerHTML = t4 == null || (t1s == null && !stala) ? '' : stala ? `Krzywa grzewcza jest wyłączona.${t1s == null ? '' : ` Pompa trzyma stałą temperaturę wody: <b>${fT(t1s)}</b>.`}` : `Przy ${fT(t4)} na dworze zadana woda to <b>${fT(t1s)}</b>. Niebieski pas to histereza ${f(hist)}°C: sprężarka rusza ponownie, gdy woda spadnie do <b>${fT(t1s - hist)}</b> (fabrycznie przy ${fT(t1s - 5)}).`;
   }
 
   _kompresor() {

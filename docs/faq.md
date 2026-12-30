@@ -30,9 +30,8 @@ sprawdź czystość wymiennika i odpływ skroplin.
 
 ## 4. Moc szacowana vs licznik – jak bardzo się mylę bez licznika?
 
-`sensor.pompa_modbus_moc_elektryczna_szacowana` = napięcie × prąd jednostki zewnętrznej × 1,73 × 0,95. Pompa podaje prąd z rozdzielczością **1 A**,
-więc przy 400 V krok wynosi ok. 650 W, a błąd typowo ±400 W. Przy pracy 2–3 kW to 15–20 %; przy biegu minimalnym nawet więcej. Dodatkowo nie
-widać poboru pompy obiegowej, sterownika ani grzałek (te liczy osobno rejestr 129). Do porównań dobowych i trendów wystarczy; jeśli chcesz
+`sensor.pompa_modbus_moc_elektryczna_szacowana` to szacunek z napięcia i prądu jednostki zewnętrznej. Pompa podaje napięcie jednej fazy i prąd
+obcięty do pełnych amperów, więc krok przy pompie trójfazowej to ok. 650 W. Przy najmniejszym biegu odczyt jest najmniej dokładny. Do porównań dobowych i trendów wystarczy; jeśli chcesz
 rozliczać się co do kilowatogodziny, zamontuj licznik (patrz pyt. 6). Karta „Pompa” podpisuje wtedy COP „(moc szacowana z U×I)”.
 
 ## 5. Po co dzielić prąd i ciepło na dom i CWU?

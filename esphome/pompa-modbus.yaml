@@ -128,9 +128,9 @@ sensor:
   # ---------- 132–142 ----------
   - {platform: modbus_controller, modbus_controller_id: pompa, register_type: holding, address: 132, value_type: U_WORD, reuse_previous_range: false, name: "Sprężarka częstotliwość docelowa", unit_of_measurement: Hz, state_class: measurement, accuracy_decimals: 0}
   - {platform: modbus_controller, modbus_controller_id: pompa, register_type: holding, address: 133, value_type: U_WORD, name: "Prąd szyny DC", unit_of_measurement: A, device_class: current, state_class: measurement, accuracy_decimals: 0}
-  - {platform: modbus_controller, modbus_controller_id: pompa, register_type: holding, address: 134, value_type: U_WORD, name: "Napięcie szyny DC", unit_of_measurement: V, device_class: voltage, state_class: measurement, accuracy_decimals: 0, entity_category: diagnostic, filters: [{multiply: 10}]}   # opis: wartość/10; 49 → 490 V (do potwierdzenia)
+  - {platform: modbus_controller, modbus_controller_id: pompa, register_type: holding, address: 134, value_type: U_WORD, id: u_dc, name: "Napięcie szyny DC", unit_of_measurement: V, device_class: voltage, state_class: measurement, accuracy_decimals: 0, entity_category: diagnostic, filters: [{multiply: 10}]}   # opis: wartość/10; 49 → 490 V (do potwierdzenia)
   - {platform: modbus_controller, modbus_controller_id: pompa, register_type: holding, address: 135, value_type: S_WORD, name: "Temperatura modułu inwertera TF", unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0}
-  - {platform: modbus_controller, modbus_controller_id: pompa, register_type: holding, address: 136, value_type: S_WORD, name: "T1S z krzywej strefa 1", unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0}
+  - {platform: modbus_controller, modbus_controller_id: pompa, register_type: holding, address: 136, value_type: S_WORD, name: "T1S z krzywej strefa 1", unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, filters: [{lambda: "return x == 255.0f ? NAN : x;"}]}   # 255 = krzywa wyłączona
   - {platform: modbus_controller, modbus_controller_id: pompa, register_type: holding, address: 137, value_type: S_WORD, name: "T1S z krzywej strefa 2", unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, entity_category: diagnostic, filters: [{filter_out: 255.0}]}
   - platform: modbus_controller
     modbus_controller_id: pompa
@@ -269,8 +269,8 @@ sensor:
       if (isnan(id(przeplyw).state) || isnan(id(tw_out).state) || isnan(id(tw_in).state) || isnan(id(spr_hz).state)) return NAN;
       if (id(spr_hz).state <= 0) return 0.0f;
       return id(przeplyw).state * 1.163f * (id(tw_out).state - id(tw_in).state);
-  # Moc elektryczna SZACOWANA z napięcia i prądu jednostki zewnętrznej (rej. 118/119): U × I × √3 × cos φ (0,95).
-  # Prąd ma rozdzielczość 1 A, więc błąd ok. ±400 W. Gdy sprężarka stoi (0 Hz) = 0 W. Kto ma własny licznik – niech użyje licznika.
+  # Moc elektryczna SZACOWANA z napięcia i prądu jednostki zewnętrznej (rej. 118/119). Napięcie jest FAZOWE (ok. 230 V), a prąd obcięty do pełnych amperów:
+  #   3 fazy = 3 × U × (I + 1) × 0,95 (sprawdzone licznikiem na 12 kW, 9 dni: ok. 5–10%), 1 faza = U × (I + 0,5) × 0,95 (niesprawdzone licznikiem). Gdy sprężarka stoi (0 Hz) = 0 W. Kto ma własny licznik – niech użyje licznika.
   - platform: template
     name: "Moc elektryczna szacowana"
     id: moc_el_szac
@@ -282,7 +282,10 @@ sensor:
     lambda: |-
       if (isnan(id(spr_hz).state) || isnan(id(u_zewn).state) || isnan(id(i_zewn).state)) return NAN;
       if (id(spr_hz).state <= 0) return 0.0f;
-      return id(u_zewn).state * id(i_zewn).state * 1.73f * 0.95f;
+      static bool trojfazowa = false;          // szyna DC: 3 fazy 440–570 V, 1 faza do ok. 400 V
+      if (id(u_dc).state > 420.0f) trojfazowa = true;
+      if (!trojfazowa && isnan(id(u_dc).state)) return NAN;
+      return trojfazowa ? 3.0f * id(u_zewn).state * (id(i_zewn).state + 1.0f) * 0.95f : id(u_zewn).state * (id(i_zewn).state + 0.5f) * 0.95f;
 
 binary_sensor:
   - platform: status
