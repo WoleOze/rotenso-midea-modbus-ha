@@ -280,10 +280,10 @@ class RotensoPompa extends HTMLElement {
 
     // Sprawność
     const cop = biegnie && elKW > 0.3 && qhp != null ? qhp / elKW : null;
-    const szac = this._szac, slabo = szac && cop != null && elKW < 1.2; // ±0,4 kW to przy takim poborze ponad 1/3 wyniku: bez oceny kolorem
+    const szac = this._szac;
     this.tx('cop', cop == null ? '–' : (szac ? 'ok. ' : '') + f(cop, 1));
     this.tx('copPod', cop == null ? (biegnie ? 'czekam na dane' : 'sprężarka stoi') : szac ? 'COP teraz · szacunek' : 'COP teraz');
-    const kc = cop == null ? 'var(--mut)' : slabo ? 'inherit' : cop >= 3.5 ? 'var(--ok)' : cop >= 2.5 ? 'var(--warn)' : 'var(--bad)'; this.$('#cop').style.color = kc;
+    const kc = cop == null ? 'var(--mut)' : cop >= 3.5 ? 'var(--ok)' : cop >= 2.5 ? 'var(--warn)' : 'var(--bad)'; this.$('#cop').style.color = kc;
     const m2 = (t, v, e) => `<div${e ? ` data-mi="${e}"` : ''}><small>${t}</small><b>${v}</b></div>`;
     const sp = m2(this._szac ? 'Prąd teraz (szacowany)' : 'Prąd teraz', el == null ? '–' : el < 1000 ? `${f(el)} W` : `${f(elKW, 2)} kW`, this.E.prad_moc) + m2('Ciepło wg pompy', biegnie ? `${f(qhp, 1)} kW` : '0 kW', C.qhp)
       + m2('Ciepło z przepływu×ΔT', biegnie ? `${f(qdt, 1)} kW` : '0 kW', C.qdt) + m2('Skraplanie − woda', biegnie && tc != null && two != null ? `${f(tc - two, 1)} K` : '–', C.ph);
