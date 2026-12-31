@@ -193,8 +193,8 @@ class RotensoPompa extends HTMLElement {
       <div class="g">
         <div class="c c8"><h3>Obieg czynnika R32 na żywo <span id="schOpis"></span></h3><svg id="sch" viewBox="0 0 1000 500" width="100%">${SCHEMAT}</svg></div>
         <div class="kol">
-          <div class="c"><h3>Sprawność teraz <span id="copOpis"></span></h3><div class="duzy" data-mi="${C.qhp}"><b id="cop">–</b><small id="copPod"></small></div><div class="mini" id="sprawn"></div>
-            <div class="uw">COP = ciepło według pompy ÷ prąd z <code>prad_moc</code>${this._szac ? ' (moc szacowana z U×I, ±0,4 kW)' : ''}. Przepływ pompa wylicza (±15%), czujniki wody ±1°C.</div></div>
+          <div class="c"><h3>Sprawność teraz <span id="copOpis"></span></h3><div class="duzy" data-mi="${C.qhp}"><b id="cop">–</b><small id="copPod"></small></div><div id="copDoba" style="margin:-4px 0 10px;font-size:14px;color:var(--mut)" hidden></div><div class="mini" id="sprawn"></div>
+            <div class="uw">COP = ciepło według pompy ÷ prąd z <code>prad_moc</code>${this._szac ? ' (moc szacowana z U×I, ±0,4 kW)' : ''}. Przepływ pompa wylicza (±15%), czujniki wody ±1°C. COP z doby: z liczników kWh w pompie; podlicznik może pokazać więcej prądu, czyli niższy COP.</div></div>
           <div class="c"><h3>Co teraz robi pompa</h3><div id="stan" data-mi="${C.run}" style="font-size:15px;line-height:1.5"></div></div>
         </div>
         <div class="c c8"><h3><span style="letter-spacing:.16em;text-transform:uppercase;font-weight:700">Doba pracy: ostatnie 24 h</span><span id="dobaOpis"></span></h3>
@@ -280,9 +280,10 @@ class RotensoPompa extends HTMLElement {
 
     // Sprawność
     const cop = biegnie && elKW > 0.3 && qhp != null ? qhp / elKW : null;
-    this.tx('cop', cop == null ? '–' : f(cop, 1));
-    this.tx('copPod', cop == null ? (biegnie ? 'czekam na dane' : 'sprężarka stoi') : 'COP teraz');
-    const kc = cop == null ? 'var(--mut)' : cop >= 3.5 ? 'var(--ok)' : cop >= 2.5 ? 'var(--warn)' : 'var(--bad)'; this.$('#cop').style.color = kc;
+    const szac = this._szac, slabo = szac && cop != null && elKW < 1.2; // ±0,4 kW to przy takim poborze ponad 1/3 wyniku: bez oceny kolorem
+    this.tx('cop', cop == null ? '–' : (szac ? 'ok. ' : '') + f(cop, 1));
+    this.tx('copPod', cop == null ? (biegnie ? 'czekam na dane' : 'sprężarka stoi') : szac ? 'COP teraz · szacunek' : 'COP teraz');
+    const kc = cop == null ? 'var(--mut)' : slabo ? 'inherit' : cop >= 3.5 ? 'var(--ok)' : cop >= 2.5 ? 'var(--warn)' : 'var(--bad)'; this.$('#cop').style.color = kc;
     const m2 = (t, v, e) => `<div${e ? ` data-mi="${e}"` : ''}><small>${t}</small><b>${v}</b></div>`;
     const sp = m2(this._szac ? 'Prąd teraz (szacowany)' : 'Prąd teraz', el == null ? '–' : el < 1000 ? `${f(el)} W` : `${f(elKW, 2)} kW`, this.E.prad_moc) + m2('Ciepło wg pompy', biegnie ? `${f(qhp, 1)} kW` : '0 kW', C.qhp)
       + m2('Ciepło z przepływu×ΔT', biegnie ? `${f(qdt, 1)} kW` : '0 kW', C.qdt) + m2('Skraplanie − woda', biegnie && tc != null && two != null ? `${f(tc - two, 1)} K` : '–', C.ph);
@@ -383,10 +384,11 @@ class RotensoPompa extends HTMLElement {
     try {
       // Moc elektryczna (prad_moc): surowe odczyty. Pierwszy raz cała doba, potem tylko przyrost od ostatniego punktu.
       const od = this._raw && this._raw.length ? this._raw[this._raw.length - 1].t : t0;
-      const [hm, hist, sts] = await Promise.all([
+      const [hm, hist, sts, lic] = await Promise.all([
         this._h.callWS({ type: 'history/history_during_period', start_time: iso(od), end_time: iso(t1), entity_ids: [this.E.prad_moc], minimal_response: true, no_attributes: true, significant_changes_only: false }),
         this._h.callWS({ type: 'history/history_during_period', start_time: iso(t0), end_time: iso(t1), entity_ids: [C.sv1, C.strefa, C.defr], minimal_response: true, no_attributes: true, significant_changes_only: false }),
         this._h.callWS({ type: 'recorder/statistics_during_period', start_time: iso(t0), end_time: iso(t1), statistic_ids: [this.E.temp_zew], period: '5minute', types: ['mean'], units: {} }),
+        this._h.callWS({ type: 'recorder/statistics_during_period', start_time: iso(t0), end_time: iso(t1), statistic_ids: [C.eP, C.eQ], period: '5minute', types: ['change'], units: {} }).catch(() => ({})),
       ]);
       const nowe = (hm[this.E.prad_moc] || []).map((x) => ({ t: x.lu ? x.lu * 1000 : Date.parse(x.last_updated), v: parseFloat(x.s) })).filter((q) => !isNaN(q.v) && q.t);
       const ost = this._raw && this._raw.length ? this._raw[this._raw.length - 1].t : -1;
@@ -396,6 +398,9 @@ class RotensoPompa extends HTMLElement {
         a.forEach((x, i) => { if (x.s === 'on') o.push([Math.max(x.t, t0), i + 1 < a.length ? a[i + 1].t : t1]); }); return o; };
       this._dobaD = { t0, t1, tz, cwu: pasy(C.sv1), dom: pasy(C.strefa), odsz: pasy(C.defr) };
       this._dobaSig = null; this._dobaRysuj();
+      // COP z całej doby z liczników kWh w pompie. Od 5 kWh prądu, bo liczniki mają rozdzielczość 1 kWh.
+      const przyrost = (id) => ((lic && lic[id]) || []).reduce((a, x) => a + (x.change || 0), 0), dP = przyrost(C.eP), dQ = przyrost(C.eQ), cd = this.$('#copDoba');
+      cd.hidden = !(dP >= 5 && dQ > 0); if (!cd.hidden) cd.innerHTML = `z całej doby wg pompy: <b style="color:var(--txt)">${f(dQ / dP, 1)}</b>`;
     } catch (e) { this.$('#doba').innerHTML = `<text x="20" y="120" fill="#8ea0c4" font-size="15">Doba niedostępna: ${e.message}</text>`; }
     this._dobaTrwa = false;
   }
