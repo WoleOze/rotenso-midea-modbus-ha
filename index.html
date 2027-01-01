@@ -2,10 +2,10 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pompa ciepła w Home Assistant</title>
 <meta name="description" content="Pompa ciepła Midea M-Thermal (Rotenso Aquami, Kaisai, Galmet) w Home Assistant: COP, koszty, nastawy z telefonu. Start za darmo, zestaw od 499 zł.">
-<meta name="theme-color" content="#050a16">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -20,752 +20,158 @@
 <meta property="og:image:alt" content="Pompa ciepła w Home Assistant: panel z COP, kosztami i nastawami">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og.jpg">
-<script>document.documentElement.classList.add('js')</script>
-<style>
-:root{--bg:#050a16;--bg2:#081126;--panel:rgba(13,24,50,.78);--panel2:rgba(17,31,64,.9);--line:rgba(110,160,255,.18);--line2:rgba(110,160,255,.32);--txt:#eaf0ff;--mut:#97a8cc;--hp:#39c0ff;--hot:#ff5470;--warm:#ffb020;--ok:#2ee6a6;--vio:#b388ff;--r:18px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--gora,104px) + 14px)}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
-html{overflow-x:clip}
-img{max-width:100%;height:auto}
-a{color:var(--hp)}
-.w{max-width:1140px;margin:0 auto;padding:0 16px}
-.tlo{position:fixed;inset:0;z-index:-1;background:
- radial-gradient(900px 600px at 85% -10%,rgba(255,84,112,.16),transparent 60%),
- radial-gradient(900px 700px at -10% 30%,rgba(57,192,255,.16),transparent 60%),
- linear-gradient(rgba(80,130,255,.04) 1px,transparent 1px) 0 0/100% 34px,
- linear-gradient(90deg,rgba(80,130,255,.04) 1px,transparent 1px) 0 0/34px 100%,var(--bg)}
-/* nawigacja */
-/* baner grupy + menu = jeden przypięty blok */
-.gora{position:sticky;top:0;z-index:20;transition:box-shadow .3s}
-.gora.przew{box-shadow:0 10px 30px rgba(0,0,0,.45)}
-nav{position:relative;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(5,10,22,.72);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;gap:16px;height:58px}
-.logo{font-weight:900;letter-spacing:.06em;text-decoration:none;color:var(--txt);white-space:nowrap}.logo span{color:var(--hp)}
-nav .sp{flex:1}
-.ham{display:none;flex:none;width:42px;height:38px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
-.ham span{display:block;width:18px;height:2px;border-radius:2px;background:var(--txt);transition:transform .2s,opacity .2s}
-.ham[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.ham[aria-expanded="true"] span:nth-child(2){opacity:0}.ham[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.menu-tel{position:absolute;left:0;right:0;top:100%;background:#0b1222;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5);padding:6px 16px 12px;max-height:calc(100vh - 120px);overflow-y:auto}
-.menu-tel[hidden]{display:none}
-.menu-tel a{display:block;padding:13px 4px;border-bottom:1px solid var(--line);color:var(--txt);text-decoration:none;font-size:17px;font-weight:600}
-.menu-tel a:last-child{border-bottom:0}
-@media (max-width:920px){.ham{display:inline-flex}}nav a.n{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}@media (max-width:1100px){nav a.n.nkr{display:none}}nav a.n:hover{color:var(--txt)}
-/* przyciski */
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;border:1px solid var(--line2);transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;font-family:inherit;line-height:1.2;text-align:center}
-.b:hover{transform:translateY(-2px)}
-.b:focus-visible,.okno:focus-visible,.qb:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
-.b1{background:linear-gradient(135deg,#39c0ff,#2ee6a6);color:#03121e;border:0;box-shadow:0 10px 30px rgba(57,192,255,.35)}
-.b1:hover{box-shadow:0 14px 40px rgba(46,230,166,.45)}
-.bzl{background:linear-gradient(135deg,#ffe066,#ffb627 55%,#ff8f1f);color:#1f1300;border:0;box-shadow:0 10px 30px rgba(255,182,39,.38)}
-.bzl:hover{box-shadow:0 14px 40px rgba(255,214,90,.55)}
-.bzl:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
-nav a.bzl{white-space:nowrap}
-.b2{background:var(--panel2);color:var(--txt)}
-.b2:hover{border-color:var(--hp)}
-.bm{padding:9px 14px;font-size:14px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-/* hero */
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding:52px 0 36px}
-.tag{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
-.kropka{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:puls 1.6s infinite;flex:none}
-@keyframes puls{50%{opacity:.35}}
-h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;margin:0 0 18px;font-weight:900;letter-spacing:-.015em}
-.g{background:linear-gradient(90deg,#39c0ff,#2ee6a6 55%,#ffb020);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(17px,1.9vw,19.5px);color:var(--mut);margin:0 0 26px;max-width:600px}
-.lead b{color:var(--txt)}
-.dowody{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mut)}
-.dowody li::before{content:"✓";color:var(--ok);font-weight:900;margin-right:6px}
-/* animowany schemat */
-.scena{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:10px 10px 30px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(57,192,255,.05);position:relative}
-.scena::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(140deg,rgba(57,192,255,.5),transparent 35%,transparent 65%,rgba(255,84,112,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.scena svg{width:100%;height:auto;display:block}
-.plyn{fill:none;stroke-linecap:round;stroke-dasharray:7 16;animation:plyn 1.2s linear infinite}
-.plynW{animation-duration:2s}
-@keyframes plyn{to{stroke-dashoffset:-46}}
-.wiat{transform-origin:118px 205px;animation:obr .9s linear infinite}
-@keyframes obr{to{transform:rotate(360deg)}}
-.blask{animation:blask 2.4s ease-in-out infinite}
-@keyframes blask{50%{opacity:.4}}
-.dym{animation:dym 3s ease-in-out infinite}
-@keyframes dym{0%{transform:translateY(0);opacity:0}30%{opacity:.6}100%{transform:translateY(-26px);opacity:0}}
-.etyk{font-size:13px;fill:#97a8cc}.wart{font-size:19px;font-weight:800;fill:#eaf0ff;transition:fill .4s}
-.wart.mig{fill:#2ee6a6}
-.ramkaHA{animation:ramka 2s ease-in-out infinite}
-@keyframes ramka{50%{stroke-opacity:.35}}
-.podpis{position:absolute;right:16px;bottom:9px;font-size:11.5px;color:var(--mut)}
-/* sekcje */
-section{padding:60px 0}
-.nag{text-align:center;max-width:780px;margin:0 auto 32px}
-.nadt{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--hp);font-weight:800;margin-bottom:10px}
-h2{font-size:clamp(27px,3.7vw,42px);line-height:1.1;margin:0 0 12px;font-weight:900;letter-spacing:-.01em}
-.nag p{color:var(--mut);font-size:17px;margin:0}
-.mut{color:var(--mut)}
-.drobne{text-align:center;color:var(--mut);font-size:13.5px;margin:16px auto 0;max-width:820px}
-/* pas liczb */
-.pas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.lk{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;position:relative;overflow:hidden;min-width:0}
-.lk::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ak,var(--hp))}
-.lk .duza{font-size:clamp(34px,4vw,46px);font-weight:900;line-height:1;letter-spacing:-.02em;color:var(--ak,var(--hp));white-space:nowrap;font-variant-numeric:tabular-nums}
-.lk .duza small{font-size:.42em;color:var(--mut);font-weight:700;letter-spacing:0}
-.lk h3{margin:12px 0 4px;font-size:16px;line-height:1.3}
-.lk p{margin:0;color:var(--mut);font-size:13.5px}
-.przed{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--hot);text-decoration-thickness:2px}
-.zrodlo{margin-top:16px;color:var(--mut);font-size:13.5px;text-align:center}
-.zrodlo .kropka{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}
-.zrodlo b{color:var(--txt)}
-/* przed / po */
-.porown{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.5);--p:50%;background:#0a1430;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.porown .po,.porown .pr{position:absolute;inset:0}
-.porown .po img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
-.porown .pr{clip-path:inset(0 calc(100% - var(--p)) 0 0);background:
- radial-gradient(circle at 25% 40%,rgba(255,255,255,.07),transparent 55%),
- repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px),#1b1f27}
-.sciana{position:absolute;left:25%;top:44%;transform:translate(-50%,-50%);width:min(44%,330px);display:flex;flex-direction:column;align-items:center;gap:14px}
-.sterownik{width:100%;aspect-ratio:1.45;background:linear-gradient(160deg,#f2f2ef,#d9dad6);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 -3px 0 rgba(0,0,0,.08);padding:9%;display:flex;flex-direction:column;gap:6%}
-.ekran{flex:1;background:linear-gradient(180deg,#7b8c86,#93a39c);border-radius:6px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35);display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;color:#1d2622;font-family:ui-monospace,Menlo,Consolas,monospace;padding:4% 6%}
-.ekran b{font-size:clamp(16px,2.6vw,30px);font-weight:700;line-height:1}
-.ekran small{display:block;font-size:clamp(8px,.9vw,11px);opacity:.75;text-align:center}
-.przyc{display:flex;justify-content:space-between;gap:6%}
-.przyc i{flex:1;height:clamp(7px,1vw,12px);border-radius:4px;background:#c6c7c2;box-shadow:0 1px 0 rgba(0,0,0,.18)}
-.minusy{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:clamp(11.5px,1.25vw,15px);color:#c9cfdb}
-.minusy li::before{content:"✕";color:var(--hot);font-weight:900;margin-right:8px}
-.pytajniki{position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);color:rgba(201,207,219,.35);font-size:clamp(13px,1.6vw,20px);font-weight:800;text-align:center;line-height:1.6;white-space:nowrap}
-.etk{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:.1em;z-index:3;pointer-events:none}
-.etk.l{left:14px;background:rgba(255,84,112,.18);color:#ffb3c0;border:1px solid rgba(255,84,112,.45)}
-.etk.p{right:14px;background:rgba(46,230,166,.16);color:#9ff5d6;border:1px solid rgba(46,230,166,.45)}
-.uchwyt{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 18px rgba(57,192,255,.9);z-index:2;pointer-events:none}
-.uchwyt::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:#fff;color:#03121e;display:grid;place-items:center;font-size:12px;font-weight:900;letter-spacing:-1px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-.porown input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4}
-.porown input:focus-visible~.uchwyt::after{outline:3px solid var(--warm);outline-offset:3px}
-.dwie{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.dwie > div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.dwie h3{margin:0 0 6px;font-size:18px}
-.dwie p{margin:0;color:var(--mut);font-size:15px}
-.dwie .zle h3{color:#ffb3c0}.dwie .dobre h3{color:#9ff5d6}
-/* karty funkcji */
-.siatka{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-.k{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
-.k:hover{border-color:var(--line2);transform:translateY(-3px)}
-.k h3{margin:10px 0 8px;font-size:19px}
-.k p{margin:0;color:var(--mut);font-size:15px}
-.ik{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(57,192,255,.12);border:1px solid var(--line)}
-.wer{position:absolute;top:18px;right:18px;font-size:11.5px;font-weight:900;letter-spacing:.08em;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
-.wer.pro{color:#d6c2ff;border-color:rgba(179,136,255,.5);background:rgba(179,136,255,.1)}
-.wer.st{color:#9ff5d6;border-color:rgba(46,230,166,.45);background:rgba(46,230,166,.08)}
-/* jak to działa */
-.lancuch{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr 46px 1fr 46px 1fr;align-items:center}
-.ogn{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center;position:relative;z-index:1;animation:zapal 5s infinite;min-width:0}
-.ogn:nth-child(3){animation-delay:1s}.ogn:nth-child(5){animation-delay:2s}.ogn:nth-child(7){animation-delay:3s}.ogn:nth-child(9){animation-delay:4s}
-@keyframes zapal{0%,22%,100%{border-color:var(--line);box-shadow:none}8%{border-color:var(--ok);box-shadow:0 0 0 4px rgba(46,230,166,.12),0 0 30px rgba(46,230,166,.25)}}
-.ogn b{display:block;font-size:15px;margin-top:6px}.ogn small{color:var(--mut);font-size:12.5px;display:block}
-.ogn .e{font-size:30px;line-height:1}
-.lin{height:4px;position:relative;background:repeating-linear-gradient(90deg,rgba(57,192,255,.55) 0 8px,transparent 8px 16px);border-radius:2px}
-.lin::after{content:"";position:absolute;top:50%;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok),0 0 4px #fff;animation:jedz 1s linear infinite}
-@keyframes jedz{from{left:0}to{left:100%}}
-.jak-info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-.jak-info div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--mut)}
-.jak-info b{color:var(--txt)}
-/* galeria */
-.galeria{display:grid;gap:22px;grid-template-columns:1fr 1fr}
-figure{margin:0}
-.okno{background:#0a1430;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);cursor:ns-resize}
-.okno .pasek{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
-.okno .pasek i{width:10px;height:10px;border-radius:50%;background:#2a3a62}
-.okno .pasek span{margin-left:auto}
-.okno .wnetrze{height:340px;overflow:hidden;position:relative}
-.okno img{width:100%;height:auto;display:block;transition:transform 6s ease-in-out}
-.okno:hover img,.okno:focus img{transform:translateY(calc(-100% + 340px))}
-figcaption{font-size:13.5px;color:var(--mut);margin-top:9px;padding:0 4px}
-figcaption b{color:var(--txt)}
-/* cennik */
-.ceny{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);align-items:stretch}
-.wtym{font-size:12.5px;color:var(--mut);margin:-4px 0 0}
-.ce.zestaw{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:24px 44px;padding:44px 44px 40px;align-items:center;background:radial-gradient(700px 380px at 85% 10%,rgba(46,230,166,.13),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(57,192,255,.14),transparent 60%),linear-gradient(180deg,rgba(17,31,64,.95),rgba(8,17,38,.95))}
-.ce.zestaw .c{font-size:76px;letter-spacing:-.03em;background:linear-gradient(135deg,#fff,#9fe9ff 60%,#7dffd0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ce.zestaw .c small{-webkit-text-fill-color:var(--mut)}
-.kafle{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.kafel{background:rgba(5,10,22,.45);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
-.kafel .ik{font-size:26px;line-height:1}
-.kafel b{display:block;font-size:16.5px;margin:10px 0 4px;color:var(--txt)}
-.kafel span{color:var(--mut);font-size:14px;line-height:1.45}
-.zestaw h3{font-size:30px;margin:0;letter-spacing:-.01em}
-.zestaw .lewa{display:flex;flex-direction:column;gap:14px}
-.przel{display:inline-flex;align-self:flex-start;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;background:rgba(5,10,22,.5)}
-.przel button{padding:9px 18px;border-radius:999px;font-family:inherit;font-weight:800;font-size:14.5px;line-height:1;color:var(--mut);cursor:pointer;white-space:nowrap;background:none;border:0}
-.przel button[aria-pressed="true"]{background:var(--hp);color:#03121e}
-.przel button:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
-.zestaw[data-w="wifi"] .tylko-lan,.zestaw[data-w="lan"] .tylko-wifi{display:none}
-.zestaw .model{margin:0;color:var(--txt);font-weight:700}
-.zestaw .model small{display:block;color:var(--mut);font-weight:500;font-size:14px;margin-top:2px}
-.zestaw ul{margin:0;padding:0;list-style:none;font-size:15.5px;color:var(--mut);align-self:center}
-.zestaw ul li{margin:0 0 12px;padding-left:26px;position:relative}
-.zestaw ul li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
-.zestaw ul li b{color:var(--txt)}
-.zestaw .b{align-self:flex-start}
-.dwie-ceny{max-width:1000px;margin:18px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.dwie-ceny .ce ul li{margin:6px 0}
-.baner299{max-width:1000px;margin:20px auto 0;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(57,192,255,.12),rgba(46,230,166,.08))}
-.baner299 .ik{font-size:32px;line-height:1}
-.baner299 .tx{flex:1;min-width:0}
-.baner299 .tx b{display:block;font-size:18px;color:var(--txt);margin-bottom:3px}
-.baner299 .tx span{color:var(--mut);font-size:15px}
-@media (max-width:640px){.baner299{flex-wrap:wrap;padding:18px}.baner299 .b{width:100%}}
-.porownaj{max-width:1000px;margin:22px auto 0}
-.porownaj summary{cursor:pointer;color:var(--hp);font-weight:700;text-align:center;list-style:none}
-.porownaj summary::-webkit-details-marker{display:none}
-.trzy{max-width:1000px;margin:22px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px;color:var(--mut)}
-.trzy div{border-top:1px solid var(--line);padding-top:10px}
-.trzy b{color:var(--txt);display:block;margin-bottom:2px}
-@media (max-width:860px){.ce.zestaw{grid-template-columns:1fr;padding:30px 20px}.ce.zestaw .c{font-size:60px}.dwie-ceny,.trzy{grid-template-columns:1fr}}
-.ce{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;position:relative;min-width:0}
-.ce.top{border:2px solid var(--hp);background:linear-gradient(180deg,rgba(57,192,255,.10),rgba(13,24,50,.85) 40%);box-shadow:0 0 0 6px rgba(57,192,255,.07),0 24px 70px rgba(57,192,255,.18)}
-.wst{position:absolute;top:-13px;left:22px;background:linear-gradient(135deg,#39c0ff,#2ee6a6);color:#03121e;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:.03em}
-.ce h3{margin:0;font-size:21px}
-.ce .dla{margin:-6px 0 0;color:var(--mut);font-size:14.5px}
-.ce .c{font-size:48px;font-weight:900;line-height:1;letter-spacing:-.02em}.ce .c small{font-size:16px;color:var(--mut);font-weight:700;letter-spacing:0}
-.ce ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mut)}
-.ce ul li{margin:7px 0;padding-left:24px;position:relative}
-.ce ul li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
-.ce ul li b{color:var(--txt)}
-.ce .sp{flex:1}
-.gw{display:flex;gap:10px;align-items:flex-start;background:rgba(46,230,166,.09);border:1px solid rgba(46,230,166,.35);border-radius:12px;padding:10px 12px;color:#bff7e3;font-size:14px;font-weight:600}
-.gw::before{content:"🛡️";font-size:18px;line-height:1.2}
-.dop{font-size:13.5px;color:var(--mut);text-align:center;margin:0}
-/* tabela */
-.tab-w{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
-th:first-child,td:first-child{text-align:left}
-thead th{font-size:14px;background:rgba(57,192,255,.06)}
-thead th span{display:block;color:var(--mut);font-weight:600;font-size:12.5px}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:rgba(57,192,255,.04)}
-td.t{color:var(--ok);font-weight:900;font-size:16px}
-td.n{color:#4a5a80}
-td small{display:block;color:var(--mut);font-size:11.5px;font-weight:600}
-th.wyr,td.wyr{background:rgba(57,192,255,.07)}
-/* quiz */
-.quiz{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.pyt{display:grid;gap:12px}
-.py{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
-.py span{font-weight:700;font-size:16.5px}
-.py span small{display:block;color:var(--mut);font-weight:500;font-size:13px}
-.qg{display:flex;gap:8px}
-.qb{padding:9px 16px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);color:var(--txt);font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit;min-width:64px}
-.qb[aria-pressed="true"]{background:var(--hp);color:#03121e;border-color:var(--hp)}
-.qb:hover{border-color:var(--hp)}
-.py.off{opacity:.4}
-.wynik{background:linear-gradient(160deg,rgba(57,192,255,.12),rgba(13,24,50,.9));border:1px solid var(--line2);border-radius:20px;padding:24px;min-height:100%;display:flex;flex-direction:column;gap:12px}
-.wynik .nadt{margin:0}
-.wynik h3{margin:0;font-size:24px;line-height:1.2}
-.wynik p{margin:0;color:var(--mut)}
-/* partner */
-.partner{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,rgba(46,230,166,.13),rgba(57,192,255,.07) 60%,rgba(13,24,50,.6));border:1px solid rgba(46,230,166,.3);border-radius:24px;padding:30px;position:relative;overflow:hidden}
-.partner::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(46,230,166,.18),transparent 70%);pointer-events:none}
-.plogo{font-size:clamp(40px,6vw,60px);font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap}
-.plogo span{color:var(--ok)}
-.plogo small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:800;margin-top:10px}
-.partner h3{margin:0 0 8px;font-size:22px}
-.partner p{margin:0 0 16px;color:var(--mut)}
-.partner .liczba{color:var(--ok);font-weight:900}
-/* faq */
-.faq{max-width:840px;margin:0 auto}
-details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;transition:border-color .2s}
-details[open]{border-color:var(--line2)}
-summary{cursor:pointer;font-weight:800;padding:16px 46px 16px 18px;list-style:none;position:relative;font-size:16.5px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--hp);font-weight:700}
-details[open] summary::after{content:"−"}
-.porownaj summary::after{content:none}
-@media (max-width:420px){.kafle{grid-template-columns:1fr}}
-@media (min-width:721px){.etk.p{top:auto;bottom:14px}}
-details .od{padding:0 18px 16px;color:var(--mut)}
-details .od p{margin:0 0 10px}details .od p:last-child{margin:0}
-details .od b{color:var(--txt)}
-/* końcowe cta */
-.koniec{text-align:center;background:radial-gradient(600px 300px at 50% 0,rgba(57,192,255,.2),transparent 70%),var(--panel);border:1px solid var(--line2);border-radius:26px;padding:48px 22px}
-.koniec h2{font-size:clamp(28px,4.4vw,48px)}
-.koniec p{color:var(--mut);max-width:620px;margin:0 auto 24px;font-size:17px}
-.koniec .btns{justify-content:center}
-/* grupa na Facebooku */
-.fbpas{display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 16px;background:#1468e0;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden}
-.fbpas:hover{background:#0d55bd}
-.fbpas:focus-visible{outline:3px solid var(--warm);outline-offset:-3px}
-.fbpas b{font-weight:900}
-.fbpas .dol{flex:none;background:#fff;color:#1468e0;border-radius:999px;padding:3px 12px;font-weight:900}
-.fbpas .kr{display:none}
-@media (max-width:640px){.fbpas .dl{display:none}.fbpas .kr{display:inline}.fbpas{padding:6px 12px;font-size:13.5px;gap:8px;height:36px}.fbpas .dol{padding:2px 10px}}
-nav a.n.fbn{color:#7fb3ff;font-weight:700}nav a.n.fbn:hover{color:#fff}
-.grupa{display:grid;grid-template-columns:1fr auto;gap:22px 40px;align-items:center;background:radial-gradient(640px 320px at 100% 0,rgba(20,104,224,.3),transparent 65%),var(--panel);border:1px solid rgba(20,104,224,.6);border-radius:24px;padding:36px 40px}
-.grupa .nadt{color:#7fb3ff}
-.grupa h2{margin:0 0 10px}
-.grupa p{margin:0;color:var(--mut);font-size:17px;max-width:640px}
-.b.bfb{background:#1468e0;color:#fff;border:0;font-size:21px;font-weight:900;letter-spacing:.04em;padding:20px 36px;border-radius:14px;box-shadow:0 12px 34px rgba(20,104,224,.45);white-space:nowrap}
-.b.bfb:hover{background:#0d55bd;box-shadow:0 16px 44px rgba(20,104,224,.6)}
-.bfb.bzl{background:linear-gradient(135deg,#ffe066,#ffb627 55%,#ff8f1f);color:#1f1300;box-shadow:0 12px 34px rgba(255,182,39,.45)}
-.bfb.bzl:hover{background:linear-gradient(135deg,#fff08a,#ffc23d 55%,#ff9a2e);box-shadow:0 16px 44px rgba(255,214,90,.6)}
-@media (max-width:920px){nav a.n.fbn{display:inline}nav .w{gap:12px}}
-@media (max-width:369px){nav a.bzl{display:none}}
-@media (max-width:760px){.grupa{grid-template-columns:1fr;padding:26px 18px}.b.bfb{width:100%}}
-/* stopka */
-footer{padding:34px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
-.stl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
-.stl a{color:var(--txt);text-decoration:none;font-weight:700}
-.stl a:hover{color:var(--hp)}
-.stl a small{color:var(--mut);font-weight:500}
-footer p{margin:6px 0}
-/* pasek CTA na telefonie */
-.pasekCTA{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(5,10,22,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line2);transform:translateY(110%);transition:transform .3s}
-.pasekCTA.wid{transform:none}
-.pasekCTA .b{flex:1;padding:12px 8px;font-size:14.5px}
-/* wejście przy przewijaniu */
-.js .pokaz{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.js .pokaz.wid{opacity:1;transform:none}
-.js .zl{opacity:0;transform:translateX(-30px);transition:opacity .7s,transform .7s}
-.js .zp{opacity:0;transform:translateX(30px);transition:opacity .7s .15s,transform .7s .15s}
-.js .wid .zl,.js .wid .zp{opacity:1;transform:none}
-.kulki circle{filter:drop-shadow(0 0 3px currentColor)}
-/* responsywność */
-@media (max-width:1000px){
- .pas{grid-template-columns:1fr 1fr}
- .ceny{grid-template-columns:1fr;max-width:560px;margin:0 auto}
- .lancuch{grid-template-columns:1fr;max-width:420px;margin:0 auto}
- .ogn{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px}
- .ogn b{margin-top:0}
- .lin{height:24px;width:4px;margin:0 auto;background:repeating-linear-gradient(180deg,rgba(57,192,255,.55) 0 8px,transparent 8px 16px)}
- .lin::after{left:50%;top:0;margin:-5px 0 0 -5px;animation-name:jedzP}
- @keyframes jedzP{from{top:0}to{top:100%}}
- .jak-info{grid-template-columns:1fr}
- .quiz{grid-template-columns:1fr}
-}
-@media (max-width:920px){.hero{grid-template-columns:1fr;padding-top:36px}nav a.n{display:none}.partner{grid-template-columns:1fr}}
-@media (max-width:720px){
- .pasekCTA{display:flex}
- body{padding-bottom:76px}
- .porown{aspect-ratio:4/5}
- .porown .po img{object-position:left top}
- .sciana{left:25%;width:42%}
- .pytajniki{display:none}
- .dwie{grid-template-columns:1fr}
- .galeria{grid-template-columns:1fr}
- .okno .wnetrze{height:300px}
- .okno:hover img,.okno:focus img{transform:translateY(calc(-100% + 300px))}
- section{padding:46px 0}
-}
-@media (max-width:560px){
- .hero .btns .b,.koniec .b{width:100%}
- .pas{grid-template-columns:1fr}
- .lk .duza{font-size:40px}
- th,td{padding:9px 6px;font-size:13px}
- thead th{font-size:12.5px}
- td small{font-size:10.5px}
- .ce{padding:22px 18px}
- .partner{padding:24px 18px}
- .py{padding:14px}
- .koniec{padding:36px 16px}
- .k{display:grid;grid-template-columns:46px 1fr;gap:0 14px;align-items:center;padding:18px}
- .k .ik{align-self:center}
- .k h3{margin:0 56px 4px 0;font-size:18px}
- .k p{grid-column:1/-1;margin-top:10px}
- .wer{top:16px;right:14px}
- th:not(:first-child),td:not(:first-child){width:62px}
- thead th span,td small{white-space:nowrap}
- .stl{flex-direction:column}
-}
-@media (max-width:400px){.sciana{width:46%;left:26%}.minusy{font-size:11px}}
-@media (prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{animation:none!important;transition:none!important}
- .js .pokaz,.js .zl,.js .zp{opacity:1;transform:none}
- .kulki{display:none}
- .lin::after{display:none}
-}
-.zg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.zg .zgl{display:block;margin-top:10px;font-weight:700;font-size:14px;color:var(--hp);text-decoration:none}
-.zg .zgl:hover{text-decoration:underline}
-.zg .zg-nie{grid-column:1/-1}
-.zg .zgo{width:100%;margin:0 0 4px;font-size:13.5px;color:var(--mut)}
-.zg .zg-nie b{margin-right:8px}.zg>div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}.zg b{width:100%;font-size:16px;margin-bottom:4px}.zg span{font-size:14px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
-.bsp{background:rgba(63,224,138,.12);color:#5af0a4;border:1px solid rgba(63,224,138,.6);box-shadow:0 0 22px rgba(63,224,138,.22);white-space:nowrap}
-.bsp:hover{background:rgba(63,224,138,.22);color:#fff;transform:translateY(-1px)}
-nav .w{min-width:0}
-@media (max-width:920px){nav a.bsp{display:inline-flex}}
-@media (max-width:520px){nav .dl{display:none}nav .w{gap:8px}nav .bm{padding:8px 11px;font-size:13.5px}}
-@media (max-width:369px){nav a.bzl{display:none}}
-/* menu w jednej linii: przyciski bez łamania; na telefonie „Zacznij za darmo” jest w hero i w dolnym pasku, więc w menu znika */
-nav .bm{white-space:nowrap}
-@media (max-width:640px){nav a.b1{display:none}}
-.usl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1100px;margin:0 auto 20px;align-items:stretch}.usl .c small{white-space:nowrap}@media (max-width:960px){.usl{grid-template-columns:minmax(0,1fr);max-width:560px}}
-.d3d{position:relative;display:block;margin:8px 0 44px;border-radius:22px;overflow:hidden;border:1px solid var(--line2);color:#fff;text-decoration:none}.d3d img{display:block;width:100%;aspect-ratio:2.3;object-fit:cover;transition:transform .8s}.d3d:hover img{transform:scale(1.03)}.d3d span{position:absolute;inset:auto 0 0;padding:90px 28px 26px;background:linear-gradient(transparent,rgba(4,8,22,.92));display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:center}.d3d b{font-size:clamp(22px,3vw,34px);line-height:1.15;letter-spacing:-.02em}.d3d i{font-style:normal;color:#cbd6ef;grid-row:2}.d3d em{font-style:normal;grid-column:2;grid-row:1/3}@media(max-width:640px){.d3d img{aspect-ratio:1.7}.d3d span{position:static;grid-template-columns:1fr;padding:16px 18px 18px;background:#0b1530}.d3d em{grid-column:1;grid-row:3;margin-top:12px}}
-.zg span a{color:inherit;text-decoration:underline;text-decoration-color:rgba(127,127,127,.45);text-underline-offset:3px}.zg span a:hover{text-decoration-color:currentColor}.zg-por{text-align:center;margin-top:18px;line-height:1.9;color:var(--mut)}
-.film{max-width:1000px;margin:18px auto 30px;text-align:center}
-.film h2{font-size:clamp(26px,4.4vw,40px);margin:0 0 18px;line-height:1.15}
-.film .kino{position:relative;border-radius:22px;padding:3px;background:linear-gradient(135deg,#39c0ff,#2ee6a6 45%,#ffb627);box-shadow:0 30px 90px rgba(57,192,255,.28)}
-.film video{display:block;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;aspect-ratio:16/9;border-radius:19px;background:#050a16}
-.film #glos{position:absolute;left:14px;top:14px;font:800 14px/1 inherit;padding:11px 15px;border-radius:999px;border:0;cursor:pointer;background:rgba(255,255,255,.94);color:#081126;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.film #glos[hidden]{display:none}
-.film .btns{justify-content:center;margin-top:18px}
-.film p{color:var(--mut);font-size:13px;margin:10px 0 0}
-@media(max-width:600px){.film #glos{top:8px;left:8px;font-size:12px;padding:8px 10px}}
-.szuk{max-width:720px;margin:0 auto 26px;padding:22px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(57,192,255,.12),rgba(46,230,166,.07))}
-.szuk label{display:block;font-weight:800;font-size:20px;margin-bottom:12px;text-align:center}
-.szuk input{box-sizing:border-box;width:100%;font:600 18px/1.3 inherit;font-family:inherit;padding:15px 18px;border-radius:14px;border:2px solid var(--line2);background:#050a16;color:var(--txt)}
-.szuk input:focus{outline:0;border-color:var(--hp);box-shadow:0 0 0 4px rgba(57,192,255,.2)}
-.szuk .przyk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.szuk .przyk button{font:600 13px/1 inherit;font-family:inherit;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 12px;cursor:pointer}
-.mw{display:none}
-.mw.on{display:block;margin-top:16px;padding:16px;border-radius:14px;background:var(--panel2);border:2px solid var(--line2)}
-.mw.tak{border-color:var(--ok)}.mw.chyba{border-color:var(--warm)}.mw.nie{border-color:var(--hot)}.mw.test,.mw.inne{border-color:var(--vio)}
-.mw b{font-size:19px}.mw p{margin:6px 0 12px;color:var(--mut)}
-</style>
+
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270101">
+<link rel="stylesheet" href="/nowa/styl.css?v=20270101">
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<div class="tlo"></div>
-<div class="gora" id="gora">
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<nav><div class="w">
-  <a class="logo" href="#">POMPA<span>·HA</span></a><div class="sp"></div>
-  <a class="n" href="#wyniki">Wyniki</a><a class="n" href="#przed-po">Przed / po</a><a class="n" href="#jak">Jak to działa</a><a class="n" href="#ceny">Ceny</a><a class="n" href="#pytania">Pytania</a><a class="n nkr" href="/kalkulator-krzywej-grzewczej/">Krzywa</a><a class="b bm bsp" href="/sprawdz/">📷 Sprawdź<span class="dl"> pompę</span></a><a class="b bm bzl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">👥 <span class="dl">Grupa </span>FB</a>
-  <a class="b b1 bm" href="#start">Zacznij za darmo</a>
-  <button class="ham" id="ham" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menuTel"><span></span><span></span><span></span></button>
-</div>
-<div class="menu-tel" id="menuTel" hidden>
-  <a href="#siec">⚡ Sieć energetyczna (nowość)</a><a href="/demo/">🏠 Demo 3D: zajrzyj do środka pompy</a><a href="#wyniki">Wyniki</a><a href="#przed-po">Przed / po</a><a href="#jak">Jak to działa</a><a href="#ceny">Ceny i zestawy</a><a href="#uslugi">🎨 Usługi: wizualizacja i przegląd nastaw</a><a href="#pytania">Pytania</a>
-  <a href="/kalkulator-krzywej-grzewczej/">📈 Kalkulator krzywej grzewczej</a><a href="/blog/">📚 Poradnik o pompach ciepła</a><a href="/instrukcja/">🔧 Instrukcja montażu</a>
-  <a href="/sprawdz/">📷 Sprawdź, czy pompa pasuje</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">👥 Grupa na Facebooku</a>
-</div></nav>
-</div>
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
-<div class="w">
-<header class="hero" id="hero">
-  <div>
-    <div class="tag"><span class="kropka"></span>Rotenso Aquami · Kaisai Arctic · Galmet Prima · De Dietrich Modena · York · Midea M-Thermal</div>
-    <h1>Twoja pompa grzeje. Ale czy wiesz, <span class="g">za ile i czy dobrze?</span></h1>
-    <p class="lead">Sterownik na ścianie pokazuje kilka liczb. Tu widzisz całą pompę: <b>COP</b>, <b>prąd osobno na dom i ciepłą wodę</b>, <b>koszt obok pelletu i ekogroszku</b>, starty sprężarki i nastawy instalatora. 114 odczytów, parametry pracy co 5 sekund, w twoim Home Assistancie.</p>
-    <div class="btns">
-      <a class="b b1" href="#start">Zacznij za darmo</a>
-      <a class="b b2" href="/demo/">▶ Zobacz demo 3D</a>
-      <a class="b b2" href="#ceny">Zestaw gotowy do podpięcia · od&nbsp;499&nbsp;zł</a>
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="#hero" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
     </div>
-    <ul class="dowody">
-      <li>bez chmury</li>
-      <li>działa w 15 min z integracją Midea</li>
-      <li>instalacja w HA: wklejasz klucz</li>
-    </ul>
   </div>
 
-  <div class="scena pokaz">
-    <svg viewBox="0 0 560 400" role="img" aria-label="Animacja: pompa ciepła grzeje bufor i dom, dane płyną do Home Assistant">
-      <defs>
-        <linearGradient id="gBuf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5470"/><stop offset="1" stop-color="#b388ff"/></linearGradient>
-        <linearGradient id="gDom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a52"/><stop offset="1" stop-color="#0e1838"/></linearGradient>
-        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <path id="rZas" d="M206 175 H290"/>
-        <path id="rPow" d="M290 245 H206"/>
-        <path id="rDom" d="M356 175 H400"/>
-        <path id="rDane" d="M118 140 C118 60 300 40 430 40"/>
-      </defs>
-      <!-- jednostka zewnętrzna -->
-      <rect x="30" y="140" width="176" height="130" rx="14" fill="#0f1b3a" stroke="rgba(110,160,255,.3)"/>
-      <circle cx="118" cy="205" r="46" fill="#0a1430" stroke="rgba(110,160,255,.35)" stroke-width="2"/>
-      <g class="wiat"><ellipse cx="118" cy="180" rx="10" ry="23" fill="rgba(57,192,255,.6)"/><ellipse cx="118" cy="180" rx="10" ry="23" fill="rgba(57,192,255,.6)" transform="rotate(120 118 205)"/><ellipse cx="118" cy="180" rx="10" ry="23" fill="rgba(57,192,255,.6)" transform="rotate(240 118 205)"/><circle cx="118" cy="205" r="7" fill="#97a8cc"/></g>
-      <text x="118" y="292" text-anchor="middle" class="etyk">pompa · 6°C na dworze</text>
-      <g class="dym" style="transform-origin:118px 130px"><circle cx="100" cy="128" r="6" fill="rgba(151,168,204,.25)"/><circle cx="122" cy="122" r="8" fill="rgba(151,168,204,.2)"/></g>
-      <!-- rury -->
-      <use href="#rZas" stroke="rgba(255,84,112,.25)" stroke-width="8" fill="none"/>
-      <path class="plyn" d="M206 175 H290" stroke="#ff5470" stroke-width="6"/>
-      <use href="#rPow" stroke="rgba(57,192,255,.25)" stroke-width="8" fill="none"/>
-      <path class="plyn" d="M290 245 H206" stroke="#39c0ff" stroke-width="6"/>
-      <text x="248" y="163" text-anchor="middle" class="etyk" style="font-size:11px;fill:#ff8fa3">36°C</text>
-      <text x="248" y="266" text-anchor="middle" class="etyk" style="font-size:11px;fill:#8fd8ff">33°C</text>
-      <!-- bufor -->
-      <rect x="290" y="140" width="66" height="130" rx="30" fill="url(#gBuf)" class="blask" filter="url(#glow)"/>
-      <text x="323" y="200" text-anchor="middle" class="wart" style="font-size:16px">38°</text>
-      <text x="323" y="292" text-anchor="middle" class="etyk">bufor</text>
-      <!-- dom -->
-      <path d="M392 150 L470 92 L548 150 Z" fill="#132248" stroke="rgba(110,160,255,.35)"/>
-      <rect x="400" y="150" width="140" height="120" rx="6" fill="url(#gDom)" stroke="rgba(110,160,255,.3)"/>
-      <use href="#rDom" stroke="rgba(255,176,32,.25)" stroke-width="7" fill="none"/>
-      <path class="plyn plynW" d="M356 175 H400" stroke="#ffb020" stroke-width="5"/>
-      <g class="blask"><rect x="414" y="200" width="44" height="40" rx="5" fill="rgba(255,176,32,.25)" stroke="#ffb020"/><path d="M420 208 v24 M428 208 v24 M436 208 v24 M444 208 v24 M452 208 v24" stroke="#ffb020" stroke-width="2.5"/></g>
-      <rect x="476" y="196" width="48" height="46" rx="4" fill="rgba(57,192,255,.15)" stroke="rgba(110,160,255,.4)"/>
-      <text x="470" y="292" text-anchor="middle" class="etyk">dom · 21,8°C</text>
-      <!-- dane do HA -->
-      <use href="#rDane" stroke="rgba(46,230,166,.22)" stroke-width="3" fill="none"/>
-      <path class="plyn" d="M118 140 C118 60 300 40 430 40" stroke="#2ee6a6" stroke-width="3" style="stroke-dasharray:4 12"/>
-      <!-- płynące kropki -->
-      <g class="kulki">
-        <circle r="4.5" fill="#ffd0d8" color="#ff5470"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#rZas"/></animateMotion></circle>
-        <circle r="4.5" fill="#ffd0d8" color="#ff5470"><animateMotion dur="1.6s" begin="-.8s" repeatCount="indefinite"><mpath href="#rZas"/></animateMotion></circle>
-        <circle r="4.5" fill="#d3f1ff" color="#39c0ff"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#rPow"/></animateMotion></circle>
-        <circle r="4.5" fill="#d3f1ff" color="#39c0ff"><animateMotion dur="1.6s" begin="-.8s" repeatCount="indefinite"><mpath href="#rPow"/></animateMotion></circle>
-        <circle r="3.5" fill="#ffe7b0" color="#ffb020"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#rDom"/></animateMotion></circle>
-        <circle r="3.5" fill="#c8ffeb" color="#2ee6a6"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#rDane"/></animateMotion></circle>
-        <circle r="3.5" fill="#c8ffeb" color="#2ee6a6"><animateMotion dur="2.4s" begin="-.8s" repeatCount="indefinite"><mpath href="#rDane"/></animateMotion></circle>
-        <circle r="3.5" fill="#c8ffeb" color="#2ee6a6"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#rDane"/></animateMotion></circle>
-      </g>
-      <rect x="430" y="16" width="114" height="48" rx="10" fill="#0a1430" stroke="#2ee6a6" class="ramkaHA"/>
-      <text x="487" y="35" text-anchor="middle" class="etyk" style="fill:#2ee6a6">Home Assistant</text>
-      <text x="487" y="55" text-anchor="middle" class="wart" style="font-size:15px" id="copAn">COP 3,2</text>
-      <!-- wskaźniki -->
-      <g transform="translate(30,320)">
-        <rect width="150" height="58" rx="12" fill="#0a1430" stroke="rgba(110,160,255,.25)"/>
-        <text x="14" y="22" class="etyk">sprężarka</text><text x="14" y="46" class="wart" id="hzAn">31 Hz</text>
-      </g>
-      <g transform="translate(200,320)">
-        <rect width="150" height="58" rx="12" fill="#0a1430" stroke="rgba(110,160,255,.25)"/>
-        <text x="14" y="22" class="etyk">ciepło do wody</text><text x="14" y="46" class="wart" id="kwAn">6,4 kW</text>
-      </g>
-      <g transform="translate(370,320)">
-        <rect width="160" height="58" rx="12" fill="#0a1430" stroke="rgba(110,160,255,.25)"/>
-        <text x="14" y="22" class="etyk">prąd teraz</text><text x="14" y="46" class="wart" id="pwAn">2,0 kW</text>
-      </g>
-    </svg>
-    <div class="podpis">animacja na wartościach z naszej instalacji</div>
-  </div>
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
 </header>
 
-<!-- FILM -->
-<div class="film pokaz" id="film">
-  <h2>Zobacz, jak pompa <span class="g">mówi, co robi</span></h2>
-  <div class="kino">
-    <video id="filmik" src="/film/dom3d.mp4" poster="/film/dom3d-poster.jpg" width="1280" height="720" muted playsinline loop preload="none" aria-label="Film: Dom 3D w panelu Pompa w HA, na przykładowych danych"></video>
-    <button type="button" id="glos">🔊 Włącz dźwięk</button>
-  </div>
-  <div class="btns"><a class="b bzl" href="/demo/">▶ Pobaw się demo 3D</a><a class="b b2" href="#ceny">Zestawy od 499 zł</a></div>
-  <p>Dane w filmie są przykładowe. Z Pro widzisz tak własną pompę.</p>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="#panel">Panele</a><a href="#siec">Sieć energetyczna</a><a href="#zestaw">Gotowy zestaw, od 499 zł</a><a href="#pro">Licencja Pro, 149 zł</a><a href="#start">Start za darmo</a><a href="#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="#ceny">Cennik</a><a class="tl" href="#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="#zestaw">Zamów zestaw</a>
 </div>
-<script>(function(){var v=document.getElementById('filmik'),g=document.getElementById('glos');
-g.addEventListener('click',function(){v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play();g.hidden=true});
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return}
-new IntersectionObserver(function(e){if(!v.muted)return;if(e[0].isIntersecting){var p=v.play();if(p)p.catch(function(){v.controls=true})}else v.pause()},{threshold:.35}).observe(v)})();</script>
 
-<!-- SIEĆ ENERGETYCZNA -->
-<div class="film pokaz" id="siec" style="scroll-margin-top:130px">
-  <span class="nadt">Nowość w Pro</span>
-  <h2>Twój dom wpięty w <span class="g">polską sieć</span></h2>
-  <div class="kino"><video id="siecFilm" src="/film/siec.mp4" poster="/film/siec-poster.jpg" width="1280" height="720" muted playsinline loop preload="none" aria-label="Film: ekran Sieć energetyczna, mapa Polski z przepływami prądu i dom na mapie, przykładowe odczyty"></video></div>
-  <p style="font-size:16px;margin:16px auto 0;max-width:720px">Prąd płynie po mapie na żywo, widać czy bierzesz go z sieci, czy oddajesz, ile kosztuje na giełdzie i kiedy będzie najtaniej. Własna ikona w pasku bocznym Home Assistanta.</p>
-  <div class="btns"><a class="b bzl" href="https://buy.stripe.com/3cIeVd9SIgVa9rS6aL3Je03" target="_blank" rel="noopener">Odblokuj w Pro · 149 zł</a></div>
-  <p>Na filmie przykładowe odczyty. Żeby zobaczyć własny dom, potrzebny jest licznik energii w Home Assistant; mapa kraju działa bez niego. Źródła: PSE S.A. i IMGW-PIB (dane przetworzone).</p>
-</div>
-<script>(function(){var v=document.getElementById('siecFilm');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return}
-new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p)p.catch(function(){v.controls=true})}else v.pause()},{threshold:.35}).observe(v)})();</script>
-
-<!-- PAS LICZB -->
-<section id="wyniki" style="padding-top:20px">
-  <div class="nag pokaz"><span class="nadt">Co pokazały dane u nas</span><h2>Panel pokazał problem. Nastawy go poprawiły.</h2><p>Jedna instalacja: 12 kW, dom ok. 200 m², bufor, grzejniki i podłogówka. Zmiany zrobione funkcjami wersji Pro.</p></div>
-  <div class="pas">
-    <div class="lk pokaz" style="--ak:var(--ok)">
-      <div class="duza" data-licz data-od="0" data-do="43" data-wz="−{0}%">−43%</div>
-      <h3>prądu na ciepłą wodę</h3>
-      <p><span class="przed">6,3</span> → 3,6 kWh na dobę. Harmonogram tanich godzin i próg doładowania CWU (dT5_ON) 7 → 4 K. Pierwsza pełna doba po zmianie (10.11).</p>
-    </div>
-    <div class="lk pokaz" style="--ak:var(--hp)">
-      <div class="duza" data-licz data-od="18,23" data-do="3,7" data-wz="{0}–{1}">3–7</div>
-      <h3>startów sprężarki na dobę</h3>
-      <p>Było <span class="przed">18–23</span>. Histereza 2 → 5 K, biegi po 1–4 h. Mniej startów, mniejsze zużycie sprężarki.</p>
-    </div>
-    <div class="lk pokaz" style="--ak:var(--warm)">
-      <div class="duza" data-licz data-od="0" data-do="800" data-wz="~{0} <small>zł/rok</small>">~800 <small>zł/rok</small></div>
-      <h3>mniej za ciepłą wodę</h3>
-      <p>Szacunek, jeśli tak zostanie przez rok: 2,7 kWh na dobę mniej, taryfa G12w. To wynik u nas, nie obietnica.</p>
-    </div>
-    <div class="lk pokaz" style="--ak:var(--vio)">
-      <div class="duza" data-licz data-od="0" data-do="54" data-wz="−{0}%">−54%</div>
-      <h3>taniej niż pellet</h3>
-      <p>SCOP 2,94 za sezon 11.2025–10.2026, jeszcze przed zmianami nastaw. Od ekogroszku taniej o 9%. Ceny z listopada 2026.</p>
-    </div>
-  </div>
-  <div class="zrodlo pokaz"><span class="kropka"></span><span><b>u nas: doby 9–11.11.2026 i sezon 11.2025–10.2026</b> · dane z Home Assistant. U ciebie liczby będą inne. Panel pokaże ci twoje.</span></div>
-</section>
-
-<!-- PRZED / PO -->
-<section id="przed-po">
-  <div class="nag pokaz"><span class="nadt">Przed / po</span><h2>Ta sama pompa. Zupełnie inny widok.</h2><p>Przesuń suwak. Po lewej to, co masz dziś na ścianie. Po prawej panel Pompa w Home Assistant.</p></div>
-  <div class="porown pokaz" id="porown">
-    <div class="po"><img src="docs/zrzuty/pompa.png" alt="Panel Pompa w Home Assistant: obieg czynnika R32 na żywo, COP teraz, doba pracy, krzywa grzewcza, nastawy instalatora" loading="lazy" width="1400" height="1760"></div>
-    <div class="pr" aria-hidden="true">
-      <div class="sciana">
-        <div class="sterownik"><div class="ekran"><div><b>36°</b><small>woda</small></div><div><b>42°</b><small>CWU</small></div></div><div class="przyc"><i></i><i></i><i></i><i></i></div></div>
-        <ul class="minusy"><li>kilka liczb</li><li>brak historii</li><li>brak kosztów</li><li>nastawy u serwisanta</li></ul>
+<main id="tresc">
+<section class="opow" id="hero" aria-label="Dom z pompą ciepła na żywo">
+  <div class="kadr">
+    <div class="scena" id="scena" role="img" aria-label="Przekrój domu z pompą ciepła: widać rury, bufor, bojler, podłogówkę i odczyty"></div>
+    <div class="cien"></div>
+    <div class="et" id="et" aria-hidden="true"></div>
+    <div class="w txt">
+      <div class="krok on" data-i="0">
+        <h1>Twoja pompa grzeje. Wiesz, za ile?</h1>
+        <p>Sterownik na ścianie pokazuje kilka liczb. Tu widzisz całą pompę: ile bierze prądu, ile daje ciepła i ile to kosztuje. W Home Assistant, także na telefonie.</p>
+        <div class="btns"><a class="b b1" href="#zestaw">Zestaw od 499&nbsp;zł</a><a class="b b2" href="#start">Zacznij za darmo</a></div>
+        <p class="maly2">Masz własny moduł? <a href="#pro">Licencja Pro za 149&nbsp;zł</a></p>
       </div>
-      <div class="pytajniki">COP? &nbsp;starty?<br>ile kWh na CWU?<br>ile to kosztuje?</div>
+      <div class="krok" data-i="1"><h2>Zajrzyj jej do środka</h2><p>Sprężarka, wentylator, temperatury czynnika. Widzisz, co pompa robi w tej sekundzie, i dlaczego.</p></div>
+      <div class="krok" data-i="2"><h2>Lód na lamelach? Spokojnie</h2><p>Pompa właśnie go zrzuca. Panel mówi wprost, że to odszranianie, a nie awaria.</p></div>
+      <div class="krok" data-i="3"><h2>Osobno dom, osobno kąpiel</h2><p>Prąd i COP liczą się oddzielnie dla ogrzewania i dla ciepłej wody. Dziś, w tygodniu i w miesiącu.</p></div>
+      <div class="krok" data-i="4"><h2>Idzie mróz. Rachunek widzisz od razu</h2>
+        <dl class="mroz"><div><dt>na dworze</dt><dd id="kT">−4°</dd></div><div><dt>doba kosztuje</dt><dd class="zar" id="kZ">38 zł</dd></div></dl>
+        <p>Przewijaj dalej i patrz, jak rośnie.</p><div class="btns"><a class="b b2" href="/demo/">Ustaw mróz sam w demo</a></div></div>
     </div>
-    <span class="etk l">PRZED</span><span class="etk p">PO</span>
-    <input type="range" min="0" max="100" value="50" aria-label="Porównanie: przesuń, żeby zobaczyć więcej panelu na ścianie albo panelu w Home Assistant">
-    <div class="uchwyt"></div>
-  </div>
-  <div class="dwie pokaz">
-    <div class="zle zl"><h3>Panel na ścianie</h3><p>Kilka liczb, brak historii, brak kosztów. Nie wiesz, ile razy sprężarka ruszyła w nocy ani ile prądu zjadła ciepła woda.</p></div>
-    <div class="dobre zp"><h3>Panel Pompa w HA</h3><p>Obieg czynnika na żywo, COP teraz, doba pracy ze startami, krzywa grzewcza i nastawy obok fabrycznych. Wszystko klikalne, z historią. Zrzut z naszej instalacji, wykres doby na przykładowych danych.</p></div>
+    <p class="w zastrz"><span>Dom przykładowy, liczby wyliczone wzorem.</span></p>
   </div>
 </section>
 
-<!-- CO DOSTAJESZ -->
-<section id="co">
-  <div class="nag pokaz"><span class="nadt">Co dostajesz</span><h2>Wszystko, czego nie pokaże panel w salonie</h2><p>Część działa w darmowym Starcie. Resztę dokładasz w Pro, gdy zobaczysz, że warto.</p></div>
-  <div class="siatka">
-    <div class="k pokaz"><span class="wer st">START</span><div class="ik">🌀</div><h3>Obieg na żywo</h3><p>Sprężarka, wentylator, ciśnienia, temperatury czynnika i wody, zawór CWU, odszranianie. Widzisz, co pompa robi w tej sekundzie.</p></div>
-    <div class="k pokaz" style="grid-column:1/-1"><span class="wer pro">PRO · NOWOŚĆ</span><div class="ik">🏠</div><h3>Dom 3D na żywo</h3><p>Twój dom w przekroju: którędy płynie ciepło, ile teraz kosztuje i ile wyjdzie w najbliższe dni. Zaglądasz też do środka pompy. <a href="/demo/">Zobacz demo →</a></p></div>
-    <div class="k pokaz"><span class="wer pro">PRO</span><div class="ik">⚡</div><h3>Prąd i COP osobno</h3><p>Ile kWh poszło na ogrzewanie domu, a ile na ciepłą wodę. COP dla każdego z osobna: dziś, w tygodniu, w miesiącu.</p></div>
-    <div class="k pokaz"><span class="wer pro">PRO</span><div class="ik">💰</div><h3>Koszty a inne paliwa</h3><p>Prąd pompy godzina po godzinie w twojej taryfie, obok tego samego ciepła z ekogroszku, pelletu, gazu i oleju.</p></div>
-    <div class="k pokaz"><span class="wer pro">PRO</span><div class="ik">🛠️</div><h3>Nastawy z telefonu</h3><p>Krzywa grzewcza, histereza, dogrzewanie CWU, moc grzałki. Zmieniasz bez wchodzenia w menu serwisanta.</p></div>
-    <div class="k pokaz"><span class="wer pro">PRO</span><div class="ik">🔔</div><h3>Alarmy, które mają sens</h3><p>Błąd pompy, za mały przepływ, grzałka przy cieple. Na telefon tylko prawdziwe anomalie, progi ustawiasz sam.</p></div>
-    <div class="k pokaz"><span class="wer pro">PRO</span><div class="ik">📊</div><h3>Raport dzień po dniu</h3><p>Starty sprężarki, godziny pracy, odszraniania, temperatura na dworze. Tydzień i miesiąc w jednej tabeli.</p></div>
+<section class="w sek" id="wyniki">
+  <div class="dwa"><h2>Panel pokazał problem. Nastawy go poprawiły.</h2><p class="wst">Nasza instalacja: pompa 12 kW, dom ok. 200 m², bufor, grzejniki i podłogówka. Zmiany zrobione funkcjami Pro.</p></div>
+  <div class="liczby">
+    <div><b>−43%</b><h3>prądu na ciepłą wodę</h3><p>Z 6,3 na 3,6 kWh na dobę. Woda grzeje się w tanich godzinach. Pierwsza pełna doba po zmianie, 10.11.</p></div>
+    <div><b>3–7</b><h3>startów sprężarki na dobę</h3><p>Było 18–23. Histereza z 2 na 5 K, więc pompa pracuje po 1–4 godziny bez przerwy.</p></div>
+    <div><b>~800 zł</b><h3>mniej za ciepłą wodę w rok</h3><p>Szacunek, jeśli tak zostanie: 2,7 kWh na dobę mniej, taryfa G12w. To wynik u nas, nie obietnica.</p></div>
+    <div><b>−54%</b><h3>taniej niż pellet</h3><p>SCOP 2,94 za sezon 11.2025–10.2026, jeszcze przed zmianami. Od ekogroszku taniej o 9%. Ceny z listopada 2026.</p></div>
   </div>
+  <p class="drobne">Dane z Home Assistant: doby 9–11.11.2026 i sezon 11.2025–10.2026. U ciebie liczby będą inne. Panel pokaże ci twoje.</p>
 </section>
 
-<!-- JAK TO DZIAŁA -->
-<section id="jak">
-  <div class="nag pokaz"><span class="nadt">Jak to działa</span><h2>Dwie żyły, mały moduł, gotowa konfiguracja</h2><p>Dane płyną z pompy do twojego Home Assistant. Żadnej chmury po drodze.</p></div>
-  <div class="lancuch pokaz">
-    <div class="ogn"><div class="e">♨️</div><b>Pompa</b><small>płyta Midea M-Thermal: Aquami, Arctic, Prima</small></div>
-    <div class="lin"></div>
-    <div class="ogn"><div class="e">🔌</div><b>Sterownik ścienny</b><small>zaciski H1 / H2</small></div>
-    <div class="lin"></div>
-    <div class="ogn"><div class="e">📡</div><b>Moduł RS-485</b><small>ESP32 albo bramka LAN</small></div>
-    <div class="lin"></div>
-    <div class="ogn"><div class="e">🏠</div><b>Home Assistant</b><small>lokalnie, w twoim domu</small></div>
-    <div class="lin"></div>
-    <div class="ogn"><div class="e">📱</div><b>Telefon i tablet</b><small>panel, alarmy, nastawy</small></div>
+<section class="w sek" id="panel">
+  <h2 class="sz">Wszystko, czego nie pokaże sterownik w salonie</h2>
+  <div class="pan">
+    <div class="opisy">
+      <article data-e="0" class="on"><h3>Co robi w tej chwili</h3><p>Obieg czynnika na żywo, COP, krzywa grzewcza i cała doba pracy. Krzywą, histerezę i ciepłą wodę zmieniasz z telefonu, a wartości fabryczne masz obok.</p><img src="/docs/zrzuty/pompa.png" alt="Panel Pompa: obieg czynnika, COP, krzywa grzewcza" loading="lazy" width="1400" height="1760"></article>
+      <article data-e="1"><h3>Ile to kosztuje</h3><p>Prąd pompy godzina po godzinie w twojej taryfie. Obok to samo ciepło z ekogroszku, pelletu, gazu i oleju.</p><img src="/docs/zrzuty/koszty.png" alt="Panel Koszty: pompa a ekogroszek, pellet i gaz" loading="lazy" width="1400" height="1180"></article>
+      <article data-e="2"><h3>Co działo się w nocy</h3><p>Starty sprężarki, godziny pracy, odszraniania i temperatura na dworze, dzień po dniu. Gdy coś naprawdę nie gra, dostajesz powiadomienie na telefon.</p><img src="/docs/zrzuty/raport.png" alt="Panel Raport: dzień, tydzień, miesiąc i alarmy" loading="lazy" width="1400" height="1000"></article>
+      <article data-e="3" id="siec"><h3>Skąd płynie prąd</h3><p>Twój dom na mapie polskiej sieci. Widać, czy bierzesz prąd, czy oddajesz, ile kosztuje na giełdzie i kiedy będzie najtaniej.</p><video src="/film/siec.mp4" poster="/film/siec-poster.jpg" muted playsinline loop preload="none" width="1280" height="720" aria-label="Film: mapa polskiej sieci i dom na mapie, przykładowe odczyty"></video><p class="drobne">Na filmie przykładowe odczyty. Żeby zobaczyć własny dom, potrzebny jest licznik energii w Home Assistant. Źródła: PSE S.A. i IMGW-PIB (dane przetworzone).</p></article>
+    </div>
+    <div class="ekran" aria-hidden="true">
+      <img class="on" src="/docs/zrzuty/pompa.png" alt="" loading="lazy" width="1400" height="1760"><img src="/docs/zrzuty/koszty.png" alt="" loading="lazy" width="1400" height="1180"><img src="/docs/zrzuty/raport.png" alt="" loading="lazy" width="1400" height="1000"><video src="/film/siec.mp4" poster="/film/siec-poster.jpg" muted playsinline loop preload="none" width="1280" height="720"></video>
+    </div>
   </div>
-  <div class="jak-info pokaz">
-    <div><b>Bez sprzętu na start.</b> Karta Start działa na integracji Midea, z której pewnie już korzystasz.</div>
-    <div><b>Moduł, gdy chcesz więcej.</b> ESP32 z RS-485 do sterownika ściennego: 114 odczytów, parametry pracy co 5 s.</div>
-    <div><b>Odczyt nic nie zmienia.</b> Start tylko czyta. Zapis nastaw jest w Pro, po jednej wartości.</div>
-  </div>
-  <p style="text-align:center;margin-top:20px"><a href="https://pompa.woleoze.pl/instrukcja/">Instrukcja montażu krok po kroku →</a></p>
+  <p class="drobne">Pompa, koszty i raport to zrzuty z naszej instalacji. Wykres doby na pierwszym z nich jest na przykładowych danych.</p>
 </section>
 
-<!-- GALERIA -->
-<section id="demo">
-  <div class="nag pokaz"><span class="nadt">Panele</span><h2>Tak wygląda twój panel</h2><p>Najedź na okno (na telefonie dotknij), żeby przewinąć zrzut.</p></div>
-  <div class="galeria">
-    <figure class="pokaz"><div class="okno" tabindex="0"><div class="pasek"><i></i><i></i><i></i><span>Start</span></div><div class="wnetrze"><img src="docs/zrzuty/start.png" alt="Karta Start na integracji Midea, przykładowe dane" loading="lazy" width="1400" height="1700"></div></div><figcaption><b>Karta Start</b> · na integracji Midea, bez sprzętu. Przykładowe dane.</figcaption></figure>
-    <figure class="pokaz"><div class="okno" tabindex="0"><div class="pasek"><i></i><i></i><i></i><span>Pompa</span></div><div class="wnetrze"><img src="docs/zrzuty/pompa.png" alt="Panel Pompa: obieg czynnika, COP, doba pracy, nastawy" loading="lazy" width="1400" height="1760"></div></div><figcaption><b>Panel Pompa</b> · odczyty z naszej instalacji, wykres doby na przykładowych danych.</figcaption></figure>
-    <figure class="pokaz"><div class="okno" tabindex="0"><div class="pasek"><i></i><i></i><i></i><span>Koszty · Pro</span></div><div class="wnetrze"><img src="docs/zrzuty/koszty.png" alt="Panel Koszty: pompa a ekogroszek, pellet, gaz" loading="lazy" width="1400" height="1180"></div></div><figcaption><b>Panel Koszty</b> (Pro) · zrzut z naszej instalacji.</figcaption></figure>
-    <figure class="pokaz"><div class="okno" tabindex="0"><div class="pasek"><i></i><i></i><i></i><span>Raport · Pro</span></div><div class="wnetrze"><img src="docs/zrzuty/raport.png" alt="Panel Raport: dzień, tydzień, miesiąc, alarmy" loading="lazy" width="1400" height="1000"></div></div><figcaption><b>Panel Raport</b> (Pro) · zrzut z naszej instalacji.</figcaption></figure>
-  </div>
-</section>
-
-<!-- CENY -->
-<section id="zgodnosc">
-  <div class="nag pokaz"><h2>Z jakimi pompami działa</h2><p>Przy zestawie decyduje sterownik, nie marka: płyta Midea M-Thermal i panel z zaciskami H1/H2 oraz menu <b>17.2 „Adres HMI dla BMS”</b>. Znajdziesz to w menu serwisanta w minutę.</p><p><a class="b bzl" href="/sprawdz/">📷 Sprawdź po zdjęciu tabliczki</a></p></div>
-  <div class="szuk pokaz">
-    <label for="model">Wpisz model swojej pompy</label>
-    <input id="model" type="search" autocomplete="off" placeholder="np. Aquami AQM120, MHC-V10W, KHC-08">
+<section class="w sek" id="zgodnosc">
+  <div class="dwa"><h2>Pasuje do twojej?</h2><p class="wst">Decyduje sterownik, nie marka. Szukaj czarno-białego ekranu Midea, zacisków H1/H2 i pozycji <b>17.2 „Adres HMI dla BMS”</b> w menu serwisanta.</p></div>
+  <div class="szuk">
+    <label for="model">Model pompy</label>
+    <div class="pole"><input id="model" type="search" autocomplete="off" placeholder="np. Aquami AQM120, MHC-V10W, KHC-08"><a class="b b1" href="/sprawdz/">Sprawdź ze zdjęcia</a></div>
     <div class="przyk"><button type="button" data-model="Rotenso Aquami">Rotenso Aquami</button><button type="button" data-model="Kaisai Arctic">Kaisai Arctic</button><button type="button" data-model="Galmet Prima">Galmet Prima</button><button type="button" data-model="Panasonic Aquarea">Panasonic Aquarea</button></div>
     <div class="mw" id="model-wynik" aria-live="polite"></div>
   </div>
-  <div class="zg pokaz">
-    <div><b>✅ Potwierdzone</b><span><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a></span><span><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal R32</a></span><span><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic (czarno-biały panel)</a></span><span><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></span><span><a href="/blog/de-dietrich-modena-home-assistant/">De Dietrich Modena</a></span><span><a href="/blog/york-ykf-home-assistant/">York YKF</a></span><span><a href="/blog/immergas-magis-m-home-assistant/">Immergas Magis M</a></span><span><a href="/blog/mitsui-vivax-kosner-home-assistant/">Mitsui</a></span><span>Vivax / Hyundai</span><span>Kosner</span><span><a href="/blog/netsu-pompa-ciepla-home-assistant/">Netsu (Klima-Therm)</a></span><span><a href="/blog/beretta-hydro-unit-m-home-assistant/">Beretta Hydro Unit M</a></span></div>
-    <div><b>🟡 Powinno działać</b><p class="zgo">Ta sama płyta Midea według dokumentów producenta. Zapytaj przed zakupem, sprawdzimy Twój model.</p><span><a href="/blog/ferroli-omnia-home-assistant/">Ferroli Omnia 3.2</a></span><span><a href="/blog/clivet-edge-home-assistant/">Clivet EDGE</a></span><span><a href="/blog/lennox-pompa-ciepla-home-assistant/">Lennox LV-HPS</a></span><span><a href="/blog/beretta-hydro-unit-m-home-assistant/">Riello NXHM</a></span><span><a href="/blog/airwell-wellea-home-assistant/">Airwell Wellea</a></span><span><a href="/blog/baxi-inventor-home-assistant/">Baxi / Inventor</a></span><span><a href="/blog/sinclair-pompa-ciepla-home-assistant/">Sinclair</a></span></div>
-    <div id="testy"><b>🧪 Jeszcze nie wiemy, czy działa</b><p class="zgo">Program jest napisany, ale nikt go jeszcze nie podłączył do prawdziwej pompy. Dlatego tego nie sprzedajemy. Szukamy pierwszych właścicieli, którzy to sprawdzą. <b>Pierwszy tester danej pompy płaci 270&nbsp;zł</b>. Za test płaci bez względu na wynik, a gdy wszystko działa, licencja Pro zostaje u niego na stałe.</p><span>Rotenso Windmi</span><span>Rotenso Heatmi</span><span>Midea z kolorowym panelem (Arctic R290)</span><span><a href="/blog/lg-therma-v-home-assistant/">LG Therma V (montaż przez instalatora)</a></span><a class="zgl" href="mailto:pompa@woleoze.pl?subject=Zg%C5%82oszenie%20do%20test%C3%B3w%3A%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20pompy%3A%0AZdj%C4%99cie%20ty%C5%82u%20sterownika%20i%20ekranu%20menu%20%28w%20za%C5%82%C4%85czniku%29%3A%0AMasz%20Home%20Assistant%20OS%3F%20%28tak/nie%29%3A%0A">Masz Windmi, Heatmi albo LG Therma V? Zgłoś się jako tester →</a></div>
-    <div id="inne-marki"><b>🔌 Inne marki: karty Pro na Twojej integracji (w testach)</b><p class="zgo">Bez naszego modułu. Dodatek wykrywa integrację pompy w Home Assistant i podpina pod nią karty Pro: koszty w zł, COP, raport i alarmy po polsku. Sprawdzone na symulatorach, jeszcze nie u klienta. Zanim kupisz klucz, napisz, jaką masz integrację.</p><span><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea (HeishaMon)</a></span><span><a href="/blog/nibe-seria-s-home-assistant/">NIBE seria S</a></span><span><a href="/blog/mitsubishi-ecodan-home-assistant/">Mitsubishi Ecodan (moduł Ecodan, MELCloud)</a></span><span><a href="/blog/vaillant-arotherm-home-assistant/">Vaillant aroTHERM (ebusd, myVAILLANT)</a></span><span><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma 4 i Altherma 3 z EKRHH (Modbus TCP)</a></span><a class="zgl" href="mailto:pompa@woleoze.pl?subject=Inna%20marka%3A%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20pompy%3A%0AIntegracja%20w%20Home%20Assistant%20%28np.%20HeishaMon%2C%20NIBE%2C%20MELCloud%2C%20ebusd%29%3A%0AMasz%20Home%20Assistant%20OS%3F%20%28tak/nie%29%3A%0A">Masz jedną z nich? Napisz przed zakupem →</a></div>
-    <div><b>❄️ Klimatyzatory: w przygotowaniu</b><span>Rotenso Mirai, Versu, Revio, Imoto, Ukura</span><span>Midea</span><span>Rotenso Elis, Roni, Teta (później)</span><a class="zgl" href="mailto:pompa@woleoze.pl?subject=Zapis%3A%20klimatyzacja%20w%20Home%20Assistant&amp;body=Marka%20i%20model%20klimatyzatora%3A%0AAplikacja%2C%20z%20kt%C3%B3rej%20dzi%C5%9B%20sterujesz%20%28np.%20NetHome%20Plus%2C%20Smart%20Life%29%3A%0A">Chcesz klimatyzację w HA? Zapisz się →</a></div>
-    <div class="zg-nie"><b>❌ Nie pasuje</b><span>Rotenso Airmi</span><span><a href="/blog/kaisai-khx-khy-home-assistant/">Kaisai KHX / KHY</a></span><span><a href="/blog/thermatec-pompa-ciepla-home-assistant/">Thermatec</a></span><span><a href="/blog/kospel-pompa-ciepla-home-assistant/">Kospel</a></span><span><a href="/blog/hewalex-pompa-ciepla-home-assistant/">Hewalex</a></span><span>Galmet Airmax3</span><span>Viessmann Vitocal 100-A</span></div>
-  </div>
-  <p class="zg-por">Poradniki: <a href="/blog/krzywa-grzewcza-midea-rotenso/">krzywa grzewcza Midea i Rotenso</a> · <a href="/blog/krzywa-grzewcza-rotenso/">krzywa grzewcza Rotenso Aquami</a> · <a href="/blog/krzywa-grzewcza-kaisai/">Kaisai</a> · <a href="/blog/krzywa-grzewcza-galmet/">Galmet</a> · <a href="/blog/krzywa-grzewcza-de-dietrich/">De Dietrich</a> · <a href="/blog/krzywa-grzewcza-pompy-ciepla/">jak ustawić krzywą grzewczą</a> · <a href="/blog/cwu-pompa-ciepla-nastawy/">nastawy CWU</a> · <a href="/blog/odszranianie-pompy-ciepla/">odszranianie</a> · <a href="/blog/taktowanie-pompy-ciepla/">taktowanie</a> · <a href="/blog/cop-pompy-ciepla-zima/">COP zimą</a> · <a href="/blog/temperatura-zasilania-a-cop/">temperatura zasilania a COP</a> · <a href="/blog/krzywa-grzewcza-podlogowka-grzejniki/">krzywa: podłogówka i grzejniki</a> · <a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">jak wyznaczyć krzywą</a> · <a href="/blog/korekta-krzywej-grzewczej/">korekta krzywej</a> · <a href="/blog/projektowa-temperatura-zewnetrzna/">projektowa temperatura zewnętrzna</a> · <a href="/blog/grzalka-w-pompie-ciepla/">grzałka</a> · <a href="/blog/glowice-termostatyczne-a-pompa-ciepla/">głowice termostatyczne</a> · <a href="/blog/taryfa-g12-pompa-ciepla/">taryfa G12</a> · <a href="/blog/haier-pompa-ciepla-home-assistant/">Haier</a> · <a href="/blog/samsung-ehs-home-assistant/">Samsung EHS</a> · <a href="/blog/tcl-pompa-ciepla-home-assistant/">TCL</a> · <a href="/blog/gree-versati-home-assistant/">Gree Versati</a> · <a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">moja pompa nie pasuje</a> · <a href="/blog/">wszystkie wpisy →</a></p>
-  <p style="text-align:center;margin-top:14px"><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista z modelami i źródłami →</a> · <span style="color:var(--mut)">stan 12.11.2026</span></p>
+  <div class="zg dwojka">    <div><b>Potwierdzone</b><span><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a></span><span><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal R32</a></span><span><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic (czarno-biały panel)</a></span><span><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></span><span><a href="/blog/de-dietrich-modena-home-assistant/">De Dietrich Modena</a></span><span><a href="/blog/york-ykf-home-assistant/">York YKF</a></span><span><a href="/blog/immergas-magis-m-home-assistant/">Immergas Magis M</a></span><span><a href="/blog/mitsui-vivax-kosner-home-assistant/">Mitsui</a></span><span>Vivax / Hyundai</span><span>Kosner</span><span><a href="/blog/netsu-pompa-ciepla-home-assistant/">Netsu (Klima-Therm)</a></span><span><a href="/blog/beretta-hydro-unit-m-home-assistant/">Beretta Hydro Unit M</a></span></div>    <div><b>Powinno działać</b><p class="zgo">Ta sama płyta Midea według dokumentów producenta. Zapytaj przed zakupem, sprawdzimy Twój model.</p><span><a href="/blog/ferroli-omnia-home-assistant/">Ferroli Omnia 3.2</a></span><span><a href="/blog/clivet-edge-home-assistant/">Clivet EDGE</a></span><span><a href="/blog/lennox-pompa-ciepla-home-assistant/">Lennox LV-HPS</a></span><span><a href="/blog/beretta-hydro-unit-m-home-assistant/">Riello NXHM</a></span><span><a href="/blog/airwell-wellea-home-assistant/">Airwell Wellea</a></span><span><a href="/blog/baxi-inventor-home-assistant/">Baxi / Inventor</a></span><span><a href="/blog/sinclair-pompa-ciepla-home-assistant/">Sinclair</a></span></div></div>
+  <details class="wiecej"><summary>Testy, inne marki, klimatyzatory i pompy, które nie pasują</summary><div class="zg">    <div id="testy"><b>Jeszcze nie wiemy, czy działa</b><p class="zgo">Program jest napisany, ale nikt go jeszcze nie podłączył do prawdziwej pompy. Dlatego tego nie sprzedajemy. Szukamy pierwszych właścicieli, którzy to sprawdzą. <b>Pierwszy tester danej pompy płaci 270&nbsp;zł</b>. Za test płaci bez względu na wynik, a gdy wszystko działa, licencja Pro zostaje u niego na stałe.</p><span>Rotenso Windmi</span><span>Rotenso Heatmi</span><span>Midea z kolorowym panelem (Arctic R290)</span><span><a href="/blog/lg-therma-v-home-assistant/">LG Therma V (montaż przez instalatora)</a></span><a class="zgl" href="mailto:pompa@woleoze.pl?subject=Zg%C5%82oszenie%20do%20test%C3%B3w%3A%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20pompy%3A%0AZdj%C4%99cie%20ty%C5%82u%20sterownika%20i%20ekranu%20menu%20%28w%20za%C5%82%C4%85czniku%29%3A%0AMasz%20Home%20Assistant%20OS%3F%20%28tak/nie%29%3A%0A">Masz Windmi, Heatmi albo LG Therma V? Zgłoś się jako tester →</a></div>    <div id="inne-marki"><b>Inne marki: karty Pro na Twojej integracji (w testach)</b><p class="zgo">Bez naszego modułu. Dodatek wykrywa integrację pompy w Home Assistant i podpina pod nią karty Pro: koszty w zł, COP, raport i alarmy po polsku. Sprawdzone na symulatorach, jeszcze nie u klienta. Zanim kupisz klucz, napisz, jaką masz integrację.</p><span><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea (HeishaMon)</a></span><span><a href="/blog/nibe-seria-s-home-assistant/">NIBE seria S</a></span><span><a href="/blog/mitsubishi-ecodan-home-assistant/">Mitsubishi Ecodan (moduł Ecodan, MELCloud)</a></span><span><a href="/blog/vaillant-arotherm-home-assistant/">Vaillant aroTHERM (ebusd, myVAILLANT)</a></span><span><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma 4 i Altherma 3 z EKRHH (Modbus TCP)</a></span><a class="zgl" href="mailto:pompa@woleoze.pl?subject=Inna%20marka%3A%20Pompa%20w%20HA&amp;body=Marka%20i%20model%20pompy%3A%0AIntegracja%20w%20Home%20Assistant%20%28np.%20HeishaMon%2C%20NIBE%2C%20MELCloud%2C%20ebusd%29%3A%0AMasz%20Home%20Assistant%20OS%3F%20%28tak/nie%29%3A%0A">Masz jedną z nich? Napisz przed zakupem →</a></div>    <div><b>Klimatyzatory: w przygotowaniu</b><span>Rotenso Mirai, Versu, Revio, Imoto, Ukura</span><span>Midea</span><span>Rotenso Elis, Roni, Teta (później)</span><a class="zgl" href="mailto:pompa@woleoze.pl?subject=Zapis%3A%20klimatyzacja%20w%20Home%20Assistant&amp;body=Marka%20i%20model%20klimatyzatora%3A%0AAplikacja%2C%20z%20kt%C3%B3rej%20dzi%C5%9B%20sterujesz%20%28np.%20NetHome%20Plus%2C%20Smart%20Life%29%3A%0A">Chcesz klimatyzację w HA? Zapisz się →</a></div>    <div><b>Nie pasuje</b><span>Rotenso Airmi</span><span><a href="/blog/kaisai-khx-khy-home-assistant/">Kaisai KHX / KHY</a></span><span><a href="/blog/thermatec-pompa-ciepla-home-assistant/">Thermatec</a></span><span><a href="/blog/kospel-pompa-ciepla-home-assistant/">Kospel</a></span><span><a href="/blog/hewalex-pompa-ciepla-home-assistant/">Hewalex</a></span><span>Galmet Airmax3</span><span>Viessmann Vitocal 100-A</span></div></div></details>
+  <details class="wiecej"><summary>Poradniki do marek i nastaw</summary><p class="zg-por">Poradniki: <a href="/blog/krzywa-grzewcza-midea-rotenso/">krzywa grzewcza Midea i Rotenso</a> · <a href="/blog/krzywa-grzewcza-rotenso/">krzywa grzewcza Rotenso Aquami</a> · <a href="/blog/krzywa-grzewcza-kaisai/">Kaisai</a> · <a href="/blog/krzywa-grzewcza-galmet/">Galmet</a> · <a href="/blog/krzywa-grzewcza-de-dietrich/">De Dietrich</a> · <a href="/blog/krzywa-grzewcza-pompy-ciepla/">jak ustawić krzywą grzewczą</a> · <a href="/blog/cwu-pompa-ciepla-nastawy/">nastawy CWU</a> · <a href="/blog/odszranianie-pompy-ciepla/">odszranianie</a> · <a href="/blog/taktowanie-pompy-ciepla/">taktowanie</a> · <a href="/blog/cop-pompy-ciepla-zima/">COP zimą</a> · <a href="/blog/temperatura-zasilania-a-cop/">temperatura zasilania a COP</a> · <a href="/blog/krzywa-grzewcza-podlogowka-grzejniki/">krzywa: podłogówka i grzejniki</a> · <a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">jak wyznaczyć krzywą</a> · <a href="/blog/korekta-krzywej-grzewczej/">korekta krzywej</a> · <a href="/blog/projektowa-temperatura-zewnetrzna/">projektowa temperatura zewnętrzna</a> · <a href="/blog/grzalka-w-pompie-ciepla/">grzałka</a> · <a href="/blog/glowice-termostatyczne-a-pompa-ciepla/">głowice termostatyczne</a> · <a href="/blog/taryfa-g12-pompa-ciepla/">taryfa G12</a> · <a href="/blog/haier-pompa-ciepla-home-assistant/">Haier</a> · <a href="/blog/samsung-ehs-home-assistant/">Samsung EHS</a> · <a href="/blog/tcl-pompa-ciepla-home-assistant/">TCL</a> · <a href="/blog/gree-versati-home-assistant/">Gree Versati</a> · <a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">moja pompa nie pasuje</a> · <a href="/blog/">wszystkie wpisy →</a></p></details>
 </section>
 
-<!-- GRUPA NA FACEBOOKU (2): pod zgodnością -->
-<section id="grupa-marki">
-  <div class="grupa pokaz">
-    <div>
-      <span class="nadt">Nie ma Twojej pompy?</span>
-      <h2>Zagłosuj w grupie na Facebooku</h2>
-      <p>W grupie „Pompa Ciepła – Home Assistant” wybieramy w ankiecie, którą markę obsłużyć następną, i szukamy pierwszych testerów: Haier, Samsung, LG, Gree, Kaisai KHX.</p>
+<section class="jasna" id="ceny"><div class="w">
+  <h2>Gotowy zestaw albo zrób sam</h2>
+  <div class="cen">
+    <div class="zest" id="zestaw" data-w="wifi">
+      <div class="gl"><h3>Gotowy zestaw</h3><div class="przel" role="group" aria-label="Wariant zestawu"><button type="button" data-w="wifi" aria-pressed="true">Wi-Fi</button><button type="button" data-w="lan" aria-pressed="false">Wi-Fi + LAN</button></div></div>
+      <div class="kwota"><span class="tylko-wifi">499</span><span class="tylko-lan">549</span> zł</div>
+      <p class="tylko-wifi">Moduł ESP32 z RS-485. Sieć ustawiasz telefonem w minutę. Zasilasz go ładowarką USB-C od telefonu, której nie ma w zestawie.</p>
+      <p class="tylko-lan">Bramka RS-485 na LAN i Wi-Fi. Kabel do routera i gotowe. Zasilacz jest w zestawie.</p>
+      <ul><li>licencja Pro w cenie</li><li>ustawiony i sprawdzony przed wysyłką</li><li>Home Assistant sam go wykrywa</li><li>paczkomat, przewód i instrukcja w cenie</li></ul>
+      <a class="b b1 tylko-wifi" href="https://buy.stripe.com/cNieVd2qg9sI7jK6aL3Je05" data-stripe="zestaw-wifi">Zamawiam zestaw Wi-Fi za 499&nbsp;zł</a>
+      <a class="b b1 tylko-lan" href="https://buy.stripe.com/28E00j4yofR633u7eP3Je06" data-stripe="zestaw-lan">Zamawiam zestaw Wi-Fi + LAN za 549&nbsp;zł</a>
+      <small>Wysyłka paczkomatem w 5 dni roboczych, klucz Pro od razu na e-mail. W cenie sprzęt, przygotowanie i testy oraz licencja (<a href="/regulamin/#s2">rozbicie</a>).</small>
     </div>
-    <a class="b bfb bzl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">👥 GRUPA NA FB</a>
-  </div>
-</section>
-<section id="ceny">
-  <div class="nag pokaz"><span class="nadt">Cennik</span><h2>Gotowy zestaw albo zrób sam</h2><p>Ceny brutto. Start sprawdzisz za darmo, zanim wydasz złotówkę.</p></div>
-
-  <div class="ce top zestaw pokaz" id="zestaw" data-w="wifi">
-    <span class="wst">polecane: bez ESPHome i YAML</span>
-    <div class="lewa">
-      <h3>Zestaw gotowy do podpięcia</h3>
-      <div class="przel" role="group" aria-label="Wariant zestawu"><button type="button" data-w="wifi" aria-pressed="true">Wi-Fi</button><button type="button" data-w="lan" aria-pressed="false">Wi-Fi + LAN</button></div>
-      <div class="c"><span class="tylko-wifi">499</span><span class="tylko-lan">549</span> <small>zł</small></div>
-      <p class="model tylko-wifi">Moduł ESP32 z RS-485 (Wi-Fi)<small>Sieć ustawiasz telefonem w minutę. Zasilanie z ładowarki USB-C od telefonu (nie ma jej w zestawie).</small></p>
-      <p class="model tylko-lan">Bramka RS-485 → LAN i Wi-Fi<small>Kabel do routera i gotowe. Zasilacz w zestawie.</small></p>
-      <a class="b b1 tylko-wifi" href="https://buy.stripe.com/cNieVd2qg9sI7jK6aL3Je05" data-stripe="zestaw-wifi">Zamawiam zestaw Wi-Fi · 499&nbsp;zł</a>
-      <a class="b b1 tylko-lan" href="https://buy.stripe.com/28E00j4yofR633u7eP3Je06" data-stripe="zestaw-lan">Zamawiam zestaw Wi-Fi + LAN · 549&nbsp;zł</a>
-      <p class="dop" style="text-align:left">Wysyłka paczkomatem w 5 dni roboczych. Klucz Pro od razu na e-mail. W cenie: sprzęt, przygotowanie i testy zestawu, licencja Pro (<a href="/regulamin/#s2">rozbicie</a>).</p>
+    <div class="kol" id="pro">
+      <h3>Pro</h3><div class="kwota">149 zł</div><p>Na własny moduł. Płacisz raz.</p>
+      <ul><li>nastawy z telefonu</li><li>prąd i COP osobno: dom i ciepła woda</li><li>koszty, raport i alarmy</li><li>Dom 3D i Sieć energetyczna</li><li>dodatek sam robi panele</li></ul>
+      <p class="zak"><b>Moduł kupujesz sam:</b> Waveshare ESP32-S3-Relay-1CH (ok. 95 zł), zasilacz 5 V z USB-C i dwie żyły skrętki. <a href="/wlasny-modul/">Jak go wgrać</a></p>
+      <a class="b b3" href="https://buy.stripe.com/3cIeVd9SIgVa9rS6aL3Je03" data-stripe="pro">Kupuję Pro za 149&nbsp;zł</a>
     </div>
-    <div class="kafle">
-      <div class="kafel"><div class="ik">🧪</div><b>Przetestowany</b><span>Ustawiony ręcznie, zasilanie i łączność sprawdzone przed wysyłką.</span></div>
-      <div class="kafel"><div class="ik">🔑</div><b>Pro w cenie</b><span>Dom 3D, nastawy, COP, koszty, raport, alarmy.</span></div>
-      <div class="kafel"><div class="ik">⚡</div><b>Sam się wykrywa</b><span>Home Assistant widzi moduł, dodatek robi panele.</span></div>
-      <div class="kafel"><div class="ik">📦</div><b>Wysyłka w cenie</b><span>Paczkomat, przewód do sterownika, instrukcja z kodem QR.</span></div>
+    <div class="kol" id="start">
+      <h3>Start</h3><div class="kwota">0 zł</div><p>Sprawdzasz, czy to dla ciebie.</p>
+      <ul><li>karta na integracji Midea, bez sprzętu</li><li>podgląd: obieg, COP, doba pracy</li><li>odczyt przez moduł, który wgrywasz sam</li><li>tylko czyta, niczego nie zmienia</li></ul>
+      <a class="b b3" href="https://github.com/WoleOze/rotenso-midea-modbus-ha">Pobierz za darmo</a>
     </div>
   </div>
-
-  <div class="dwie-ceny">
-    <div class="ce pokaz" id="start">
-      <h3>Start</h3><p class="dla">Sprawdzasz, czy to dla ciebie.</p>
-      <div class="c">0 <small>zł</small></div>
-      <ul>
-        <li>karta na integracji Midea, bez sprzętu</li>
-        <li>odczyt pompy przez moduł ESP32 z RS-485, który wgrywasz sam</li>
-        <li>podgląd panelu: obieg, COP, doba pracy</li>
-      </ul>
-      <div class="sp"></div>
-      <a class="b b2" href="https://github.com/WoleOze/rotenso-midea-modbus-ha">Pobierz za darmo</a>
-    </div>
-    <div class="ce pokaz">
-      <h3>Pro</h3><p class="dla">Masz własny moduł ESP32 z RS-485 i umiesz go podpiąć.</p>
-      <div class="c">149 <small>zł</small></div>
-      <ul>
-        <li><a href="#siec">Sieć energetyczna</a>: Twój dom na mapie Polski <b>(nowość)</b></li>
-        <li><a href="/demo/">Dom 3D</a>: dom i pompa na żywo, prognoza kosztu <b>(nowość)</b></li>
-        <li>nastawy z telefonu: krzywa, histereza, CWU</li>
-        <li>prąd i COP osobno: dom i ciepła woda</li>
-        <li>koszty, raport, alarmy, harmonogram CWU</li>
-        <li>dodatek do HA: wklejasz klucz, panele robią się same</li>
-        <li>program modułu z zapisem nastaw wgrywasz raz przez ESPHome</li>
-      </ul>
-      <div class="sp"></div>
-      <a class="b b2" href="https://buy.stripe.com/3cIeVd9SIgVa9rS6aL3Je03" data-stripe="pro">Kupuję Pro · 149 zł</a>
-      <p class="dop">Płacisz raz. Klucz od razu na e-mail. <a href="/wlasny-modul/">Jak wgrać na własny moduł →</a></p>
-    </div>
-  </div>
-
-  <div class="baner299 pokaz">
-    <div class="ik">📦</div>
-    <div class="tx"><b>Masz własny moduł? Wgranie i konfiguracja · 299&nbsp;zł</b><span>Wysyłasz moduł paczkomatem na swój koszt. Wgrywamy program Pro, sprawdzamy uruchomienie i odsyłamy na nasz koszt, z licencją Pro. Przyjmujemy moduł ESP32 z RS-485 i bramkę RS-485 → LAN; inny: zapytaj przed zakupem.</span></div>
-    <a class="b b2" href="https://buy.stripe.com/3cIfZh6Gw0Wc6fGbv53Je07" data-stripe="wgranie">Zamawiam wgranie</a>
-  </div>
-
-  <div class="nag pokaz" id="uslugi" style="margin-top:64px;scroll-margin-top:130px"><span class="nadt">Usługi</span><h2>Zrobimy to za ciebie</h2><p>Dla właścicieli Pro. Zamawiasz, płacisz i wysyłasz nam dane mailem. Nie wiesz, czy to dla ciebie? Najpierw zapytaj.</p></div>
-  <div class="usl">
-    <div class="ce top pokaz"><h3>Wizualizacja twojej kotłowni</h3><p class="dla">Twój bufor, twoje pompy, twoje zawory. Nie rysunek z katalogu.</p>
-      <div class="c">199 <small>zł</small></div>
-      <ul><li>przysyłasz schemat od instalatora albo zdjęcia kotłowni</li><li>dostajesz własny ekran w Home Assistant z odczytami na żywo: z pompy i z czujników, które już masz</li><li>w cenie 3 poprawki w pierwsze 30 dni, a przez kolejne 90 dni jedna zmiana w miesiącu</li><li>później <a href="https://buy.stripe.com/aFa28r2qgdIY47y56H3Je0a" data-stripe="zmiany">49&nbsp;zł za 3 zmiany w 30 dni</a>, tylko gdy chcesz, bez abonamentu</li><li>zmiany widzisz do 48 godzin (dni robocze)</li></ul>
-      <div class="sp"></div><a class="b b1" href="https://buy.stripe.com/cNi3cv9SIgVa47y2Yz3Je08" data-stripe="wizualizacja">Zamawiam wizualizację · 199&nbsp;zł</a><p class="dop"><a href="mailto:pompa@woleoze.pl?subject=Pytanie%3A%20wizualizacja%20kot%C5%82owni%20%28199%20z%C5%82%29&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20w%C5%82asn%C4%85%20wizualizacj%C4%99%20kot%C5%82owni.%0A%0APompa%20%28marka%20i%20model%29%3A%20%0ACo%20mam%20w%20kot%C5%82owni%20%28bufor%2C%20zasobnik%20CWU%2C%20zawory%2C%20pompy%20obiegowe%29%3A%20%0ACzujniki%2C%20kt%C3%B3re%20ju%C5%BC%20mam%20w%20Home%20Assistant%3A%20%0A%0AW%20za%C5%82%C4%85czniku%20schemat%20albo%20zdj%C4%99cia%20kot%C5%82owni.%0A">Najpierw chcę zapytać</a></p></div>
-    <div class="ce pokaz"><h3>Przegląd nastaw</h3><p class="dla">Panel pokazuje liczby. My mówimy, co z nimi zrobić.</p>
-      <div class="c">99 <small>zł</small></div>
-      <ul><li>wysyłasz raport jednym przyciskiem z dodatku</li><li>sprawdzamy krzywą, histerezę, ciepłą wodę, grzałkę i starty sprężarki</li><li>do 3 dni roboczych dostajesz listę: co zmienić, na ile i dlaczego</li></ul>
-      <div class="sp"></div><a class="b b2" href="https://buy.stripe.com/9B66oHd4UfR6dI80Qr3Je09" data-stripe="przeglad">Zamawiam przegląd · 99&nbsp;zł</a><p class="dop"><a href="mailto:pompa@woleoze.pl?subject=Pytanie%3A%20przegl%C4%85d%20nastaw%20%2899%20z%C5%82%29&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20przegl%C4%85d%20nastaw%20pompy.%20Raport%20wysy%C5%82am%20z%20dodatku%20%E2%80%9EPompa%20w%20HA%E2%80%9D.%0A%0APompa%20%28marka%20i%20model%29%3A%20%0ADom%20%28metry%2C%20ocieplenie%2C%20pod%C5%82og%C3%B3wka%20czy%20grzejniki%29%3A%20%0ACo%20mi%20przeszkadza%20%28rachunki%2C%20za%20ciep%C5%82o%2C%20za%20zimno%2C%20cz%C4%99ste%20starty%29%3A%20%0A">Najpierw chcę zapytać</a></p></div>
-    <div class="ce pokaz"><h3>Pomoc mailowa</h3><p class="dla">Gdy minęło 30 dni bezpłatnej pomocy po zakupie zestawu.</p>
-      <div class="c">50 <small>zł / 30 min</small></div>
-      <ul><li>opisujesz, co chcesz zrobić w panelu</li><li>podajemy, ile to zajmie, i zaczynamy po twojej zgodzie</li><li>wszystko mailem, nikt nie łączy się z twoim domem</li></ul>
-      <div class="sp"></div><a class="b b2" href="mailto:pompa@woleoze.pl?subject=Pomoc%3A%20Pompa%20w%20Home%20Assistant&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20zrobi%C4%87%20w%20panelu%3A%20%0A">Najpierw piszę</a><p class="dop">Masz już naszą wycenę? <a href="https://buy.stripe.com/eVqbJ1aWM7kA6fG8iT3Je02" data-stripe="pomoc">Zapłać 50&nbsp;zł za 30 min</a></p></div>
-  </div>
-
-  <div class="trzy">
-    <div><b>Działa z pompami z listy</b>Midea M-Thermal z czarno-białym sterownikiem. Sprawdzisz w minutę: <a href="#zgodnosc">menu 17.2</a>.</div>
-    <div><b>Montaż: dwie żyły, ok. 15 min</b>Robisz sam albo twój instalator. <a href="https://pompa.woleoze.pl/instrukcja/">Instrukcja montażu</a>.</div>
-    <div><b>Pomoc tylko mailowo</b>Z raportem z panelu. Nikt nie łączy się z twoim domem.</div>
-  </div>
-
   <details class="porownaj">
-    <summary>Porównaj dokładnie ↓</summary>
+    <summary>Porównaj dokładnie</summary>
     <div class="tab-w">
       <table>
         <thead><tr><th>Co dostajesz</th><th>Start<span>0 zł</span></th><th>Pro<span>149 zł</span></th><th class="wyr">Zestaw<span>499 / 549 zł</span></th></tr></thead>
@@ -783,13 +189,28 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p
       </table>
     </div>
   </details>
+
+  <h3 class="h-usl" id="uslugi">Nie chcesz się tym zajmować? Zrobimy to za ciebie</h3>
+  <div class="usl">
+    <div><b>Twoja kotłownia w Home Assistant</b><p>Przysyłasz schemat albo zdjęcia, dostajesz własny ekran z odczytami na żywo. W cenie 3 poprawki w 30 dni, potem przez 90 dni jedna zmiana w miesiącu. Później <a href="https://buy.stripe.com/aFa28r2qgdIY47y56H3Je0a" data-stripe="zmiany">49&nbsp;zł za 3 zmiany</a>, tylko gdy chcesz. Zmiany widzisz do 48 godzin w dni robocze. <a href="mailto:pompa@woleoze.pl?subject=Pytanie%3A%20wizualizacja%20kot%C5%82owni%20%28199%20z%C5%82%29&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20w%C5%82asn%C4%85%20wizualizacj%C4%99%20kot%C5%82owni.%0A%0APompa%20%28marka%20i%20model%29%3A%20%0ACo%20mam%20w%20kot%C5%82owni%20%28bufor%2C%20zasobnik%20CWU%2C%20zawory%2C%20pompy%20obiegowe%29%3A%20%0ACzujniki%2C%20kt%C3%B3re%20ju%C5%BC%20mam%20w%20Home%20Assistant%3A%20%0A%0AW%20za%C5%82%C4%85czniku%20schemat%20albo%20zdj%C4%99cia%20kot%C5%82owni.%0A">Najpierw zapytaj</a></p><span>199 zł</span><a class="b b3" href="https://buy.stripe.com/cNi3cv9SIgVa47y2Yz3Je08" data-stripe="wizualizacja">Zamawiam</a></div>
+    <div><b>Przegląd nastaw</b><p>Wysyłasz raport jednym przyciskiem. Do 3 dni roboczych dostajesz listę: co zmienić, na ile i dlaczego. <a href="mailto:pompa@woleoze.pl?subject=Pytanie%3A%20przegl%C4%85d%20nastaw%20%2899%20z%C5%82%29&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20przegl%C4%85d%20nastaw%20pompy.%20Raport%20wysy%C5%82am%20z%20dodatku%20%E2%80%9EPompa%20w%20HA%E2%80%9D.%0A%0APompa%20%28marka%20i%20model%29%3A%20%0ADom%20%28metry%2C%20ocieplenie%2C%20pod%C5%82og%C3%B3wka%20czy%20grzejniki%29%3A%20%0ACo%20mi%20przeszkadza%20%28rachunki%2C%20za%20ciep%C5%82o%2C%20za%20zimno%2C%20cz%C4%99ste%20starty%29%3A%20%0A">Najpierw zapytaj</a></p><span>99 zł</span><a class="b b3" href="https://buy.stripe.com/9B66oHd4UfR6dI80Qr3Je09" data-stripe="przeglad">Zamawiam</a></div>
+    <div><b>Wgranie na twój moduł</b><p>Wysyłasz moduł paczkomatem na swój koszt. Wgrywamy program Pro, sprawdzamy i odsyłamy na nasz koszt, z licencją. Przyjmujemy ESP32 z RS-485 i bramkę RS-485 na LAN.</p><span>299 zł</span><a class="b b3" href="https://buy.stripe.com/3cIfZh6Gw0Wc6fGbv53Je07" data-stripe="wgranie">Zamawiam</a></div>
+    <div><b>Pomoc mailowa</b><p>Gdy minęło 30 dni bezpłatnej pomocy po zakupie zestawu. Podajemy, ile to zajmie, i zaczynamy po twojej zgodzie. Masz już wycenę? <a href="https://buy.stripe.com/eVqbJ1aWM7kA6fG8iT3Je02" data-stripe="pomoc">Zapłać</a></p><span>50 zł <i>/ 30 min</i></span><a class="b b3" href="mailto:pompa@woleoze.pl?subject=Pomoc%3A%20Pompa%20w%20Home%20Assistant&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20zrobi%C4%87%20w%20panelu%3A%20%0A">Piszę</a></div>
+  </div>
   <p class="drobne">To nie magia. Oszczędność zależy od twojej instalacji; panel pokazuje, co się dzieje, i pozwala to poprawić. Płatność kartą lub BLIK przez Stripe. Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Faktura VAT na życzenie: po płatności napisz na pompa@woleoze.pl i podaj NIP. Zasady zwrotu i odstąpienia: <a href="#zwrot">w pytaniach niżej</a> i w <a href="/regulamin/">regulaminie</a>.</p>
+</div></section>
+
+<section class="w sek" id="jak">
+  <div class="mon">
+    <div><h2>Dwie żyły i około 15 minut</h2>
+      <ol><li><b>Podpinasz przewód</b>H1 i H2 w sterowniku na ścianie. Jednostki na dworze nie otwierasz.</li><li><b>Łączysz moduł z siecią</b>Przez telefon, w minutę.</li><li><b>Wklejasz klucz</b>Dodatek w Home Assistant sam buduje panele.</li></ol>
+      <p class="wst">Odczyty z pompy zostają w domu. Żadnej chmury po drodze.</p>
+      <div class="btns"><a class="b b2" href="/instrukcja/">Instrukcja krok po kroku</a></div></div>
+    <video controls playsinline preload="none" poster="/film/montaz-poster.jpg" src="/film/montaz.mp4" width="1280" height="720" aria-label="Film z montażu modułu"></video>
+  </div>
 </section>
 
-<!-- CZY TO DLA MNIE -->
-<section id="dla-mnie">
-  <div class="nag pokaz"><span class="nadt">Czy to dla mnie?</span><h2>Trzy pytania. Dziesięć sekund.</h2><p>Powiem ci uczciwie, od czego zacząć. Także wtedy, gdy odpowiedź brzmi „jeszcze nie”.</p></div>
-  <div class="quiz pokaz">
+<section class="w sek" id="dla-mnie"><h2>Nie wiesz, co wybrać? Trzy pytania</h2><div class="quiz">
     <div class="pyt">
       <div class="py" data-py="ha"><span>Masz Home Assistant?<small>na Raspberry Pi, Home Assistant Green, mini PC</small></span><div class="qg"><button class="qb" type="button" data-v="tak" aria-pressed="false">Tak</button><button class="qb" type="button" data-v="nie" aria-pressed="false">Nie</button></div></div>
       <div class="py" data-py="pompa"><span>Pompa na płycie Midea M-Thermal (np. Rotenso Aquami, Kaisai Arctic, Galmet Prima)?<small>„nie wiem” = zaznacz Nie</small></span><div class="qg"><button class="qb" type="button" data-v="tak" aria-pressed="false">Tak</button><button class="qb" type="button" data-v="nie" aria-pressed="false">Nie</button></div></div>
@@ -803,34 +224,7 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p
   </div>
 </section>
 
-<!-- PARTNER -->
-<section id="partner">
-  <div class="partner pokaz">
-    <div class="plogo">wole<span>OZE</span><small>projekt woleOZE</small></div>
-    <div>
-      <h3>Dane o cenach paliw i prądu z woleoze.pl</h3>
-      <p>Ceny paliw, sprawności kotłów i kalkulatory w panelu Koszty pochodzą z woleoze.pl. Szukasz firmy do montażu albo serwisu pompy? Katalog ma <span class="liczba">2427 firm</span> montujących pompy ciepła (stan 11.11.2026).</p>
-      <div class="btns"><a class="b b2 bm" href="https://woleoze.pl/kalkulator-pompy-ciepla/">🧮 Kalkulator pompy ciepła</a><a class="b b2 bm" href="https://woleoze.pl/firmy/pompy-ciepla/">📒 Katalog 2427 firm</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- GRUPA NA FACEBOOKU -->
-<section id="grupa">
-  <div class="grupa pokaz">
-    <div>
-      <span class="nadt">Społeczność</span>
-      <h2>Dołącz do grupy na Facebooku</h2>
-      <p>„Pompa Ciepła – Home Assistant” to miejsce na pytania, zdjęcia instalacji i wykresy z Home Assistanta. Tam najpierw pokazujemy nowe marki w testach i pytamy w ankiecie, którą pompę obsłużyć następną.</p>
-    </div>
-    <a class="b bfb bzl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">👥 GRUPA NA FB</a>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="pytania">
-  <div class="nag pokaz"><span class="nadt">Pytania</span><h2>Zanim zapłacisz</h2><p>Najczęstsze wątpliwości. Krótko i wprost.</p></div>
-  <div class="faq">
+<section class="w sek" id="pytania"><div class="fq"><h2>Zanim zapłacisz</h2><div class="faq">
     <details><summary>149 zł za panel? Po co, skoro Start jest za darmo?</summary><div class="od"><p>Start pokazuje, co pompa robi. Pro pozwala to zmienić i policzyć: nastawy z telefonu, prąd i COP osobno na dom i ciepłą wodę, koszt obok innych paliw, harmonogram CWU na tanie godziny.</p><p>U nas sam harmonogram CWU obciął ok. 2,7 kWh na dobę. U ciebie wynik będzie inny. Dlatego najpierw sprawdź Start za darmo, a Pro kup, gdy zobaczysz, że jest co poprawiać.</p></div></details>
     <details><summary>Czy to bezpieczne dla pompy?</summary><div class="od"><p><b>Start tylko czyta.</b> Moduł nie ma żadnej encji do zapisu, więc niczego w pompie nie zmieni.</p><p><b>Pro zapisuje nastawy</b> tak, jak zmiana w menu serwisanta: po jednej wartości. Karta pokazuje wartości fabryczne obok obecnych, więc zawsze wiesz, do czego wrócić. Po zapisie nastawy serwisowej pompa potrafi wyłączyć ciepłą wodę: pakiet to wykrywa i przypomina.</p><p>Zmiana nastaw serwisowych to twoja decyzja: sprawdź warunki gwarancji producenta i instalatora. Karta pokazuje wartości fabryczne, więc łatwo wrócić.</p><p>Nie podawaj zasilania na H1/H2. Moduł zasilaj tylko z 5 V przez USB-C.</p></div></details>
     <details><summary>A jak nie zadziała z moją pompą?</summary><div class="od"><p>Działa na pompach z płytą Midea M-Thermal i czarno-białym sterownikiem z zaciskami H1/H2 oraz menu 17.2: Rotenso Aquami (u nas AQM120X3 ze sterownikiem KJRH-120H), Kaisai Arctic, Galmet Prima i inne z <a href="#zgodnosc">listy zgodności</a>.</p><p><b>Jeszcze nie wiemy, czy działa:</b> Rotenso Windmi, Rotenso Heatmi i Midea z kolorowym panelem (KJRH-120L/L2, np. Arctic R290). Program jest napisany, ale nikt go jeszcze nie podłączył do prawdziwej pompy, więc tego nie sprzedajemy. <a href="#testy">Zgłoś się jako tester</a>.</p><p><b>Nie działa</b> z Rotenso Airmi, Kaisai KHX, Galmet Airmax3 ani Thermatec: to inne płyty i inne rejestry.</p><p><b>Start:</b> nic nie tracisz, jest za darmo. <b>Zestaw:</b> nie masz pewności, czy pompa pasuje? Przed zakupem wyślij zdjęcie ekranu menu 17.2 na pompa@woleoze.pl, odpowiem, zanim zapłacisz. <b>Pro samodzielnie:</b> najpierw uruchom Start i sprawdź, czy moduł czyta pompę. Wtedy wiesz, że Pro zadziała.</p><p>Nie wiesz, czy twoja pompa to ta rodzina? <a href="/sprawdz/">Wrzuć zdjęcie tabliczki</a>, odpowiedź dostaniesz od razu. Możesz też <a href="mailto:pompa@woleoze.pl?subject=Czy%20moja%20pompa%20pasuje%3F&amp;body=Marka%20i%20model%20pompy%3A%0AZdj%C4%99cie%20ekranu%20menu%2017.2%20i%20ty%C5%82u%20sterownika%20%28w%20za%C5%82%C4%85czniku%29%3A%0A">zapytać mailem</a> i dołączyć zdjęcie ekranu menu 17.2.</p></div></details>
@@ -839,142 +233,27 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p
     <details><summary>Czego potrzebuję?</summary><div class="od"><p>Home Assistanta (np. Raspberry Pi albo Home Assistant Green) i integracji Midea do karty Start. Dodatek „Pompa w HA” działa w Home Assistant OS; przy HA w Dockerze Start i Pro instalujesz ręcznie przez kreator, a zestaw Wi-Fi + LAN wymaga HA OS. Do pełnego odczytu: moduł ESP32 z RS-485 albo nasz zestaw, plus dwie żyły do sterownika ściennego.</p></div></details>
     <details><summary>Czy moje dane idą do chmury?</summary><div class="od"><p>Odczyty z pompy nie wychodzą z domu. Moduł gada z pompą po kablu i wysyła dane tylko do twojego Home Assistant w domowej sieci.</p><p>Start nie łączy się z nami wcale. Karty Pro pobierają się z naszego serwera licencji: wysyłają tylko klucz, losowy identyfikator instalacji i skrót numeru modułu (klucz Pro obejmuje jedną pompę), żadnych odczytów z pompy. Gdy serwer nie odpowiada, karta działa do 30 dni z kopii zapisanej w przeglądarce. Wymieniasz moduł? Napisz, przepniemy klucz.</p><p>Wyjątki: przycisk „Wyślij raport” w dodatku wysyła nam stany encji pompy, a dodatek co godzinę pyta o poprawki (zmienia tylko pliki „Pompa w HA”); możesz to wyłączyć. Karta Start korzysta z integracji Midea, czyli tego samego połączenia, którego używa aplikacja producenta.</p></div></details>
     <details id="zwrot"><summary>Zwrot i odstąpienie: jak to jest?</summary><div class="od"><p>Zestaw to trzy pozycje z osobnymi cenami: <b>sprzęt</b> (150&nbsp;zł, z LAN 200&nbsp;zł), <b>przygotowanie i testy zestawu</b> (200&nbsp;zł) i <b>licencja Pro</b> (149&nbsp;zł).</p><p><b>Sprzęt:</b> masz 14 dni od odbioru na odstąpienie od umowy bez podania przyczyny. Napisz na pompa@woleoze.pl i odeślij sprzęt na swój koszt; oddajemy jego cenę.</p><p><b>Licencja Pro:</b> klucz dostajesz mailem, a uruchamiasz sam. Dopóki go nie uruchomisz, możesz zrezygnować i odzyskać 149&nbsp;zł: masz na to 14 dni od odbioru zestawu, a przy samej licencji i wgraniu na Twój moduł 14 dni od zakupu. Po uruchomieniu zwrotu już nie ma, bo treści cyfrowej nie da się oddać.</p><p><b>Przygotowanie i testy:</b> robimy je od razu, na Twoje żądanie zaznaczone przy płatności. Do nadania paczki możesz się wycofać i płacisz tylko za to, co już zrobiliśmy. Po nadaniu paczki tej części nie zwracamy.</p><p>Nie masz pewności, czy pompa pasuje? <a href="/sprawdz/">Sprawdź ją za darmo</a> przed zakupem.</p><p>Niezgodność z umową (reklamacja) to co innego: obowiązuje 2 lata. Szczegóły: <a href="/regulamin/">regulamin</a>.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Faktura VAT na życzenie: po płatności napisz na pompa@woleoze.pl i podaj NIP.</p></div></details>
-  </div>
-</section>
+  </div></div></section>
 
-<!-- KOŃCOWE CTA -->
-<section id="koniec">
-  <div class="koniec pokaz">
-    <span class="nadt">Bez ryzyka</span>
-    <h2>Sprawdź za darmo <span class="g">dziś wieczorem</span></h2>
-    <p>Karta Start działa na integracji Midea, bez żadnego sprzętu. Kilka plików i zobaczysz swoją pompę w Home Assistant. Jeśli ci się spodoba, dołożysz Pro albo zamówisz zestaw gotowy do podpięcia.</p>
-    <div class="btns">
-      <a class="b b1" href="https://github.com/WoleOze/rotenso-midea-modbus-ha">Pobierz Start za darmo</a>
-      <a class="b b2" href="#ceny">Zestaw gotowy do podpięcia · od&nbsp;499&nbsp;zł</a>
-    </div>
-  </div>
-</section>
-</div>
+<section class="w sek" id="koniec"><div class="kon">
+  <h2>Sprawdź ją dziś wieczorem</h2>
+  <p>Karta Start działa na integracji Midea, bez żadnego sprzętu. Spodoba się? Dołożysz Pro albo zamówisz zestaw.</p>
+  <div class="btns"><a class="b b1" href="#zestaw">Zamów zestaw od 499&nbsp;zł</a><a class="b b2" href="https://github.com/WoleOze/rotenso-midea-modbus-ha">Pobierz Start za darmo</a></div>
+  <p class="maly2">Pytania i zdjęcia instalacji: <a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">grupa Pompa Ciepła – Home Assistant</a></p>
+</div></section>
+</main>
 
 <footer><div class="w">
-  <div class="stl">
-    <a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub <small>· publiczne repo, Start</small></a>
-    <a href="#ceny">Pro <small>· klucz licencji po zakupie</small></a>
-    <a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a>
-    <a href="https://pompa.woleoze.pl/instrukcja/">Instrukcja montażu</a>
-    <a href="/instalator/">Karta dla instalatora</a>
-    <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej <small>· za darmo</small></a>
-    <a href="/blog/">Poradnik o pompach ciepła</a>
-    <a href="https://pompa.woleoze.pl/kreator/">Kreator konfiguracji</a>
-    <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a>
-    <a href="https://buycoffee.to/woleoze">☕ Postaw kawę</a>
-    <a href="https://woleoze.pl/pompa-ciepla/">Pompa w HA to projekt woleOZE</a>
-    <a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">👥 Grupa na Facebooku <small>· Pompa Ciepła – Home Assistant</small></a>
-    <a href="/regulamin/">Regulamin</a>
-    <a href="/prywatnosc/">Polityka prywatności</a>
-    <a href="/program-modulu/">Program modułu <small>· GPL v3, źródła</small></a>
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="#zwrot">Zwrot i odstąpienie</a></div>
   </div>
-  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p>
-  <p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
 </div></footer>
-
-<div class="pasekCTA" id="pasekCTA" aria-hidden="true">
-  <a class="b b1" href="#start" tabindex="-1">Zacznij za darmo</a>
-  <a class="b b2" href="#ceny" tabindex="-1">Zestaw · od 499 zł</a>
-</div>
-
-<script>
-(function(){
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt=(v,dz)=>v.toFixed(dz).replace('.',',');
-
-// liczniki: HTML zawiera wartość końcową; animujemy tylko bez reduced-motion
-const licz=[...document.querySelectorAll('[data-licz]')];
-if(!RM&&'IntersectionObserver' in window){
-  const pokazL=(el,k)=>{const od=el.dataset.od.split(',').map(Number),dd=el.dataset.do.split(',').map(Number),dz=+(el.dataset.dz||0);
-    let s=el.dataset.wz;dd.forEach((d,i)=>{s=s.replace('{'+i+'}',fmt(od[i]+(d-od[i])*k,dz))});el.innerHTML=s};
-  licz.forEach(el=>pokazL(el,0));
-  const io=new IntersectionObserver(w=>w.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);const t0=performance.now();
-    const krok=t=>{const k=Math.min(1,(t-t0)/1500);pokazL(el,1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(krok)};requestAnimationFrame(krok)}),{threshold:.5});
-  licz.forEach(el=>io.observe(el));
-}
-
-// pojawianie przy przewijaniu
-const pok=document.querySelectorAll('.pokaz');
-if(RM||!('IntersectionObserver' in window))pok.forEach(x=>x.classList.add('wid'));
-else{const io2=new IntersectionObserver(w=>w.forEach(e=>{if(e.isIntersecting){e.target.classList.add('wid');io2.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});pok.forEach(x=>io2.observe(x))}
-
-// SMIL: zatrzymaj płynące kropki przy reduced-motion
-if(RM)document.querySelectorAll('svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations());
-
-// „żywe” wartości w animacji (wahania wokół odczytów z instalacji)
-if(!RM){const r=(a,b)=>a+Math.random()*(b-a);
-  const ust=(id,t)=>{const el=document.getElementById(id);if(el.textContent===t)return;el.textContent=t;el.classList.add('mig');setTimeout(()=>el.classList.remove('mig'),600)};
-  setInterval(()=>{const hz=Math.round(r(30,34)),kw=r(6.1,6.7),pw=r(1.9,2.1);
-    ust('hzAn',hz+' Hz');ust('kwAn',fmt(kw,1)+' kW');ust('pwAn',fmt(pw,1)+' kW');ust('copAn','COP '+fmt(kw/pw,1))},2200)}
-
-// suwak przed / po
-const por=document.getElementById('porown'),suw=por.querySelector('input');let ruszony=false;
-const ustP=v=>por.style.setProperty('--p',v+'%');
-suw.addEventListener('input',()=>{ruszony=true;ustP(suw.value)});
-if(!RM&&'IntersectionObserver' in window){const io3=new IntersectionObserver(w=>{if(!w[0].isIntersecting)return;io3.disconnect();
-  const kl=[[0,50],[700,70],[1500,30],[2200,50]],t0=performance.now();
-  const krok=t=>{if(ruszony)return;const d=t-t0;let i=0;while(i<kl.length-2&&d>kl[i+1][0])i++;const [ta,va]=kl[i],[tb,vb]=kl[i+1];
-    const k=Math.min(1,Math.max(0,(d-ta)/(tb-ta))),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,v=va+(vb-va)*e;ustP(v);suw.value=Math.round(v);if(d<kl[kl.length-1][0])requestAnimationFrame(krok)};
-  setTimeout(()=>requestAnimationFrame(krok),500)},{threshold:.6});io3.observe(por)}
-
-// przełącznik wariantu zestawu (Wi-Fi / LAN)
-{const z=document.getElementById('zestaw');if(z)z.querySelectorAll('.przel button').forEach(b=>b.addEventListener('click',()=>{z.dataset.w=b.dataset.w;z.querySelectorAll('.przel button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}))}
-
-// kotwica do pytania (np. #zwrot) otwiera je
-{const otw=()=>{const d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS')d.open=true};addEventListener('hashchange',otw);otw()}
-
-// quiz „czy to dla mnie”
-const st={},wynik=document.getElementById('wynik');
-const GH='https://github.com/WoleOze/rotenso-midea-modbus-ha',KONF='#ceny',PRO='https://buy.stripe.com/3cIeVd9SIgVa9rS6aL3Je03';
-const R={
-  brakHA:['Najpierw Home Assistant','Bez Home Assistant ten pakiet nie ma na czym działać. Postaw HA (np. Raspberry Pi albo Home Assistant Green), dodaj integrację Midea i wróć tu. Start czeka za darmo.',[['Jak zainstalować Home Assistant →','https://www.home-assistant.io/installation/','b1']]],
-  innaPompa:['Start, ale najpierw zapytaj','Pakiet działa na płycie Midea M-Thermal ze sterownikiem z zaciskami H1/H2 (Rotenso Aquami, Kaisai Arctic, Galmet Prima i inne z listy zgodności). Rotenso Airmi, Kaisai KHX i Galmet Airmax3 nie pasują, a dla Windmi i Heatmi program czeka na pierwsze sprawdzenie na prawdziwej pompie. Nie wiesz, czy to twoja? Zapytaj mailem, zanim cokolwiek kupisz. Start i tak sprawdzisz za darmo.',[['Zapytaj mailem','mailto:pompa@woleoze.pl?subject=Czy%20moja%20pompa%20pasuje%3F&body=Marka%20i%20model%20pompy%3A%0AZdj%C4%99cie%20ekranu%20menu%2017.2%20i%20ty%C5%82u%20sterownika%20%28w%20za%C5%82%C4%85czniku%29%3A%0A','b1'],['Start za darmo',GH,'b2']]],
-  start:['Start za darmo, potem Pro','Lubisz sam podpinać i sprawdzać. Zacznij od karty Start, uruchom moduł do odczytu. Gdy zobaczysz, że wszystko gada, dokup Pro za 149 zł: nastawy, koszty, raport, harmonogram CWU.',[['Pobierz Start za darmo',GH,'b1'],['Pro · 149 zł',PRO,'b2']]],
-  konf:['Zestaw gotowy do podpięcia','Masz HA i pasującą pompę, a nie chcesz tracić wieczorów na ESPHome i YAML. Zestaw przychodzi wgrany i przetestowany: podpinasz dwie żyły, Home Assistant sam wykrywa moduł, a dodatek robi panele.',[['Wybierz zestaw · od 499 zł',KONF,'b1'],['Najpierw Start za darmo',GH,'b2']]]
-};
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function pokazW(k){const [h,p,bt]=R[k];wynik.innerHTML='<span class="nadt">Twoja droga</span><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p><div class="btns">'+bt.map(b=>'<a class="b '+b[2]+'" href="'+b[1]+'">'+esc(b[0])+'</a>').join('')+'</div>';const r=wynik.getBoundingClientRect();if(r.top>innerHeight-120||r.bottom<0)wynik.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
-function oblicz(){
-  document.querySelectorAll('.py').forEach(p=>p.classList.toggle('off',st.ha==='nie'&&p.dataset.py!=='ha'));
-  if(st.ha==='nie')return pokazW('brakHA');
-  if(st.pompa==='nie')return pokazW('innaPompa');
-  if(st.ha==='tak'&&st.pompa==='tak'&&st.sam)return pokazW(st.sam==='tak'?'start':'konf');
-  const zostalo=['ha','pompa','sam'].filter(k=>!st[k]).length;
-  wynik.innerHTML='<span class="nadt">Twoja droga</span><h3>Jeszcze '+zostalo+(zostalo===1?' pytanie':' pytania')+'</h3><p>Na podstawie trzech odpowiedzi polecę jedną z dróg: Start, Pro albo zestaw gotowy do podpięcia.</p>';
-}
-document.querySelectorAll('.py').forEach(p=>p.querySelectorAll('.qb').forEach(b=>b.addEventListener('click',()=>{
-  st[p.dataset.py]=b.dataset.v;p.querySelectorAll('.qb').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));oblicz()})));
-
-// przypięty blok baner + menu: jego wysokość dla kotwic (scroll-padding-top) i cień po przewinięciu
-{const g=document.getElementById('gora'),de=document.documentElement;const ust=()=>de.style.setProperty('--gora',g.offsetHeight+'px');ust();addEventListener('resize',ust);
- let cz=false;const cien=()=>{cz=false;g.classList.toggle('przew',scrollY>4)};addEventListener('scroll',()=>{if(!cz){cz=true;requestAnimationFrame(cien)}},{passive:true});cien()}
-
-// przyklejony pasek CTA na telefonie: po przewinięciu hero, chowa się przy końcowym CTA
-const pas=document.getElementById('pasekCTA'),hero=document.getElementById('hero'),kon=document.getElementById('koniec');
-let czeka=false;const odsw=()=>{czeka=false;const w=hero.getBoundingClientRect().bottom<0&&kon.getBoundingClientRect().top>innerHeight-40;
-  if(pas.classList.contains('wid')===w)return;pas.classList.toggle('wid',w);pas.setAttribute('aria-hidden',w?'false':'true');pas.querySelectorAll('a').forEach(a=>a.tabIndex=w?0:-1)};
-addEventListener('scroll',()=>{if(!czeka){czeka=true;requestAnimationFrame(odsw)}},{passive:true});addEventListener('resize',odsw);odsw();
-})();
-</script>
+<script type="module" src="/nowa/menu.js?v=20270101"></script>
+<script type="module" src="/nowa/strona.js?v=20270101"></script>
 <script src="/docs/model.js?v=20270101" defer></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
-<script>
-(() => {
-  const b = document.getElementById('ham'), m = document.getElementById('menuTel');
-  if (!b || !m) return;
-  const ustaw = (o) => { m.hidden = !o; b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Zamknij menu' : 'Otwórz menu'); };
-  b.addEventListener('click', (e) => { e.stopPropagation(); ustaw(m.hidden); });
-  m.addEventListener('click', (e) => { if (e.target.closest('a')) ustaw(false); });
-  document.addEventListener('click', (e) => { if (!m.hidden && !m.contains(e.target)) ustaw(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ustaw(false); });
-  addEventListener('resize', () => { if (innerWidth > 920) ustaw(false); });
-})();
-</script>
-</body>
-</html>
+</body></html>
