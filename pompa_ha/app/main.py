@@ -31,7 +31,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-WERSJA = "1.8.0"
+WERSJA = "1.9.0"
 SERWER = os.environ.get("POMPA_SERWER", "https://rotenso-licencje.strefa-tradingu.workers.dev")
 PRO_JS = os.environ.get(
     "POMPA_PRO_JS",
@@ -65,6 +65,7 @@ DANE = os.environ.get("DANE", "/data")
 PORT = int(os.environ.get("PORT", "8099"))
 
 PULPIT = "pompa-ha"
+PULPIT_SIECI = "pompa-siec"
 KAT_PAK = "packages/pompa_ha"
 DOZWOLONE = ("packages/pompa_ha/", "www/rotenso/", "raporty/dopisz.py", "esphome/pompa-modbus-pro.yaml")
 MAPA_ZIP = {  # nazwa w ZIP z serwera → ścieżka względem /config
@@ -101,6 +102,8 @@ USTAWIENIA_DOMYSLNE = {
     "pv_moc": "",
     "pogoda": "",
     "zmiana_nastaw": "",
+    # ekran „Sieć energetyczna” (1.9.0): licznik energii domu, plus = pobór, minus = oddawanie; puste = sama mapa
+    "siec_moc": "",
 }
 ENCJE_KART = ("prad_moc", "prad_licznik", "cieplo_licznik", "temp_zew", "cwu_zadana_zapis", "workday")
 SZABLON_BRAMKI = "pompa_bramka_lan.szablon.yaml"
@@ -434,7 +437,7 @@ def sprawdz_ustawienia(u):
     for k, pref in oczek.items():
         if not RE_ENCJA.match(str(u[k])) or not str(u[k]).startswith(pref):
             raise Blad(f"Ustawienie „{k}”: oczekuję encji {pref}… (jest: {u[k]}).")
-    for k, pref in {"dom_gora": "sensor.", "dom_dol": "sensor.", "pv_moc": "sensor.", "pogoda": "weather."}.items():
+    for k, pref in {"dom_gora": "sensor.", "dom_dol": "sensor.", "pv_moc": "sensor.", "siec_moc": "sensor.", "pogoda": "weather."}.items():
         u[k] = str(u[k] or "").strip()
         if u[k] and not re.match("^" + re.escape(pref) + r"[a-z0-9_]+$", u[k]):
             raise Blad(f"Ustawienie „{k}”: oczekuję encji {pref}… albo pustego pola (jest: {u[k]}).")
@@ -494,6 +497,7 @@ def propozycje():
         "cwu_zadana_zapis": lista(lambda s: s["entity_id"].startswith("number.")),
         "dom_gora": lista(lambda s: s["entity_id"].startswith("sensor.") and jedn(s) == "°C"),
         "dom_dol": lista(lambda s: s["entity_id"].startswith("sensor.") and jedn(s) == "°C"),
+        "siec_moc": lista(lambda s: s["entity_id"].startswith("sensor.") and jedn(s) in ("W", "kW")),
         "pv_moc": lista(lambda s: s["entity_id"].startswith("sensor.") and jedn(s) in ("W", "kW")),
         "pogoda": lista(lambda s: s["entity_id"].startswith("weather.")),
         "workday": lista(lambda s: s["entity_id"].startswith("binary_sensor.") and "workday" in s["entity_id"]),
@@ -584,6 +588,36 @@ def _dodaj_dom(obecny, fabryka):
     return True
 
 
+def widok_sieci(klucz):
+    u = ustawienia()
+    encje = {k: v for k, v in (("siec_moc", u["siec_moc"]), ("pv", u["pv_moc"]), ("prad_moc", u["prad_moc"])) if v}
+    return {"title": "Sieć energetyczna", "views": [{"title": "Sieć energetyczna", "path": "siec", "icon": "mdi:transmission-tower", "panel": True, "cards": [
+        {"type": "custom:rotenso-pro", "karta": "siec", "klucz": klucz, "inst": stan["inst"], "encje": encje,
+         "taryfa": {"tania": u["taryfa_tania"], "droga": u["taryfa_droga"], "okno1": [u["okno1_od"], u["okno1_do"]],
+                    "okno2": [u["okno2_od"], u["okno2_do"]], "weekend": bool(u["weekend_tani"])}}]}]}
+
+
+def _pulpit_sieci(ws, klucz, pulpity):
+    """Osobna ikona „Sieć energetyczna” w pasku bocznym. Dodajemy raz: gdy klient ją usunie, nie wraca."""
+    fabryka = widok_sieci(klucz)
+    if not any(d.get("url_path") == PULPIT_SIECI for d in pulpity):
+        if stan.get("siec_dodana"):
+            return ""
+        ws.wywolaj("lovelace/dashboards/create", url_path=PULPIT_SIECI, title="Sieć energetyczna",
+                   icon="mdi:transmission-tower", show_in_sidebar=True, require_admin=False, mode="storage")
+        ws.wywolaj("lovelace/config/save", url_path=PULPIT_SIECI, config=fabryka)
+    else:
+        try:
+            obecny = ws.wywolaj("lovelace/config", url_path=PULPIT_SIECI)
+        except RuntimeError:
+            obecny = fabryka
+        _odswiez_nasze_karty(obecny, {"siec": fabryka["views"][0]["cards"][0]})
+        ws.wywolaj("lovelace/config/save", url_path=PULPIT_SIECI, config=obecny)
+    stan["siec_dodana"] = True
+    zapisz_stan()
+    return " Jest też „Sieć energetyczna” w pasku bocznym."
+
+
 def ustaw_lovelace(klucz, fabrycznie=False):
     """Pulpit „Pompa”: nowy albo nietknięty → układ fabryczny; zmieniony przez klienta → zostaje,
     odświeżamy tylko nasze karty. fabrycznie=True (przycisk w „Zaawansowane”) → układ fabryczny zawsze."""
@@ -611,6 +645,7 @@ def ustaw_lovelace(klucz, fabrycznie=False):
                 require_admin=False,
                 mode="storage",
             )
+        siec = _pulpit_sieci(ws, klucz, pulpity)
         fabryka = widoki(klucz)
         obecny = None
         if not nowy and not fabrycznie:
@@ -625,14 +660,14 @@ def ustaw_lovelace(klucz, fabrycznie=False):
             stan["pulpit_skrot"] = _skrot(fabryka)
             stan["dom_dodany"] = True
             zapisz_stan()
-            return "Pulpit „Pompa” w układzie fabrycznym" + (" (przywrócony na Twoje żądanie)" if fabrycznie else "") + "."
+            return "Pulpit „Pompa” w układzie fabrycznym" + (" (przywrócony na Twoje żądanie)" if fabrycznie else "") + "." + siec
         karty = {v["cards"][0]["karta"]: v["cards"][0] for v in fabryka["views"]}
         n = _odswiez_nasze_karty(obecny, karty)
         dodano = _dodaj_dom(obecny, fabryka)
         ws.wywolaj("lovelace/config/save", url_path=PULPIT, config=obecny)
         stan["dom_dodany"] = True
         zapisz_stan()
-        return f"Pulpit „Pompa” zmieniony przez Ciebie: zostawiam Twój układ, odświeżyłem tylko karty Pro ({n})" + (" i dołożyłem zakładkę „Dom 3D”." if dodano else ".")
+        return f"Pulpit „Pompa” zmieniony przez Ciebie: zostawiam Twój układ, odświeżyłem tylko karty Pro ({n})" + (" i dołożyłem zakładkę „Dom 3D”." if dodano else ".") + siec
     finally:
         ws.zamknij()
 
@@ -852,8 +887,8 @@ def odswiez_karty_po_aktualizacji():
         raise
     stan["karty_wersja"] = WERSJA
     zapisz_stan()
-    powiadom("Pompa w HA: nowa zakładka „Dom 3D”",
-             "Otwórz „Pompa” w pasku bocznym i wybierz „Dom 3D”. Czujniki temperatury na górze i na dole ustawisz w dodatku „Pompa w HA”, część 2. Nie widać zakładki? Odśwież stronę albo zamknij i otwórz aplikację.")
+    powiadom("Pompa w HA: nowość „Sieć energetyczna”",
+             "W pasku bocznym masz nową ikonę „Sieć energetyczna”: mapa Polski na żywo i Twój dom wpięty w sieć. Licznik energii domu wskażesz w dodatku „Pompa w HA”, część 2. Nie widać ikony? Odśwież stronę albo zamknij i otwórz aplikację.")
 
 
 def odinstaluj():
@@ -874,7 +909,7 @@ def odinstaluj():
             if "/local/rotenso/pro.js" in str(z.get("url", "")):
                 ws.wywolaj("lovelace/resources/delete", resource_id=z["id"])
         for d in ws.wywolaj("lovelace/dashboards/list") or []:
-            if d.get("url_path") == PULPIT:
+            if d.get("url_path") in (PULPIT, PULPIT_SIECI):
                 ws.wywolaj("lovelace/dashboards/delete", dashboard_id=d["id"])
     finally:
         ws.zamknij()

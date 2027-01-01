@@ -1,7 +1,7 @@
 // „Pompa w HA – Pro” : loader kart Pro (licencjonowanych).
 // Element: <rotenso-pro>. Konfiguracja karty:
 //   type: custom:rotenso-pro
-//   karta: pompa            # pompa | dom | koszty | raport
+//   karta: pompa            # pompa | dom | siec | koszty | raport
 //   klucz: RPRO-XXXX-XXXX-XXXX-XXXX
 //   inst: a.xxxxxxxxxx      # identyfikator instalacji (wpisuje dodatek „Pompa w HA”; opcjonalny)
 //   encje: { ... }          # nadpisania encji (jak w kartach)
@@ -19,7 +19,7 @@ const SERWER =
 
 const LINK_ZAKUP = 'https://buy.stripe.com/3cIeVd9SIgVa9rS6aL3Je03';
 const KONTAKT = 'mailto:pompa@woleoze.pl';
-const KARTY_OK = ['pompa', 'dom', 'koszty', 'raport'];
+const KARTY_OK = ['pompa', 'dom', 'siec', 'koszty', 'raport'];
 const CACHE_MS = 30 * 24 * 60 * 60 * 1000; // 30 dni (praca bez serwera; zablokowany klucz – od razu komunikat)
 
 // Krótki, stabilny hash hosta (do identyfikatora instalacji).
@@ -58,6 +58,7 @@ function modId(hass) {
 function nazwijPro(kod) {
   return kod
     .split('rotenso-pompa').join('rotenso-pompa-pro')
+    .split('rotenso-siec').join('rotenso-siec-pro')
     .split('rotenso-dom').join('rotenso-dom-pro')
     .split('rotenso-koszty').join('rotenso-koszty-pro')
     .split('rotenso-raport').join('rotenso-raport-pro');
@@ -79,7 +80,7 @@ function zarejestruj(kod, nazwaEl) {
 class RotensoPro extends HTMLElement {
   setConfig(config) {
     if (!config || !config.karta || KARTY_OK.indexOf(config.karta) < 0) {
-      throw new Error('rotenso-pro: ustaw `karta: pompa|dom|koszty|raport`');
+      throw new Error('rotenso-pro: ustaw `karta: pompa|dom|siec|koszty|raport`');
     }
     this._config = config;
     this._nazwaEl = 'rotenso-' + config.karta + '-pro';
@@ -177,6 +178,6 @@ if (!window.customCards.some((c) => c.type === 'rotenso-pro')) {
   window.customCards.push({
     type: 'rotenso-pro',
     name: 'Pompa ciepła: Pro',
-    description: 'Karty Pro (Pompa / Dom 3D / Koszty / Raport) na licencji. Wymaga klucza RPRO-…',
+    description: 'Karty Pro (Pompa / Dom 3D / Sieć energetyczna / Koszty / Raport) na licencji. Wymaga klucza RPRO-…',
   });
 }

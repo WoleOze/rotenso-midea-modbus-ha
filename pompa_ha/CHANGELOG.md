@@ -1,5 +1,9 @@
 # Zmiany
 
+## 1.9.0
+- Nowość w Pro: „Sieć energetyczna”, osobna ikona w pasku bocznym. Mapa Polski z przepływami prądu na żywo, Twój dom wpięty w sieć, cena prądu na giełdzie na całą dobę i wycieczka po kraju. Tylko odczyt, niczego nie zmienia w pompie.
+- Ustawienia: licznik energii domu (opcjonalnie).
+
 ## 1.8.0
 - Nowa karta Pro „Dom 3D” (beta): dom w przekroju na żywo, zajrzenie do środka pompy, ostatnia doba w kilkanaście sekund, koszt dziś, prognoza kosztu na kolejne dni i stróż pompy. Zakładka pojawia się sama po aktualizacji dodatku, obok zakładki „Pompa”. Twoje zmiany na pulpicie zostają.
 - Ustawienia: czujnik temperatury na górze i na dole, moc fotowoltaiki, pogoda i data zmiany nastaw („czy zmiana nastaw pomogła?”). Wszystko opcjonalne: czego nie masz, tego dom nie pokazuje.

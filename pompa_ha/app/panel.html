@@ -279,6 +279,7 @@ async function wczytajUst() {
       '<div><label class="p"><input type="checkbox" data-k="weekend_tani"' + (u.weekend_tani ? ' checked' : '') + '> Weekend i dni wolne całe tanie</label>' +
       '<label class="p" style="margin-top:8px"><input type="checkbox" data-k="woleoze"' + (u.woleoze ? ' checked' : '') + '> Stopka „dane: woleoze.pl” na kartach</label></div>' +
       '<h3 style="grid-column:1/-1;margin:8px 0 0;font-size:15px">Dom 3D</h3>' + POLA_DOM.map(([k, t, pod]) => '<div><label>' + t + '</label>' + sel(k) + '<div class="pod">' + pod + '</div></div>').join('') +
+      '<h3 style="grid-column:1/-1;margin:8px 0 0;font-size:15px">Sieć energetyczna</h3><div><label>Licznik energii domu: moc teraz (W)</label>' + sel('siec_moc') + '<div class="pod">plus = bierzesz z sieci, minus = oddajesz; bez licznika zobaczysz samą mapę kraju</div></div>' +
       '<div><label>Od kiedy działają nowe nastawy</label><input type="date" data-k="zmiana_nastaw" value="' + esc(u.zmiana_nastaw) + '"><div class="pod">karta porówna zużycie przed tym dniem i po nim, przy tej samej pogodzie</div></div>';
   } catch (e) { $('ust').textContent = 'Nie mogę wczytać ustawień: ' + e.message; }
 }
