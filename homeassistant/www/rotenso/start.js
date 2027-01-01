@@ -117,6 +117,7 @@ class RotensoStart extends HTMLElement {
         <div class="c c4"><h3>Co teraz robi pompa</h3><div class="stan" id="opis" data-mi="${E.grzanie}"></div>
           <h3 style="margin-top:18px">Przełączniki</h3><div class="prz" id="prz"></div>
           <div class="uw">To te same przełączniki, które daje integracja Midea. Przed każdą zmianą karta pyta o potwierdzenie.</div></div>
+        ${w ? `<div class="c c12" style="padding:6px"><a href="https://pompa.woleoze.pl/?src=karta#siec" target="_blank" rel="noopener" style="display:block"><img src="https://pompa.woleoze.pl/docs/zrzuty/siec-zajawka.jpg" alt="Sieć energetyczna w wersji Pro: mapa Polski na żywo i Twój dom wpięty w sieć" loading="lazy" style="display:block;width:100%;border-radius:12px"></a></div>` : ''}
         ${w ? `<div class="c c12 pro"><h3>Chcesz więcej?</h3><div class="por">
           <span class="n">Start</span><span class="cena">0 zł</span><span class="o">ta karta na integracji Midea + moduł Modbus do odczytu (114 odczytów, parametry pracy co 5 s) i panel Pompa w podglądzie.</span>
           <span class="n">Pro</span><span class="cena">149 zł</span><span class="o">zmiana nastaw z HA, prąd i COP osobno dla domu i CWU, CWU na tanie godziny, koszty a inne paliwa, raport z alarmami, dodatek do HA z diagnostyką.</span>

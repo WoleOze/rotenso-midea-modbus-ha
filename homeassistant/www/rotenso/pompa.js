@@ -208,6 +208,7 @@ class RotensoPompa extends HTMLElement {
           <div class="c" id="cwuKarta"><h3>Ciepła woda (CWU) <span id="cwuOpis"></span></h3><div class="mini" id="cwu"></div></div>
           ${this._woleoze ? `<div class="c pro"><h3>Wersja Pro</h3><p>Sterowanie CWU na tanie godziny, prąd i COP osobno dla domu i ciepłej wody, zmiana nastaw instalatora prosto z Home Assistanta.</p>
             <div class="bt"><a class="b1" href="${LINK_PRO}" target="_blank" rel="noopener">Pro: 149 zł</a><a href="${LINK_ZESTAW}" target="_blank" rel="noopener">Zestaw: od 499 zł</a></div></div>` : ''}
+          ${this._woleoze ? `<div class="c" style="padding:6px"><a href="https://pompa.woleoze.pl/?src=karta#siec" target="_blank" rel="noopener" style="display:block"><img src="https://pompa.woleoze.pl/docs/zrzuty/siec-zajawka.jpg" alt="Sieć energetyczna w wersji Pro: mapa Polski na żywo i Twój dom wpięty w sieć" loading="lazy" style="display:block;width:100%;border-radius:12px"></a></div>` : ''}
           <div class="c"><h3>Liczniki i błędy</h3><div class="mini" id="licz"></div><div class="bl" id="bledy" style="margin-top:10px"></div></div>
         </div>
       </div>${this._woleoze ? STOPKA : ''}</div>`;

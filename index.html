@@ -432,7 +432,7 @@ nav .bm{white-space:nowrap}
   <button class="ham" id="ham" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menuTel"><span></span><span></span><span></span></button>
 </div>
 <div class="menu-tel" id="menuTel" hidden>
-  <a href="/demo/">🏠 Demo 3D: zajrzyj do środka pompy</a><a href="#wyniki">Wyniki</a><a href="#przed-po">Przed / po</a><a href="#jak">Jak to działa</a><a href="#ceny">Ceny i zestawy</a><a href="#uslugi">🎨 Usługi: wizualizacja i przegląd nastaw</a><a href="#pytania">Pytania</a>
+  <a href="#siec">⚡ Sieć energetyczna (nowość)</a><a href="/demo/">🏠 Demo 3D: zajrzyj do środka pompy</a><a href="#wyniki">Wyniki</a><a href="#przed-po">Przed / po</a><a href="#jak">Jak to działa</a><a href="#ceny">Ceny i zestawy</a><a href="#uslugi">🎨 Usługi: wizualizacja i przegląd nastaw</a><a href="#pytania">Pytania</a>
   <a href="/kalkulator-krzywej-grzewczej/">📈 Kalkulator krzywej grzewczej</a><a href="/blog/">📚 Poradnik o pompach ciepła</a><a href="/instrukcja/">🔧 Instrukcja montażu</a>
   <a href="/sprawdz/">📷 Sprawdź, czy pompa pasuje</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">👥 Grupa na Facebooku</a>
 </div></nav>
@@ -541,6 +541,18 @@ nav .bm{white-space:nowrap}
 g.addEventListener('click',function(){v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play();g.hidden=true});
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return}
 new IntersectionObserver(function(e){if(!v.muted)return;if(e[0].isIntersecting){var p=v.play();if(p)p.catch(function(){v.controls=true})}else v.pause()},{threshold:.35}).observe(v)})();</script>
+
+<!-- SIEĆ ENERGETYCZNA -->
+<div class="film pokaz" id="siec" style="scroll-margin-top:130px">
+  <span class="nadt">Nowość w Pro</span>
+  <h2>Twój dom wpięty w <span class="g">polską sieć</span></h2>
+  <div class="kino"><video id="siecFilm" src="/film/siec.mp4" poster="/film/siec-poster.jpg" width="1280" height="720" muted playsinline loop preload="none" aria-label="Film: ekran Sieć energetyczna, mapa Polski z przepływami prądu i dom na mapie, przykładowe odczyty"></video></div>
+  <p style="font-size:16px;margin:16px auto 0;max-width:720px">Prąd płynie po mapie na żywo, widać czy bierzesz go z sieci, czy oddajesz, ile kosztuje na giełdzie i kiedy będzie najtaniej. Własna ikona w pasku bocznym Home Assistanta.</p>
+  <div class="btns"><a class="b bzl" href="https://buy.stripe.com/3cIeVd9SIgVa9rS6aL3Je03" target="_blank" rel="noopener">Odblokuj w Pro · 149 zł</a></div>
+  <p>Na filmie przykładowe odczyty. Żeby zobaczyć własny dom, potrzebny jest licznik energii w Home Assistant; mapa kraju działa bez niego. Źródła: PSE S.A. i IMGW-PIB (dane przetworzone).</p>
+</div>
+<script>(function(){var v=document.getElementById('siecFilm');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return}
+new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p)p.catch(function(){v.controls=true})}else v.pause()},{threshold:.35}).observe(v)})();</script>
 
 <!-- PAS LICZB -->
 <section id="wyniki" style="padding-top:20px">
@@ -710,6 +722,7 @@ new IntersectionObserver(function(e){if(!v.muted)return;if(e[0].isIntersecting){
       <h3>Pro</h3><p class="dla">Masz własny moduł ESP32 z RS-485 i umiesz go podpiąć.</p>
       <div class="c">149 <small>zł</small></div>
       <ul>
+        <li><a href="#siec">Sieć energetyczna</a>: Twój dom na mapie Polski <b>(nowość)</b></li>
         <li><a href="/demo/">Dom 3D</a>: dom i pompa na żywo, prognoza kosztu <b>(nowość)</b></li>
         <li>nastawy z telefonu: krzywa, histereza, CWU</li>
         <li>prąd i COP osobno: dom i ciepła woda</li>
@@ -759,6 +772,7 @@ new IntersectionObserver(function(e){if(!v.muted)return;if(e[0].isIntersecting){
         <tbody>
           <tr><td>Karta na integracji Midea, bez sprzętu</td><td class="t">✓</td><td class="t">✓</td><td class="t wyr">✓</td></tr>
           <tr><td>Odczyt pompy przez moduł</td><td class="t">✓<small>wgrywasz sam</small></td><td class="t">✓<small>+ zapis</small></td><td class="t wyr">✓<small>gotowy</small></td></tr>
+          <tr><td>Sieć energetyczna: mapa Polski i Twój dom na żywo</td><td class="n">—<small><a href="#siec">film</a></small></td><td class="t">✓</td><td class="t wyr">✓</td></tr>
           <tr><td>Dom 3D na żywo i prognoza kosztu <small>(beta)</small></td><td class="n">—<small><a href="/demo/">demo</a></small></td><td class="t">✓</td><td class="t wyr">✓</td></tr>
           <tr><td>Nastawy instalatora z HA</td><td class="n">—</td><td class="t">✓</td><td class="t wyr">✓</td></tr>
           <tr><td>Prąd i COP osobno: dom i ciepła woda</td><td class="n">—</td><td class="t">✓</td><td class="t wyr">✓</td></tr>
