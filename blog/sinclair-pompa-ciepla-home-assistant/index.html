@@ -11,19 +11,19 @@
 <meta property="og:url" content="https://pompa.woleoze.pl/blog/sinclair-pompa-ciepla-home-assistant/">
 <meta property="og:title" content="Sinclair w Home Assistant: dwie platformy, dwie odpowiedzi">
 <meta property="og:description" content="Sinclair sprzedaje pompy na dwóch platformach: ze sterownikiem SWC-120F (Midea) i S-Therm Ontario (Gree). Jak rozpoznać swoją i co da się podłączyć do HA.">
-<meta property="og:image" content="https://pompa.woleoze.pl/docs/og/blog-sinclair-pompa-ciepla-home-assistant.jpg">
+<meta property="og:image" content="https://pompa.woleoze.pl/docs/og27/blog-sinclair-pompa-ciepla-home-assistant.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og/blog-sinclair-pompa-ciepla-home-assistant.jpg">
+<meta name="twitter:image" content="https://pompa.woleoze.pl/docs/og27/blog-sinclair-pompa-ciepla-home-assistant.jpg">
 <title>Pompa ciepła Sinclair w Home Assistant: czy pasuje? – Pompa w HA</title>
 <meta name="description" content="Sinclair sprzedaje pompy na dwóch platformach: ze sterownikiem SWC-120F (Midea) i S-Therm Ontario (Gree). Jak rozpoznać swoją i co da się podłączyć do HA.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
-<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102b">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102b">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Pompa ciepła Sinclair w Home Assistant: czy pasuje?","description":"Sinclair sprzedaje pompy na dwóch platformach: ze sterownikiem SWC-120F (Midea) i S-Therm Ontario (Gree). Jak rozpoznać swoją i co da się podłączyć do HA.","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/sinclair-pompa-ciepla-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-sinclair-pompa-ciepla-home-assistant.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"Pompa ciepła Sinclair w Home Assistant: czy pasuje?","description":"Sinclair sprzedaje pompy na dwóch platformach: ze sterownikiem SWC-120F (Midea) i S-Therm Ontario (Gree). Jak rozpoznać swoją i co da się podłączyć do HA.","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/sinclair-pompa-ciepla-home-assistant/","image":"https://pompa.woleoze.pl/docs/og27/blog-sinclair-pompa-ciepla-home-assistant.jpg"}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak sprawdzić, który Sinclair mam?", "acceptedAnswer": {"@type": "Answer", "text": "Po sterowniku ściennym. SWC-120F jest czarno-biały, z zaciskami H1/H2 z tyłu i menu 17.2. Ontario ma biały panel dotykowy z menu COMMISSION."}}, {"@type": "Question", "name": "Czy moduł zadziała z Ontario?", "acceptedAnswer": {"@type": "Answer", "text": "Jeszcze nie. To inny protokół niż Midea, a program dla niego czeka na testera."}}, {"@type": "Question", "name": "Czy Sinclair Ontario pokaże zużycie prądu?", "acceptedAnswer": {"@type": "Answer", "text": "Pompa sama tego nie podaje. Do kosztów i COP potrzebny jest licznik energii na zasilaniu pompy."}}]}</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
@@ -59,11 +59,11 @@
 
   <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
     <div class="rz">
-      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md" target="_blank" rel="noopener">Pełna lista<small>Modele i źródła</small></a></div>
       <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
       <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
     </div>
-    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.webp" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
   </div></div></div>
 
   <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
@@ -72,7 +72,7 @@
       <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
       <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
     </div>
-    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+    <a class="promo" href="/blog/"><img src="/nowa/tlo/dzien.webp" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
   </div></div></div>
 </header>
 <div class="tel" id="tel" hidden>
@@ -111,11 +111,11 @@
     <h3>Czy Sinclair Ontario pokaże zużycie prądu?</h3><p>Pompa sama tego nie podaje. Do kosztów i COP potrzebny jest licznik energii na zasilaniu pompy.</p>
 
     <div class="wskrocie woleoze"><b>Na portalu woleOZE.pl (ten sam wydawca)</b>
-      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog">ceny prądu</a>.</p>
+      <p>Przed zakupem albo wymianą pompy: <a href="https://woleoze.pl/kalkulator-pompy-ciepla/?src=pompa-blog" target="_blank" rel="noopener">kalkulator pompy ciepła</a> (moc i koszt dla Twojego domu) i <a href="https://woleoze.pl/czyste-powietrze/?src=pompa-blog" target="_blank" rel="noopener">dotacja Czyste Powietrze</a>. Szukasz serwisu albo instalatora: <a href="https://woleoze.pl/firmy/pompy-ciepla/?src=pompa-blog" target="_blank" rel="noopener">katalog firm od pomp ciepła</a>. Ile kosztuje prąd dziś i jutro: <a href="https://woleoze.pl/ceny-pradu/?src=pompa-blog" target="_blank" rel="noopener">ceny prądu</a>.</p>
     </div>
 
     <h2>Źródła</h2>
-    <ul class="zrodla"><li><a href="https://www.sinclair.pl/static/uploaded_files/media-06-2023/120f.pdf">Instrukcja sterownika Sinclair SWC-120F (PL)</a></li><li><a href="https://taphome.com/compatibility/devices/sinclair-ontario/manufacturer/modbus-protocol-v15.pdf">Dokument Modbus V15 (Sinclair Ontario, TapHome)</a></li><li><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Lista zgodności Pompa w HA</a> (stan 12.11.2026)</li></ul>
+    <ul class="zrodla"><li><a href="https://www.sinclair.pl/static/uploaded_files/media-06-2023/120f.pdf" target="_blank" rel="noopener">Instrukcja sterownika Sinclair SWC-120F (PL)</a></li><li><a href="https://taphome.com/compatibility/devices/sinclair-ontario/manufacturer/modbus-protocol-v15.pdf" target="_blank" rel="noopener">Dokument Modbus V15 (Sinclair Ontario, TapHome)</a></li><li><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md" target="_blank" rel="noopener">Lista zgodności Pompa w HA</a> (stan 12.11.2026)</li></ul>
 
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Moja pompa nie pasuje. Co zamiast?</a></li><li><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal w Home Assistant</a></li><li><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza pompy ciepła</a></li></ul></aside>
@@ -132,15 +132,15 @@
 <!--stopka-->
 <footer><div class="w">
   <div class="st4">
-    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
-    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
-    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha" target="_blank" rel="noopener">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md" target="_blank" rel="noopener">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka" target="_blank" rel="noopener">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/" target="_blank" rel="noopener">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/" target="_blank" rel="noopener">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/" target="_blank" rel="noopener">Kalkulator pompy ciepła</a></div>
     <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
   </div>
   <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
 </div></footer>
-<script type="module" src="/nowa/menu.js?v=20270102"></script>
-<script src="/docs/czat.js?v=20261227" defer></script>
+<script type="module" src="/nowa/menu.js?v=20270102b"></script>
+<script src="/docs/czat.js?v=20270102" defer></script>
 <!--/stopka-->
 </body>
 </html>

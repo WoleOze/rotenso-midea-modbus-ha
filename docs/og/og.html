@@ -1,175 +1,104 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Miniatury do udostępnień – Pompa w HA</title>
-<!-- Generator miniatur og:image 1200×630 dla podstron pompa.woleoze.pl. Użycie: bash docs/og/zrob.sh (Chrome bez okna). Podgląd: og.html?s=instrukcja -->
+<!-- Generator miniatur og:image 1200×630 (wygląd z 2.01.2027). Użycie: bash docs/og/zrob.sh → docs/og27/. Podgląd: og.html?s=instrukcja&t=pompa -->
 <style>
-@font-face{font-family:Inter;font-weight:400;src:url(../../film/fonty/Inter-Regular.ttf)}
-@font-face{font-family:Inter;font-weight:500;src:url(../../film/fonty/Inter-Medium.ttf)}
-@font-face{font-family:Inter;font-weight:800;src:url(../../film/fonty/Inter-Bold.ttf)}
-@font-face{font-family:Plex;font-weight:500;src:url(../../film/fonty/IBMPlexMono-Medium.ttf)}
+@font-face{font-family:Jakarta;font-weight:200 800;src:url(../../nowa/jakarta.woff2)}
 *{box-sizing:border-box;margin:0}
-html,body{width:1200px;height:630px;overflow:hidden;background:#070d1a}
-body{font-family:Inter,system-ui,sans-serif;color:#eef3ff;position:relative}
-.tlo{position:absolute;inset:0;background:
-  radial-gradient(700px 420px at 8% 0%,rgba(40,140,255,.20),transparent 70%),
-  radial-gradient(600px 400px at 100% 100%,rgba(63,224,138,.12),transparent 70%),
-  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,
-  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,#070d1a}
-.lewa{position:absolute;left:64px;top:54px;width:560px;bottom:44px;display:flex;flex-direction:column}
-.znak{font-weight:800;font-size:22px;letter-spacing:.14em}.znak i{font-style:normal;color:#3cc8ff}
-.etyk{margin-top:34px;font:500 15px/1 Plex,monospace;letter-spacing:.16em;text-transform:uppercase;color:#3cc8ff}
-h1{margin-top:14px;font-weight:800;font-size:60px;line-height:1.04;letter-spacing:-.025em}
-h1 em{font-style:normal;background:linear-gradient(90deg,#3cc8ff,#3fe08a 55%,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pod{margin-top:20px;font-size:23px;line-height:1.42;color:#aab6d3}
-.pigu{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
-.pig{padding:13px 22px;border-radius:999px;font-weight:800;font-size:20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
-.pig.g{background:linear-gradient(90deg,#3fe08a,#3cc8ff);color:#06101f;border:0}
-.stopka{margin-top:22px;font-size:18px;color:#8794b3}.stopka b{color:#eef3ff;font-weight:800}
-.prawa{position:absolute;left:662px;top:64px;width:490px;height:502px;border-radius:18px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(60,200,255,.05);background:#0d1628}
-.pasek{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#111c33;border-bottom:1px solid rgba(255,255,255,.08)}
-.pasek i{width:11px;height:11px;border-radius:50%;background:#2b3a5c}.pasek span{margin-left:10px;font:500 13px Plex,monospace;color:#8794b3}
-#wnetrze{height:calc(100% - 34px)}
-.prawa img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
-.prawa.biala img{object-fit:contain;background:#fff;padding:14px}
-.karta{padding:24px 24px;font-size:20px;line-height:1.45}
-.kod{font:500 16.5px/1.62 Plex,monospace;color:#c9d4ee;padding:24px 26px;white-space:pre}
-.kod .k{color:#6f7fa3}.kod .s{color:#3fe08a}.kod .n{color:#3cc8ff}.kod .w{color:#f5c542}
-table{width:100%;border-collapse:collapse;font-size:18px}
-td,th{padding:11px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}
-th{font-size:12.5px;color:#8794b3;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
-td:first-child,th:first-child{text-align:left}
-tr.raz td{font-weight:800;color:#fff}
-.lista{list-style:none;padding:0}.lista li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.lista li b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(63,224,138,.15);color:#3fe08a;font-size:18px}
-.znaczek{position:absolute;right:52px;bottom:40px;padding:10px 18px;border-radius:12px;background:#f5c542;color:#1a1300;font:800 17px Inter;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+html,body{width:1200px;height:630px;overflow:hidden;background:#080f26}
+body{font-family:Jakarta,system-ui,sans-serif;color:#fff;position:relative}
+.tlo{position:absolute;inset:0;background:100% 50%/auto 100% no-repeat}
+.tlo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080f26 34%,rgba(8,15,38,.82) 52%,rgba(8,15,38,.05) 80%)}
+.glowna .tlo::after{background:linear-gradient(90deg,#080f26 20%,rgba(8,15,38,.86) 42%,transparent 62%)}
+.tr{position:absolute;left:64px;top:56px;bottom:52px;width:610px;display:flex;flex-direction:column}
+.glowna .tr{width:540px}.glowna .pod{max-width:445px}
+.logo{display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:-.03em}
+.sr{margin:auto 0}
+h1{font-weight:800;line-height:1.06;letter-spacing:-.034em;word-spacing:.05em;text-wrap:balance}
+h1 em{font-style:normal;color:#ff9a63}
+.pod{margin-top:22px;font-size:25px;line-height:1.42;color:#d5ddf2;max-width:22em}
+.adr{font-weight:800;font-size:24px;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}.adr::before{content:"";width:34px;height:6px;border-radius:3px;background:#ff7a3d}
 </style></head>
-<body><div class="tlo"></div>
-<div class="lewa">
-  <div class="znak">POMPA<i>·</i>HA</div>
-  <div class="etyk" id="etyk"></div>
-  <h1 id="h1"></h1>
-  <p class="pod" id="pod"></p>
-  <div class="pigu" id="pigu"></div>
-  <div class="stopka" id="stopka"></div>
+<body><div class="tlo" id="tlo"></div>
+<div class="tr">
+  <div class="logo"><svg viewBox="0 0 32 32" width="44" height="44"><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</div>
+  <div class="sr"><h1 id="h1"></h1><p class="pod" id="pod"></p></div>
+  <div class="adr">pompa.woleoze.pl</div>
 </div>
-<div class="prawa" id="prawa"><div class="pasek"><i></i><i></i><i></i><span id="adres"></span></div><div id="wnetrze"></div></div>
-<div class="znaczek" id="znaczek" hidden></div>
 <script>
-const KOD = `<span class="k"># program modułu · wariant midea · 1.2</span>
-<span class="k"># licencja: GNU GPL v3</span>
-<span class="n">esphome</span>:
-  name: pompa-modbus
-  project:
-    name: <span class="s">"woleoze.pompa-midea"</span>
-    version: <span class="s">"1.2"</span>
-<span class="n">update</span>:
-  - platform: http_request
-    name: <span class="s">"Program modułu"</span>
-<span class="n">modbus_controller</span>:
-  - address: <span class="w">1</span>   <span class="k"># menu 17.2</span>
-    update_interval: <span class="w">10s</span>`;
 const S = {
-  blog: { etyk: 'Poradnik', h1: 'Pompa ciepła: <em>nastawy bez zgadywania</em>', pod: 'Krzywa grzewcza, grzałka, CWU, taktowanie i COP. Po polsku, na liczbach.', pig: ['📚 12 artykułów', 'Kalkulator za darmo'], adres: 'pompa.woleoze.pl/blog', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-krzywa-grzewcza-pompy-ciepla': { etyk: 'Poradnik', h1: "Krzywa grzewcza pompy ciepła: <em>co to jest i jak ją ustawić</em>", pod: "Krzywa grzewcza mówi pompie ciepła, jak ciepłej wody użyć przy danej pogodzie. Co oznacza nachylenie i przesunięcie i…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-pompy-ciepla', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-jak-wyznaczyc-krzywa-grzewcza': { etyk: 'Poradnik', h1: "Jak wyznaczyć krzywą grzewczą: <em>test na stałej temperaturze wody krok po kroku</em>", pod: "Krzywą grzewczą wyznaczysz sam: 2–4 dni na stałej temperaturze wody, średnia w domu i na dworze, prosty rachunek.…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/jak-wyznaczyc-krzywa-grzewcza', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-korekta-krzywej-grzewczej': { etyk: 'Poradnik', h1: "Za zimno czy za ciepło? Jak poprawić krzywą grzewczą (przesunięcie i nachylenie)", pod: "Za zimno przy każdej pogodzie? Przesuń krzywą. Tylko w mrozy? Zmień nachylenie. Jak poprawiać krzywą grzewczą po 1°C…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/korekta-krzywej-grzewczej', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-krzywa-grzewcza-podlogowka-grzejniki': { etyk: 'Poradnik', h1: "Krzywa grzewcza dla podłogówki i grzejników: <em>czym się różnią</em>", pod: "Podłogówka potrzebuje chłodniejszej wody i łagodniejszej krzywej niż grzejniki. Wykładnik, bezwładność i układy…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-podlogowka-grzejniki', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-galmet-prima-home-assistant': { etyk: 'Poradnik', h1: "Galmet Prima <em>w Home Assistant</em>", pod: "Prima GT to Midea M-Thermal: dwie żyły do H1/H2 i wszystkie odczyty w HA. Airmax3 nie pasuje.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/galmet-prima-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-kaisai-arctic-home-assistant': { etyk: 'Poradnik', h1: "Kaisai Arctic <em>w Home Assistant</em>", pod: "Arctic z czarno-białym panelem pasuje, KHX nie. Dwie żyły do H1/H2 i odczyty w HA, bez chmury.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/kaisai-arctic-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-rotenso-aquami-home-assistant': { etyk: 'Poradnik', h1: "Rotenso Aquami <em>w Home Assistant</em>", pod: "Ponad 100 odczytów, COP, koszty i nastawy z telefonu. Sprawdzone na żywo na AQM120X3.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/rotenso-aquami-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-de-dietrich-modena-home-assistant': { etyk: 'Poradnik', h1: "De Dietrich Modena <em>w Home Assistant</em>", pod: "Modena Mono 2 ma menu 17.2 jak Midea M-Thermal: dwie żyły do H1/H2 i odczyty w HA.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/de-dietrich-modena-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-york-ykf-home-assistant': { etyk: 'Poradnik', h1: "York YKF <em>w Home Assistant</em>", pod: "Sterownik YKF-KJRH-120F to Midea z logo York: dwie żyły do H1/H2 i odczyty w HA.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/york-ykf-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-immergas-magis-m-home-assistant': { etyk: 'Poradnik', h1: "Immergas Magis M <em>w Home Assistant</em>", pod: "Magis M to rodzina Midea M-Thermal: dwie żyły do H1/H2 i odczyty w HA, bez chmury.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/immergas-magis-m-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-midea-m-thermal-home-assistant': { etyk: 'Poradnik', h1: "Midea M-Thermal <em>w Home Assistant</em>", pod: "Ponad 100 odczytów przez Modbus ze sterownika, bez chmury. Czarno-biały panel działa, kolorowy w testach.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/midea-m-thermal-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-mitsui-vivax-kosner-home-assistant': { etyk: 'Poradnik', h1: "Mitsui, Vivax, Kosner <em>w Home Assistant</em>", pod: "Wiele marek, jedna płyta Midea. Test w minutę: sterownik H1/H2 i menu 17.2.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/mitsui-vivax-kosner-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-pompa-ciepla-nie-pasuje-home-assistant': { etyk: 'Poradnik', h1: "Pompa <em>nie pasuje?</em>", pod: "Airmi, KHX, Thermatec, Airmax3: dlaczego moduł nie zadziała i jakie masz inne drogi do Home Assistant.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/pompa-ciepla-nie-pasuje-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-panasonic-aquarea-home-assistant': { etyk: 'Poradnik', h1: "Panasonic Aquarea <em>w Home Assistant</em>", pod: "HeishaMon lokalnie, bez chmury. Nasze karty Pro dokładają koszty w zł, COP i raport (w testach).", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/panasonic-aquarea-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-nibe-seria-s-home-assistant': { etyk: 'Poradnik', h1: "NIBE seria S <em>w Home Assistant</em>", pod: "Modbus TCP wbudowany w sterownik, bez chmury i bez modułu. Karty Pro: koszty w zł i COP (w testach).", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/nibe-seria-s-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-mitsubishi-ecodan-home-assistant': { etyk: 'Poradnik', h1: "Mitsubishi Ecodan <em>w Home Assistant</em>", pod: "Lokalnie przez CN105 albo przez MELCloud. Karty Pro dokładają koszty w zł i COP (w testach).", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/mitsubishi-ecodan-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-vaillant-arotherm-home-assistant': { etyk: 'Poradnik', h1: "Vaillant aroTHERM <em>w Home Assistant</em>", pod: "Lokalnie przez eBUS i ebusd albo przez myVAILLANT. Karty Pro: koszty w zł i COP (w testach).", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/vaillant-arotherm-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-daikin-altherma-home-assistant': { etyk: 'Poradnik', h1: "Daikin Altherma <em>w Home Assistant</em>", pod: "Oficjalny Modbus TCP, bez chmury i bez modułu. Karty Pro: koszty w zł i COP (w testach).", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/daikin-altherma-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-ferroli-omnia-home-assistant': { etyk: 'Poradnik', h1: "Ferroli Omnia <em>w Home Assistant</em>", pod: "Płyta Midea, menu 17.2 i Modbus ze sterownika. Powinno działać, szukamy pierwszego testera.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/ferroli-omnia-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-clivet-edge-home-assistant': { etyk: 'Poradnik', h1: "Clivet EDGE <em>w Home Assistant</em>", pod: "Grupa Midea, zaciski H1/H2 i menu 17.2. Powinno działać, szukamy pierwszego testera.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/clivet-edge-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-airwell-wellea-home-assistant': { etyk: 'Poradnik', h1: "Airwell Wellea <em>w Home Assistant</em>", pod: "Płyta Midea, zaciski H1/H2. Powinno działać, szukamy pierwszego testera w Polsce.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/airwell-wellea-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-baxi-inventor-home-assistant': { etyk: 'Poradnik', h1: "Baxi HP40 i Inventor <em>w Home Assistant</em>", pod: "Płyta Midea w starszej wersji: adres Modbus z przełącznika S3. Napisz przed zakupem.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/baxi-inventor-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-sinclair-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Sinclair <em>w Home Assistant</em>", pod: "SWC-120F to Midea (powinno działać), Ontario to Gree (w planie). Jak rozpoznać swoją.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/sinclair-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-gree-versati-home-assistant': { etyk: 'Poradnik', h1: "Gree Versati <em>w Home Assistant</em>", pod: "Port Modbus w panelu ściennym, bez otwierania pompy. W planie, szukamy testera.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/gree-versati-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-haier-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Haier <em>w Home Assistant</em>", pod: "Trzy generacje, trzy różne gniazda. Jak rozpoznać swoją i czego się spodziewać.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/haier-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-lg-therma-v-home-assistant': { etyk: 'Poradnik', h1: "LG Therma V <em>w Home Assistant</em>", pod: "Wbudowany Modbus na listwie 3rd Party. Program gotowy, szukamy pierwszego testera.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/lg-therma-v-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-krzywa-grzewcza-rotenso': { etyk: 'Poradnik', h1: "Krzywa grzewcza Rotenso", pod: "Ustawienia fabryczne i co warto zmienić", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-rotenso', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-krzywa-grzewcza-kaisai': { etyk: 'Poradnik', h1: "Krzywa grzewcza Kaisai", pod: "Oba sterowniki, fabryczne nastawy, pułapki", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-kaisai', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-krzywa-grzewcza-galmet': { etyk: 'Poradnik', h1: "Krzywa grzewcza Galmet Prima", pod: "Domyślna krzywa 4 i zalecenia Galmetu", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-galmet', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-krzywa-grzewcza-de-dietrich': { etyk: 'Poradnik', h1: "Krzywa grzewcza De Dietrich Modena", pod: "Menu, krzywa 9 i zalecane nastawy", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-de-dietrich', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-thermatec-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Thermatec w Home Assistant", pod: "PHNIX czy Solareast: co działa", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/thermatec-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-kaisai-khx-khy-home-assistant': { etyk: 'Poradnik', h1: "Kaisai KHX i KHY w HA", pod: "Płyta PHNIX, Modbus i gotowe integracje", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/kaisai-khx-khy-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-samsung-ehs-home-assistant': { etyk: 'Poradnik', h1: "Samsung EHS w Home Assistant", pod: "Czy ESP32 z RS-485 zadziała?", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/samsung-ehs-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-tcl-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "TCL w Home Assistant", pod: "Złącze CN20, Modbus i rejestry", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/tcl-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-hewalex-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Hewalex w Home Assistant", pod: "PCCO i PCWU: GECO zamiast Modbus", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/hewalex-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-kospel-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Kospel w Home Assistant", pod: "HPM2 i HPI-4: co jest, czego brak", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/kospel-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-taryfa-g12-pompa-ciepla': { etyk: 'Poradnik', h1: "Taryfa G12 a pompa ciepła", pod: "Godziny, ceny 2026 i przykład", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/taryfa-g12-pompa-ciepla', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-cop-pompy-ciepla-zima': { etyk: 'Poradnik', h1: "COP pompy ciepła zimą", pod: "Ile naprawdę przy mrozie", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/cop-pompy-ciepla-zima', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-lennox-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Lennox to Midea? <em>Pompa w Home Assistant</em>", pod: "LV-HPS10-I5T: te same dane co split Midea M-Thermal. Jak rozpoznać Mideę pod inną marką.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/lennox-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-beretta-hydro-unit-m-home-assistant': { etyk: 'Poradnik', h1: "Beretta Hydro Unit M <em>w Home Assistant</em>", pod: "Konstrukcja Midea, Modbus na zaciskach H1/H2 sterownika. Dwie żyły, bez otwierania pompy.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/beretta-hydro-unit-m-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-netsu-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Pompa ciepła Netsu <em>w Home Assistant</em>", pod: "Netsu (Klima-Therm) produkuje Midea. Sterownik z zaciskami H1/H2, dwie żyły i wszystkie odczyty w HA, bez chmury.", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/netsu-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-krzywa-grzewcza-midea-rotenso': { etyk: 'Poradnik', h1: "Krzywa grzewcza w pompie Midea i Rotenso: <em>krzywe 1–8, krzywa 9 i tryb EKO</em>", pod: "Gdzie w sterowniku Midea i Rotenso włączyć krzywą grzewczą, czym różnią się krzywe 1–8 od krzywej 9 (T1SetH1, T4H1…)…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-midea-rotenso', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-temperatura-zasilania-a-cop': { etyk: 'Poradnik', h1: "Temperatura zasilania a COP: <em>ile kosztuje każdy stopień wody</em>", pod: "Ile prądu kosztuje każdy stopień wody w pompie ciepła? Liczby z karty katalogowej (A7/W35 i A7/W55), granica Carnota…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/temperatura-zasilania-a-cop', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-grzalka-w-pompie-ciepla': { etyk: 'Poradnik', h1: "Grzałka w pompie ciepła: <em>kiedy się włącza i jak nie przepłacać</em>", pod: "Kiedy w pompie ciepła włącza się grzałka CO i grzałka CWU? Parametry T4_IBH_ON i T4_TBH_ON w Midea i Rotenso,…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/grzalka-w-pompie-ciepla', img: 'src/film-ha.jpg', pos: 'left top' },
-  'blog-taktowanie-pompy-ciepla': { etyk: 'Poradnik', h1: "Taktowanie pompy ciepła: <em>skąd się bierze i jak je ograniczyć</em>", pod: "Pompa ciepła często się włącza i wyłącza? Przyczyny taktowania: za duża moc, za wysoka krzywa, mało wody, wąska…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/taktowanie-pompy-ciepla', img: 'src/film-ha.jpg', pos: 'left top' },
-  'blog-projektowa-temperatura-zewnetrzna': { etyk: 'Poradnik', h1: "Projektowa temperatura zewnętrzna w Polsce: <em>strefy klimatyczne i co z nich wynika dla pompy ciepła</em>", pod: "Strefy klimatyczne w Polsce: −16, −18, −20, −22 i −24°C. Ile godzin w roku jest tak zimno, co to punkt biwalentny i…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/projektowa-temperatura-zewnetrzna', img: 'src/krzywa-wynik.png', pos: 'left top' },
-  'blog-cwu-pompa-ciepla-nastawy': { etyk: 'Poradnik', h1: "Ciepła woda z pompy ciepła: <em>jaka temperatura, harmonogram i legionella</em>", pod: "Jaką temperaturę ciepłej wody ustawić w pompie ciepła, jak często robić dezynfekcję przeciw legionelli i jak grzać…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/cwu-pompa-ciepla-nastawy', img: 'src/film-ha.jpg', pos: 'left top' },
-  'blog-glowice-termostatyczne-a-pompa-ciepla': { etyk: 'Poradnik', h1: "Głowice termostatyczne a pompa ciepła: <em>odkręcać czy nie</em>", pod: "Odkręcać głowice przy pompie ciepła czy nie? Regulacja pogodowa a głowice, pomieszczenie referencyjne, równoważenie i…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/glowice-termostatyczne-a-pompa-ciepla', img: 'src/film-ha.jpg', pos: 'left top' },
-  'blog-odszranianie-pompy-ciepla': { etyk: 'Poradnik', h1: "Odszranianie pompy ciepła: <em>co jest normalne, a co nie</em>", pod: "Szron, para i woda pod jednostką zewnętrzną: kiedy odszranianie pompy ciepła jest normalne, jak często i jak długo…", pig: ['📚 Poradnik', 'pompa.woleoze.pl'], adres: 'pompa.woleoze.pl/blog/odszranianie-pompy-ciepla', img: 'src/film-ha.jpg', pos: 'left top' },
+  glowna: { h1: 'Twoja pompa grzeje. <em>Wiesz, za ile?</em>', pod: 'Prąd, COP, koszty i&nbsp;nastawy w&nbsp;Home Assistant. Start za darmo, zestaw od 499&nbsp;zł.', t: 'dom' },
+  blog: { etyk: 'Poradnik', h1: 'Pompa ciepła: <em>nastawy bez zgadywania</em>', pod: 'Krzywa grzewcza, grzałka, CWU, taktowanie i COP. Po polsku, na liczbach.', adres: 'pompa.woleoze.pl/blog', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-krzywa-grzewcza-pompy-ciepla': { etyk: 'Poradnik', h1: "Krzywa grzewcza pompy ciepła: <em>co to jest i jak ją ustawić</em>", pod: "Krzywa grzewcza mówi pompie ciepła, jak ciepłej wody użyć przy danej pogodzie. Co oznacza nachylenie i przesunięcie i…", adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-pompy-ciepla', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-jak-wyznaczyc-krzywa-grzewcza': { etyk: 'Poradnik', h1: "Jak wyznaczyć krzywą grzewczą: <em>test na stałej temperaturze wody krok po kroku</em>", pod: "Krzywą grzewczą wyznaczysz sam: 2–4 dni na stałej temperaturze wody, średnia w domu i na dworze, prosty rachunek.…", adres: 'pompa.woleoze.pl/blog/jak-wyznaczyc-krzywa-grzewcza', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-korekta-krzywej-grzewczej': { etyk: 'Poradnik', h1: "Za zimno czy za ciepło? Jak poprawić krzywą grzewczą (przesunięcie i nachylenie)", pod: "Za zimno przy każdej pogodzie? Przesuń krzywą. Tylko w mrozy? Zmień nachylenie. Jak poprawiać krzywą grzewczą po 1°C…", adres: 'pompa.woleoze.pl/blog/korekta-krzywej-grzewczej', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-krzywa-grzewcza-podlogowka-grzejniki': { etyk: 'Poradnik', h1: "Krzywa grzewcza dla podłogówki i grzejników: <em>czym się różnią</em>", pod: "Podłogówka potrzebuje chłodniejszej wody i łagodniejszej krzywej niż grzejniki. Wykładnik, bezwładność i układy…", adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-podlogowka-grzejniki', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-galmet-prima-home-assistant': { etyk: 'Poradnik', h1: "Galmet Prima <em>w Home Assistant</em>", pod: "Prima GT to Midea M-Thermal: dwie żyły do H1/H2 i wszystkie odczyty w HA. Airmax3 nie pasuje.", adres: 'pompa.woleoze.pl/blog/galmet-prima-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-kaisai-arctic-home-assistant': { etyk: 'Poradnik', h1: "Kaisai Arctic <em>w Home Assistant</em>", pod: "Arctic z czarno-białym panelem pasuje, KHX nie. Dwie żyły do H1/H2 i odczyty w HA, bez chmury.", adres: 'pompa.woleoze.pl/blog/kaisai-arctic-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-rotenso-aquami-home-assistant': { etyk: 'Poradnik', h1: "Rotenso Aquami <em>w Home Assistant</em>", pod: "Ponad 100 odczytów, COP, koszty i nastawy z telefonu. Sprawdzone na żywo na AQM120X3.", adres: 'pompa.woleoze.pl/blog/rotenso-aquami-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-de-dietrich-modena-home-assistant': { etyk: 'Poradnik', h1: "De Dietrich Modena <em>w Home Assistant</em>", pod: "Modena Mono 2 ma menu 17.2 jak Midea M-Thermal: dwie żyły do H1/H2 i odczyty w HA.", adres: 'pompa.woleoze.pl/blog/de-dietrich-modena-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-york-ykf-home-assistant': { etyk: 'Poradnik', h1: "York YKF <em>w Home Assistant</em>", pod: "Sterownik YKF-KJRH-120F to Midea z logo York: dwie żyły do H1/H2 i odczyty w HA.", adres: 'pompa.woleoze.pl/blog/york-ykf-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-immergas-magis-m-home-assistant': { etyk: 'Poradnik', h1: "Immergas Magis M <em>w Home Assistant</em>", pod: "Magis M to rodzina Midea M-Thermal: dwie żyły do H1/H2 i odczyty w HA, bez chmury.", adres: 'pompa.woleoze.pl/blog/immergas-magis-m-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-midea-m-thermal-home-assistant': { etyk: 'Poradnik', h1: "Midea M-Thermal <em>w Home Assistant</em>", pod: "Ponad 100 odczytów przez Modbus ze sterownika, bez chmury. Czarno-biały panel działa, kolorowy w testach.", adres: 'pompa.woleoze.pl/blog/midea-m-thermal-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-mitsui-vivax-kosner-home-assistant': { etyk: 'Poradnik', h1: "Mitsui, Vivax, Kosner <em>w Home Assistant</em>", pod: "Wiele marek, jedna płyta Midea. Test w minutę: sterownik H1/H2 i menu 17.2.", adres: 'pompa.woleoze.pl/blog/mitsui-vivax-kosner-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-pompa-ciepla-nie-pasuje-home-assistant': { etyk: 'Poradnik', h1: "Pompa <em>nie pasuje?</em>", pod: "Airmi, KHX, Thermatec, Airmax3: dlaczego moduł nie zadziała i jakie masz inne drogi do Home Assistant.", adres: 'pompa.woleoze.pl/blog/pompa-ciepla-nie-pasuje-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-panasonic-aquarea-home-assistant': { etyk: 'Poradnik', h1: "Panasonic Aquarea <em>w Home Assistant</em>", pod: "HeishaMon lokalnie, bez chmury. Nasze karty Pro dokładają koszty w zł, COP i raport (w testach).", adres: 'pompa.woleoze.pl/blog/panasonic-aquarea-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-nibe-seria-s-home-assistant': { etyk: 'Poradnik', h1: "NIBE seria S <em>w Home Assistant</em>", pod: "Modbus TCP wbudowany w sterownik, bez chmury i bez modułu. Karty Pro: koszty w zł i COP (w testach).", adres: 'pompa.woleoze.pl/blog/nibe-seria-s-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-mitsubishi-ecodan-home-assistant': { etyk: 'Poradnik', h1: "Mitsubishi Ecodan <em>w Home Assistant</em>", pod: "Lokalnie przez CN105 albo przez MELCloud. Karty Pro dokładają koszty w zł i COP (w testach).", adres: 'pompa.woleoze.pl/blog/mitsubishi-ecodan-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-vaillant-arotherm-home-assistant': { etyk: 'Poradnik', h1: "Vaillant aroTHERM <em>w Home Assistant</em>", pod: "Lokalnie przez eBUS i ebusd albo przez myVAILLANT. Karty Pro: koszty w zł i COP (w testach).", adres: 'pompa.woleoze.pl/blog/vaillant-arotherm-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-daikin-altherma-home-assistant': { etyk: 'Poradnik', h1: "Daikin Altherma <em>w Home Assistant</em>", pod: "Oficjalny Modbus TCP, bez chmury i bez modułu. Karty Pro: koszty w zł i COP (w testach).", adres: 'pompa.woleoze.pl/blog/daikin-altherma-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-ferroli-omnia-home-assistant': { etyk: 'Poradnik', h1: "Ferroli Omnia <em>w Home Assistant</em>", pod: "Płyta Midea, menu 17.2 i Modbus ze sterownika. Powinno działać, szukamy pierwszego testera.", adres: 'pompa.woleoze.pl/blog/ferroli-omnia-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-clivet-edge-home-assistant': { etyk: 'Poradnik', h1: "Clivet EDGE <em>w Home Assistant</em>", pod: "Grupa Midea, zaciski H1/H2 i menu 17.2. Powinno działać, szukamy pierwszego testera.", adres: 'pompa.woleoze.pl/blog/clivet-edge-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-airwell-wellea-home-assistant': { etyk: 'Poradnik', h1: "Airwell Wellea <em>w Home Assistant</em>", pod: "Płyta Midea, zaciski H1/H2. Powinno działać, szukamy pierwszego testera w Polsce.", adres: 'pompa.woleoze.pl/blog/airwell-wellea-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-baxi-inventor-home-assistant': { etyk: 'Poradnik', h1: "Baxi HP40 i Inventor <em>w Home Assistant</em>", pod: "Płyta Midea w starszej wersji: adres Modbus z przełącznika S3. Napisz przed zakupem.", adres: 'pompa.woleoze.pl/blog/baxi-inventor-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-sinclair-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Sinclair <em>w Home Assistant</em>", pod: "SWC-120F to Midea (powinno działać), Ontario to Gree (w planie). Jak rozpoznać swoją.", adres: 'pompa.woleoze.pl/blog/sinclair-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-gree-versati-home-assistant': { etyk: 'Poradnik', h1: "Gree Versati <em>w Home Assistant</em>", pod: "Port Modbus w panelu ściennym, bez otwierania pompy. W planie, szukamy testera.", adres: 'pompa.woleoze.pl/blog/gree-versati-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-haier-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Haier <em>w Home Assistant</em>", pod: "Trzy generacje, trzy różne gniazda. Jak rozpoznać swoją i czego się spodziewać.", adres: 'pompa.woleoze.pl/blog/haier-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-lg-therma-v-home-assistant': { etyk: 'Poradnik', h1: "LG Therma V <em>w Home Assistant</em>", pod: "Wbudowany Modbus na listwie 3rd Party. Program gotowy, szukamy pierwszego testera.", adres: 'pompa.woleoze.pl/blog/lg-therma-v-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-krzywa-grzewcza-rotenso': { etyk: 'Poradnik', h1: "Krzywa grzewcza Rotenso", pod: "Ustawienia fabryczne i co warto zmienić", adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-rotenso', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-krzywa-grzewcza-kaisai': { etyk: 'Poradnik', h1: "Krzywa grzewcza Kaisai", pod: "Oba sterowniki, fabryczne nastawy, pułapki", adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-kaisai', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-krzywa-grzewcza-galmet': { etyk: 'Poradnik', h1: "Krzywa grzewcza Galmet Prima", pod: "Domyślna krzywa 4 i zalecenia Galmetu", adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-galmet', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-krzywa-grzewcza-de-dietrich': { etyk: 'Poradnik', h1: "Krzywa grzewcza De Dietrich Modena", pod: "Menu, krzywa 9 i zalecane nastawy", adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-de-dietrich', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-thermatec-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Thermatec w Home Assistant", pod: "PHNIX czy Solareast: co działa", adres: 'pompa.woleoze.pl/blog/thermatec-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-kaisai-khx-khy-home-assistant': { etyk: 'Poradnik', h1: "Kaisai KHX i KHY w HA", pod: "Płyta PHNIX, Modbus i gotowe integracje", adres: 'pompa.woleoze.pl/blog/kaisai-khx-khy-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-samsung-ehs-home-assistant': { etyk: 'Poradnik', h1: "Samsung EHS w Home Assistant", pod: "Czy ESP32 z RS-485 zadziała?", adres: 'pompa.woleoze.pl/blog/samsung-ehs-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-tcl-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "TCL w Home Assistant", pod: "Złącze CN20, Modbus i rejestry", adres: 'pompa.woleoze.pl/blog/tcl-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-hewalex-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Hewalex w Home Assistant", pod: "PCCO i PCWU: GECO zamiast Modbus", adres: 'pompa.woleoze.pl/blog/hewalex-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-kospel-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Kospel w Home Assistant", pod: "HPM2 i HPI-4: co jest, czego brak", adres: 'pompa.woleoze.pl/blog/kospel-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-taryfa-g12-pompa-ciepla': { etyk: 'Poradnik', h1: "Taryfa G12 a pompa ciepła", pod: "Godziny, ceny 2026 i przykład", adres: 'pompa.woleoze.pl/blog/taryfa-g12-pompa-ciepla', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-cop-pompy-ciepla-zima': { etyk: 'Poradnik', h1: "COP pompy ciepła zimą", pod: "Ile naprawdę przy mrozie", adres: 'pompa.woleoze.pl/blog/cop-pompy-ciepla-zima', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-lennox-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Lennox to Midea? <em>Pompa w Home Assistant</em>", pod: "LV-HPS10-I5T: te same dane co split Midea M-Thermal. Jak rozpoznać Mideę pod inną marką.", adres: 'pompa.woleoze.pl/blog/lennox-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-beretta-hydro-unit-m-home-assistant': { etyk: 'Poradnik', h1: "Beretta Hydro Unit M <em>w Home Assistant</em>", pod: "Konstrukcja Midea, Modbus na zaciskach H1/H2 sterownika. Dwie żyły, bez otwierania pompy.", adres: 'pompa.woleoze.pl/blog/beretta-hydro-unit-m-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-netsu-pompa-ciepla-home-assistant': { etyk: 'Poradnik', h1: "Pompa ciepła Netsu <em>w Home Assistant</em>", pod: "Netsu (Klima-Therm) produkuje Midea. Sterownik z zaciskami H1/H2, dwie żyły i wszystkie odczyty w HA, bez chmury.", adres: 'pompa.woleoze.pl/blog/netsu-pompa-ciepla-home-assistant', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-krzywa-grzewcza-midea-rotenso': { etyk: 'Poradnik', h1: "Krzywa grzewcza w pompie Midea i Rotenso: <em>krzywe 1–8, krzywa 9 i tryb EKO</em>", pod: "Gdzie w sterowniku Midea i Rotenso włączyć krzywą grzewczą, czym różnią się krzywe 1–8 od krzywej 9 (T1SetH1, T4H1…)…", adres: 'pompa.woleoze.pl/blog/krzywa-grzewcza-midea-rotenso', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-temperatura-zasilania-a-cop': { etyk: 'Poradnik', h1: "Temperatura zasilania a COP: <em>ile kosztuje każdy stopień wody</em>", pod: "Ile prądu kosztuje każdy stopień wody w pompie ciepła? Liczby z karty katalogowej (A7/W35 i A7/W55), granica Carnota…", adres: 'pompa.woleoze.pl/blog/temperatura-zasilania-a-cop', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-grzalka-w-pompie-ciepla': { etyk: 'Poradnik', h1: "Grzałka w pompie ciepła: <em>kiedy się włącza i jak nie przepłacać</em>", pod: "Kiedy w pompie ciepła włącza się grzałka CO i grzałka CWU? Parametry T4_IBH_ON i T4_TBH_ON w Midea i Rotenso,…", adres: 'pompa.woleoze.pl/blog/grzalka-w-pompie-ciepla', img: 'src/film-ha.jpg', pos: 'left top' },
+  'blog-taktowanie-pompy-ciepla': { etyk: 'Poradnik', h1: "Taktowanie pompy ciepła: <em>skąd się bierze i jak je ograniczyć</em>", pod: "Pompa ciepła często się włącza i wyłącza? Przyczyny taktowania: za duża moc, za wysoka krzywa, mało wody, wąska…", adres: 'pompa.woleoze.pl/blog/taktowanie-pompy-ciepla', img: 'src/film-ha.jpg', pos: 'left top' },
+  'blog-projektowa-temperatura-zewnetrzna': { etyk: 'Poradnik', h1: "Projektowa temperatura zewnętrzna w Polsce: <em>strefy klimatyczne i co z nich wynika dla pompy ciepła</em>", pod: "Strefy klimatyczne w Polsce: −16, −18, −20, −22 i −24°C. Ile godzin w roku jest tak zimno, co to punkt biwalentny i…", adres: 'pompa.woleoze.pl/blog/projektowa-temperatura-zewnetrzna', img: 'src/krzywa-wynik.png', pos: 'left top' },
+  'blog-cwu-pompa-ciepla-nastawy': { etyk: 'Poradnik', h1: "Ciepła woda z pompy ciepła: <em>jaka temperatura, harmonogram i legionella</em>", pod: "Jaką temperaturę ciepłej wody ustawić w pompie ciepła, jak często robić dezynfekcję przeciw legionelli i jak grzać…", adres: 'pompa.woleoze.pl/blog/cwu-pompa-ciepla-nastawy', img: 'src/film-ha.jpg', pos: 'left top' },
+  'blog-glowice-termostatyczne-a-pompa-ciepla': { etyk: 'Poradnik', h1: "Głowice termostatyczne a pompa ciepła: <em>odkręcać czy nie</em>", pod: "Odkręcać głowice przy pompie ciepła czy nie? Regulacja pogodowa a głowice, pomieszczenie referencyjne, równoważenie i…", adres: 'pompa.woleoze.pl/blog/glowice-termostatyczne-a-pompa-ciepla', img: 'src/film-ha.jpg', pos: 'left top' },
+  'blog-odszranianie-pompy-ciepla': { etyk: 'Poradnik', h1: "Odszranianie pompy ciepła: <em>co jest normalne, a co nie</em>", pod: "Szron, para i woda pod jednostką zewnętrzną: kiedy odszranianie pompy ciepła jest normalne, jak często i jak długo…", adres: 'pompa.woleoze.pl/blog/odszranianie-pompy-ciepla', img: 'src/film-ha.jpg', pos: 'left top' },
   krzywa: { etyk: 'Kalkulator krzywej grzewczej', h1: 'Krzywa grzewcza <em>za darmo</em>',
-    pod: 'Test na stałej temperaturze wody, wykres i&nbsp;nastawy do pompy ciepła lub kotła. Liczy się w&nbsp;przeglądarce.',
-    pig: ['📈 Bez opłat', 'Bez logowania'], adres: 'pompa.woleoze.pl/kalkulator-krzywej-grzewczej', img: 'src/krzywa-wynik.png', pos: 'left top' },
+    pod: 'Test na stałej temperaturze wody, wykres i&nbsp;nastawy do pompy ciepła lub kotła. Liczy się w&nbsp;przeglądarce.', adres: 'pompa.woleoze.pl/kalkulator-krzywej-grzewczej', img: 'src/krzywa-wynik.png', pos: 'left top' },
   sprawdz: { etyk: 'Sprawdź swoją pompę', h1: 'Czy Twoja pompa <em>pasuje?</em>',
-    pod: 'Zrób zdjęcie tabliczki znamionowej albo sterownika. Odpowiedź w&nbsp;kilkanaście sekund.',
-    pig: ['📷 Zdjęcie tabliczki', 'Wynik od razu'], adres: 'pompa.woleoze.pl/sprawdz', img: 'src/sprawdz-wynik.png', pos: 'left top' },
+    pod: 'Zrób zdjęcie tabliczki znamionowej albo sterownika. Odpowiedź w&nbsp;kilkanaście sekund.', adres: 'pompa.woleoze.pl/sprawdz', img: 'src/sprawdz-wynik.png', pos: 'left top' },
   instrukcja: { etyk: 'Instrukcja montażu', h1: 'Montaż w&nbsp;15&nbsp;minut, <em>krok po kroku</em>',
-    pod: 'Dwie żyły do sterownika ściennego, Wi-Fi albo kabel, klucz w&nbsp;Home Assistant. Bez otwierania pompy.',
-    pig: ['▶ Film 2 min', 'Schemat H1/H2'], adres: 'pompa.woleoze.pl/instrukcja', img: 'src/film-przewody.jpg', pos: '90% 50%' },
+    pod: 'Dwie żyły do sterownika ściennego, Wi-Fi albo kabel, klucz w&nbsp;Home Assistant. Bez otwierania pompy.', adres: 'pompa.woleoze.pl/instrukcja', img: 'src/film-przewody.jpg', pos: '90% 50%' },
   kreator: { etyk: 'Kreator konfiguracji', h1: 'Twoja pompa w&nbsp;HA <em>w&nbsp;kilka kliknięć</em>',
-    pod: 'Wpisz swoje encje i taryfę, a dostaniesz gotowe pakiety, pulpit i listę kroków. Encje zostają w&nbsp;przeglądarce.',
-    pig: ['Start za darmo', 'W przeglądarce'], adres: 'pompa.woleoze.pl/kreator', img: 'src/kreator-encje.jpg', pos: 'left top' },
+    pod: 'Wpisz swoje encje i taryfę, a dostaniesz gotowe pakiety, pulpit i listę kroków. Encje zostają w&nbsp;przeglądarce.', adres: 'pompa.woleoze.pl/kreator', img: 'src/kreator-encje.jpg', pos: 'left top' },
   instalator: { etyk: 'Karta dla instalatora', h1: 'Moduł Modbus: <em>jedna strona A4</em>',
-    pod: 'Zaciski H1/H2 na sterowniku ściennym, menu 17.2, Windmi i&nbsp;Heatmi, diagnostyka. Do wydruku.',
-    pig: ['PDF do wydruku', 'Kod QR do instrukcji'], adres: 'pompa.woleoze.pl/instalator', img: '../schemat-modbus-panel.png', biala: true },
+    pod: 'Zaciski H1/H2 na sterowniku ściennym, menu 17.2, Windmi i&nbsp;Heatmi, diagnostyka. Do wydruku.', adres: 'pompa.woleoze.pl/instalator', img: '../schemat-modbus-panel.png', biala: true },
   'wlasny-modul': { etyk: 'Pro na własnym module', h1: 'Własny moduł ESP32 <em>+ klucz Pro</em>',
-    pod: 'Sprzęt, wgranie przez ESPHome, dwie żyły do H1/H2 i klucz w dodatku. Krok po kroku.',
-    pig: ['149 zł', 'Najpierw Start za darmo'], adres: 'pompa.woleoze.pl/wlasny-modul', kod: true },
+    pod: 'Sprzęt, wgranie przez ESPHome, dwie żyły do H1/H2 i klucz w dodatku. Krok po kroku.', adres: 'pompa.woleoze.pl/wlasny-modul', kod: true },
   'program-modulu': { etyk: 'Program modułu', h1: 'Otwarty program: <em>GNU GPL&nbsp;v3</em>',
-    pod: 'Źródło każdej wersji, aktualizacje jednym kliknięciem w&nbsp;Home Assistant, własny program kablem USB-C.',
-    pig: ['Źródła wersji', 'Aktualizacje z HA'], adres: 'pompa.woleoze.pl/program-modulu', kod: true },
+    pod: 'Źródło każdej wersji, aktualizacje jednym kliknięciem w&nbsp;Home Assistant, własny program kablem USB-C.', adres: 'pompa.woleoze.pl/program-modulu', kod: true },
   regulamin: { etyk: 'Regulamin', h1: 'Zasady jasno: <em>co kupujesz i za ile</em>',
-    pod: 'Zestaw to sprzęt, usługa przygotowania i licencja Pro. Odstąpienie, reklamacje, pomoc mailowo.',
-    pig: ['Od 28.12.2026', 'WOLEOZE.PL Sp. z o.o.'], adres: 'pompa.woleoze.pl/regulamin', tabela: true },
+    pod: 'Zestaw to sprzęt, usługa przygotowania i licencja Pro. Odstąpienie, reklamacje, pomoc mailowo.', adres: 'pompa.woleoze.pl/regulamin', tabela: true },
   prywatnosc: { etyk: 'Polityka prywatności', h1: 'Twoje dane <em>zostają w&nbsp;domu</em>',
-    pod: 'Bez ciasteczek i analityki. Dane pompy działają lokalnie w&nbsp;Home Assistant.',
-    pig: ['RODO', 'Bez śledzenia'], adres: 'pompa.woleoze.pl/prywatnosc', lista: true },
+    pod: 'Bez ciasteczek. Dane pompy działają lokalnie w&nbsp;Home Assistant.', adres: 'pompa.woleoze.pl/prywatnosc', lista: true },
 };
-const k = new URLSearchParams(location.search).get('s') || 'instrukcja', d = S[k];
-const $ = (id) => document.getElementById(id);
-$('etyk').textContent = d.etyk; $('h1').innerHTML = d.h1; $('pod').innerHTML = d.pod;
-if (k.startsWith('blog-')) { $('h1').style.fontSize = '46px'; $('pod').style.fontSize = '21px'; }
-$('pigu').innerHTML = d.pig.map((t, i) => `<span class="pig${i === 0 ? ' g' : ''}">${t}</span>`).join('');
-$('stopka').innerHTML = '<b>pompa.woleoze.pl</b> · pompy ciepła w Home Assistant, lokalnie';
-$('adres').textContent = d.adres;
-const w = $('wnetrze');
-if (d.img) { w.innerHTML = `<img src="${d.img}" alt="" style="object-position:${d.pos || 'left top'}">`; if (d.biala) $('prawa').classList.add('biala'); }
-if (d.kod) w.innerHTML = `<div class="kod">${KOD}</div>`;
-if (d.tabela) w.innerHTML = `<div class="karta"><table>
-  <tr><th>Zestaw</th><th>Sprzęt</th><th>Usługa</th><th>Licencja</th></tr>
-  <tr><td>Wi-Fi</td><td>150 zł</td><td>200 zł</td><td>149 zł</td></tr>
-  <tr><td>Wi-Fi + LAN</td><td>200 zł</td><td>200 zł</td><td>149 zł</td></tr>
-  <tr><td>Wgranie</td><td>–</td><td>150 zł</td><td>149 zł</td></tr>
-  <tr class="raz"><td>Licencja Pro</td><td>–</td><td>–</td><td>149 zł</td></tr></table>
-  <p style="margin-top:22px;color:#aab6d3;font-size:18px">14 dni na odstąpienie od sprzętu · rękojmia 2 lata · pomoc 30 dni mailem</p></div>`;
-if (d.lista) w.innerHTML = `<div class="karta"><ul class="lista">
-  <li><b>✓</b><span>Strona bez ciasteczek i bez analityki</span></li>
-  <li><b>✓</b><span>Encje i ustawienia z kreatora nie opuszczają przeglądarki</span></li>
-  <li><b>✓</b><span>Raport do wsparcia wysyłasz sam, bez haseł</span></li>
-  <li><b>✓</b><span>Nikt nie łączy się z Twoim Home Assistant</span></li>
-  <li><b>✓</b><span>Dane zamówień tylko do umowy i faktury</span></li></ul></div>`;
-</script>
-</body></html>
+const q = new URLSearchParams(location.search), k = q.get('s') || 'instrukcja', d = S[k], $ = (id) => document.getElementById(id);
+document.body.className = k; const tw = (x) => x.replace(/(^|[\s>])([a-zA-Z]) /g, '$1$2\u00a0').replace(/ (M)(?=[\s<])/g, '\u00a0$1'); $('h1').innerHTML = tw(d.h1); $('pod').innerHTML = tw(d.pod); // bez osieroconych literek
+$('tlo').style.backgroundImage = k === 'glowna' ? 'url(src/dom.jpg)' : `url(../../nowa/tlo/${d.t || q.get('t') || 'dom'}.webp)`;
+const n = $('h1').textContent.length; $('h1').style.fontSize = (n < 34 ? 68 : n < 52 ? 58 : n < 76 ? 50 : 42) + 'px';
+</script></body></html>

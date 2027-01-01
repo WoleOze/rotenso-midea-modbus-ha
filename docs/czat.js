@@ -130,6 +130,7 @@
       " .pc-fab{gap:8px;right:12px;bottom:calc(var(--pc-dol,0px) + 12px + env(safe-area-inset-bottom))}",
       " .pc-b{height:48px;padding:0 16px 0 6px;font-size:15px}.pc-b .pc-ik{width:36px;height:36px;font-size:18px}.pc-b .pc-kr{left:32px}",
       " .pc-gora{width:44px;height:44px}",
+      " .pc-fab.pc-maly .pc-b{padding:0 6px}.pc-fab.pc-maly .pc-n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}",
       " .pc-o{left:0;right:0;bottom:0;width:100%;height:auto;max-height:88vh;max-height:88dvh;border-radius:22px 22px 0 0;border-left:0;border-right:0;border-bottom:0}",
       " .pc-l{min-height:46vh}",
       " .pc-o::before{content:'';position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(151,168,204,.35)}",
@@ -181,7 +182,7 @@
     el.fab.className = "pc-fab";
     el.fab.innerHTML =
       '<button type="button" class="pc-gora" hidden aria-label="Wróć na górę strony" title="Na górę"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>' +
-      '<button type="button" class="pc-b" aria-haspopup="dialog" aria-expanded="false" aria-controls="pc-panel"><span class="pc-ik" aria-hidden="true">💬</span><span class="pc-kr" aria-hidden="true"></span><span>Masz pytanie?</span><span class="pc-d" aria-hidden="true">Pasuje do Twojej pompy? Zapytaj, odpowiem od razu 👋</span></button>';
+      '<button type="button" class="pc-b" aria-haspopup="dialog" aria-expanded="false" aria-controls="pc-panel"><span class="pc-ik" aria-hidden="true">💬</span><span class="pc-kr" aria-hidden="true"></span><span class="pc-n">Masz pytanie?</span><span class="pc-d" aria-hidden="true">Pasuje do Twojej pompy? Zapytaj, odpowiem od razu 👋</span></button>';
     el.gora = el.fab.querySelector(".pc-gora");
     el.b = el.fab.querySelector(".pc-b");
     el.gora.tabIndex = -1;
@@ -377,7 +378,8 @@
 
   /* Strzałka: widoczna po przewinięciu o 600 px. */
   function strzalka() {
-    var w = (window.scrollY || document.documentElement.scrollTop) > 600;
+    var y = window.scrollY || document.documentElement.scrollTop, w = y > 600;
+    el.gora.parentNode.classList.toggle("pc-maly", y > 120);
     if (el.gora.hidden === !w) return;
     el.gora.hidden = !w;
     el.gora.tabIndex = w ? 0 : -1;

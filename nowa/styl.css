@@ -1,7 +1,7 @@
 /* Pompa w HA: tylko strona główna (reszta w baza.css) */
 /* opowieść */
 .opow{height:620vh;height:620svh}
-.kadr{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#16244a url(/film/dom3d-poster.jpg) 60% 50%/cover}
+.kadr{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#16244a url(tlo/start.webp) 50% 50%/cover}
 .scena,.scena canvas,.cien{position:absolute;inset:0;width:100%;height:100%}.scena{opacity:0;transition:opacity .9s}.scena.jest{opacity:1}
 .cien{pointer-events:none;background:linear-gradient(90deg,rgba(8,15,38,.93),rgba(8,15,38,.72) 30%,transparent 56%),linear-gradient(180deg,rgba(8,15,38,.8),transparent 15%),linear-gradient(0deg,var(--noc),rgba(8,15,38,.55) 9%,transparent 24%)}
 .txt{position:relative;height:100%;pointer-events:none}
@@ -64,7 +64,7 @@ ol{list-style:none;padding:0;margin:32px 0 24px;display:grid;gap:18px}ol li{colo
 
 @media(max-width:1060px){.cen{grid-template-columns:1fr 1fr}.zest{grid-column:1/-1}.liczby{grid-template-columns:1fr 1fr}.pan{gap:40px}}
 @media(max-width:800px),(max-width:1060px) and (orientation:portrait){
-  .opow{height:560vh;height:560svh}.cien{background:linear-gradient(180deg,rgba(8,15,38,.95),rgba(8,15,38,.84) 34%,transparent 58%),linear-gradient(0deg,var(--noc),transparent 20%)}
+  .opow{height:560vh;height:560svh}.kadr{background-image:url(tlo/start-pion.webp)}.cien{background:linear-gradient(180deg,rgba(8,15,38,.95),rgba(8,15,38,.84) 34%,transparent 58%),linear-gradient(0deg,var(--noc),transparent 20%)}
   .krok,.krok[data-i="0"]{left:20px;right:20px;width:auto;top:84px;transform:translateY(24px)}.krok.on{transform:none}.krok p{font-size:17px;margin-top:14px}.krok .maly2{margin-top:12px;font-size:15.5px}.krok .btns{margin-top:18px}.zastrz{bottom:14px;font-size:12.5px;line-height:1.35}.zastrz span{display:block;max-width:125px}.krok .btns .b{flex:1 1 0;padding-inline:8px;min-height:52px;font-size:16px}
   .krok p{max-width:34em}
 }
