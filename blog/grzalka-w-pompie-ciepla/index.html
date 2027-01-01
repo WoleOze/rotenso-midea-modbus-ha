@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/grzalka-w-pompie-ciepla/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Grzałka w pompie ciepła: kiedy się włącza i jak ją ustawić – Pompa w HA</title>
 <meta name="description" content="Kiedy w pompie ciepła włącza się grzałka CO i grzałka CWU? Parametry T4_IBH_ON i T4_TBH_ON w Midea i Rotenso, dezynfekcja, odszranianie i COP równy 1.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Grzałka w pompie ciepła: kiedy się włącza i jak ją ustawić","description":"Kiedy w pompie ciepła włącza się grzałka CO i grzałka CWU? Parametry T4_IBH_ON i T4_TBH_ON w Midea i Rotenso, dezynfekcja, odszranianie i COP równy 1.","datePublished":"2026-11-15","dateModified":"2026-11-15","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/grzalka-w-pompie-ciepla/","image":"https://pompa.woleoze.pl/docs/og/blog-grzalka-w-pompie-ciepla.jpg"}
 </script>
@@ -26,17 +29,74 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Grzałka w pompie ciepła: kiedy się włącza i jak nie przepłacać</h1>
-    <p class="meta">15 listopada 2026 · 7 min czytania</p>
-    <p class="lead">Grzałka w pompie ciepła włącza się, gdy sama sprężarka nie nadąża albo nie może pracować: przy dużym mrozie, przy dogrzewaniu ciepłej wody do dezynfekcji, a czasem przy odszranianiu. Grzeje prądem bezpośrednio, więc z 1 kWh prądu daje 1 kWh ciepła (COP równy 1). W pompach Midea i Rotenso o tym, kiedy wolno jej ruszyć, decydują głównie parametry z menu 7, przede wszystkim T4_IBH_ON.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa" data-t="kotlownia"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Grzałka w pompie ciepła: kiedy się włącza i jak nie przepłacać</h1>
+  <p class="meta">15 listopada 2026 · 7 min czytania</p>
+  <p class="lead">Grzałka w pompie ciepła włącza się, gdy sama sprężarka nie nadąża albo nie może pracować: przy dużym mrozie, przy dogrzewaniu ciepłej wody do dezynfekcji, a czasem przy odszranianiu. Grzeje prądem bezpośrednio, więc z 1 kWh prądu daje 1 kWh ciepła (COP równy 1). W pompach Midea i Rotenso o tym, kiedy wolno jej ruszyć, decydują głównie parametry z menu 7, przede wszystkim T4_IBH_ON.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#dwie-grzalki-zapasowa-co-i-grzalka-zasobnika-cwu">Dwie grzałki: zapasowa CO i grzałka zasobnika CWU</a></li><li><a href="#cop-grzalki-to-1-dlaczego-to-drogie-cieplo">COP grzałki to 1: dlaczego to drogie ciepło</a></li><li><a href="#kiedy-wlacza-sie-grzalka-co-w-midea-i-rotenso-me">Kiedy włącza się grzałka CO w Midea i Rotenso: menu 7</a></li><li><a href="#grzalka-zasobnika-cwu-tbh-kiedy-rusza">Grzałka zasobnika CWU (TBH): kiedy rusza</a></li><li><a href="#dezynfekcja-termiczna-cwu-tu-grzalka-i-tak-sie-w">Dezynfekcja termiczna CWU: tu grzałka i tak się włączy</a></li><li><a href="#grzalka-a-odszranianie">Grzałka a odszranianie</a></li><li><a href="#jak-nie-przeplacac-za-prace-grzalki">Jak nie przepłacać za pracę grzałki</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul><li>Są dwie grzałki: zapasowa w obiegu CO (centralnego ogrzewania), w Midea i Rotenso oznaczona IBH, oraz grzałka w zasobniku CWU (ciepłej wody użytkowej), oznaczona TBH.</li><li>Grzałka CO rusza, gdy na dworze jest zimniej niż T4_IBH_ON (fabrycznie −5°C), woda jest za chłodna o dT1_IBH_ON (5°C), a sprężarka pracuje już t_IBH_DELAY (30 minut).</li><li>Dezynfekcja zasobnika celuje fabrycznie w 65°C, a według karty pompa grzeje ciepłą wodę do 60°C. Ostatnie stopnie dogrzewa grzałka.</li><li>Najtańsza grzałka to ta, która nie musi się włączać: niższa krzywa, rozsądne progi i podgląd, kiedy naprawdę pracuje.</li></ul></div>
 
-    <h2>Dwie grzałki: zapasowa CO i grzałka zasobnika CWU</h2>
+    <h2 id="dwie-grzalki-zapasowa-co-i-grzalka-zasobnika-cwu">Dwie grzałki: zapasowa CO i grzałka zasobnika CWU</h2>
     <p>W instrukcjach pomp Midea i Rotenso spotkasz trzy skróty:</p>
     <ul>
       <li><b>IBH</b> (wewnętrzna grzałka dodatkowa) siedzi w module hydraulicznym, w rurze obiegu grzewczego, i dogrzewa wodę do grzejników albo podłogówki. W pompie Rotenso Aquami AQM80X1 to według karty jeden stopień o mocy 3 kW. W modelach trójfazowych instalator wybiera 3, 6 albo 9 kW przełącznikami DIP.</li>
@@ -44,7 +104,7 @@
       <li><b>AHS</b> (dodatkowe źródło ciepła) to np. kocioł gazowy sterowany przez pompę. Ma osobne parametry, ustawiane podobnie jak IBH.</li>
     </ul>
 
-    <h2>COP grzałki to 1: dlaczego to drogie ciepło</h2>
+    <h2 id="cop-grzalki-to-1-dlaczego-to-drogie-cieplo">COP grzałki to 1: dlaczego to drogie ciepło</h2>
     <p>Grzałka oporowa zamienia prąd w ciepło jeden do jednego. Grzałka 3 kW pracująca godzinę zużyje 3 kWh prądu i da 3 kWh ciepła.</p>
     <p>Sprężarka przenosi ciepło z powietrza, więc z tej samej kWh prądu daje go więcej. Porównanie dla 10 kWh ciepła, według karty katalogowej pompy AQM80X1 (na dworze +7°C):</p>
     <div class="tabwrap"><table>
@@ -55,7 +115,7 @@
     </table></div>
     <p>W mróz COP sprężarki spada, bo rośnie różnica temperatur między powietrzem a wodą. Przewaga nad grzałką maleje, ale dopóki sprężarka może pracować, zwykle grzeje taniej.</p>
 
-    <h2>Kiedy włącza się grzałka CO w Midea i Rotenso: menu 7</h2>
+    <h2 id="kiedy-wlacza-sie-grzalka-co-w-midea-i-rotenso-me">Kiedy włącza się grzałka CO w Midea i Rotenso: menu 7</h2>
     <p>Progi grzałki IBH ustawia się w menu serwisowym, w grupie 7 (inne źródło ciepła). Wartości fabryczne i zakresy według instrukcji pompy Rotenso Aquami:</p>
     <div class="tabwrap"><table>
       <tr><th>Parametr</th><th>Co robi</th><th>Fabrycznie</th><th>Zakres</th></tr>
@@ -68,7 +128,7 @@
     <p>Są wyjątki, np. awaria jednostki zewnętrznej albo praca poza zakresem sprężarki. Warto też zajrzeć do parametru 3.4 T4HMIN: instrukcja opisuje go jako minimalną temperaturę zewnętrzną dla trybu grzania (fabrycznie −15°C). Według karty AQM80X1 pompa grzeje do −25°C, więc próg ustawiony wyżej może oddawać grzałce pracę, którą mogłaby wykonać sprężarka.</p>
     <p>Wartości fabryczne pochodzą z instrukcji pompy Rotenso Aquami. W innych modelach i wersjach oprogramowania mogą się różnić, więc sprawdź je w swoim sterowniku.</p>
 
-    <h2>Grzałka zasobnika CWU (TBH): kiedy rusza</h2>
+    <h2 id="grzalka-zasobnika-cwu-tbh-kiedy-rusza">Grzałka zasobnika CWU (TBH): kiedy rusza</h2>
     <p>Dla ciepłej wody są osobne progi, w grupie 1 menu serwisowego (tryb CWU):</p>
     <div class="tabwrap"><table>
       <tr><th>Parametr</th><th>Co robi</th><th>Fabrycznie</th><th>Zakres</th></tr>
@@ -80,7 +140,7 @@
     <p>Przy wyjątkowo niskiej temperaturze na dworze instrukcja przewiduje, że ciepłą wodę grzeje już tylko grzałka zasobnika. Karta AQM80X1 podaje dla CWU zakres pracy sprężarki do −25°C, więc fabryczne −10°C zostawia sprężarce mniej pracy, niż mogłaby wykonać. Zmianę omów z instalatorem.</p>
     <p>Więcej o temperaturach i harmonogramie ciepłej wody piszemy w poradniku o <a href="/blog/cwu-pompa-ciepla-nastawy/">nastawach CWU</a>.</p>
 
-    <h2>Dezynfekcja termiczna CWU: tu grzałka i tak się włączy</h2>
+    <h2 id="dezynfekcja-termiczna-cwu-tu-grzalka-i-tak-sie-w">Dezynfekcja termiczna CWU: tu grzałka i tak się włączy</h2>
     <p>Bakterie Legionella według WHO żyją i namnażają się w wodzie o temperaturze 20–50°C. Dlatego sterownik ma funkcję DEZYNFEKCJA, która co jakiś czas wymusza mocne podgrzanie zasobnika.</p>
     <ul>
       <li><b>T5S_DI</b>: temperatura dezynfekcji, fabrycznie 65°C, zakres 60–70°C.</li>
@@ -91,11 +151,11 @@
     <p>Karta AQM80X1 podaje dla zasobnika CWU zakres 30–60°C. Do 65°C sprężarka nie dojdzie, więc ostatnie stopnie dogrzewa grzałka.</p>
     <p>Dezynfekcji nie wyłączaj bez zastanowienia: to zabezpieczenie zdrowotne. Jeśli masz taryfę dwustrefową, ustaw jej start na godziny tańszego prądu.</p>
 
-    <h2>Grzałka a odszranianie</h2>
+    <h2 id="grzalka-a-odszranianie">Grzałka a odszranianie</h2>
     <p>Podczas odszraniania pompa zwykle odwraca obieg i ogrzewa wymiennik na zewnątrz ciepłem pobranym z wody w instalacji, więc woda na chwilę się wychładza. Szczegóły opisujemy w tekście o <a href="/blog/odszranianie-pompy-ciepla/">odszranianiu pompy ciepła</a>.</p>
     <p>Instrukcja pompy Rotenso przy błędach podczas odszraniania każe sprawdzić zasilanie i bezpieczniki grzałki dodatkowej. Wynika z tego, że w tych pompach grzałka może brać udział w ochronie wody w czasie odszraniania.</p>
 
-    <h2>Jak nie przepłacać za pracę grzałki</h2>
+    <h2 id="jak-nie-przeplacac-za-prace-grzalki">Jak nie przepłacać za pracę grzałki</h2>
     <ol>
       <li><b>Sprawdź, kiedy grzałka naprawdę pracuje.</b> Pojedyncze godziny w największe mrozy i cotygodniowa dezynfekcja to norma. Codzienna praca przy plusowej temperaturze to sygnał, że coś jest źle ustawione.</li>
       <li><b>Nie podnoś krzywej bez potrzeby.</b> Za wysoka temperatura zadana wody, której sprężarka nie dogania, spełnia warunek dT1_IBH_ON i zaprasza grzałkę do pracy.</li>
@@ -107,7 +167,7 @@
 
     <div class="ramka"><b>Zobacz, kiedy pracuje Twoja grzałka.</b> Moduł Pompa w HA pokazuje w Home Assistant pracę grzałki CO i grzałki zasobnika, odszranianie, częstotliwość sprężarki oraz nastawy T4_IBH_ON i T4_TBH_ON z pomp Midea i Rotenso. <a href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>.</div>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Kiedy włącza się grzałka w pompie ciepła Midea albo Rotenso?</h3><p>W trybie grzania grzałka CO (IBH) może ruszyć, gdy temperatura na dworze spadnie poniżej T4_IBH_ON (fabrycznie −5°C), woda jest chłodniejsza od zadanej o dT1_IBH_ON (fabrycznie 5°C), a sprężarka pracuje już t_IBH_DELAY (fabrycznie 30 minut). Wartości fabryczne pochodzą z instrukcji pompy Rotenso Aquami i mogą się różnić między modelami.</p>
     <h3>Ile prądu zużywa grzałka w pompie ciepła?</h3><p>Tyle, ile wynosi jej moc, przez cały czas pracy: grzałka 3 kW w ciągu godziny zużyje 3 kWh prądu i da 3 kWh ciepła. Ma COP równy 1. Sprężarka pompy AQM80X1 przy +7°C na dworze daje według karty od 3,18 do 5,15 kWh ciepła z 1 kWh prądu.</p>
     <h3>Czy można wyłączyć grzałkę w pompie ciepła?</h3><p>Można, ale wtedy przy dużym mrozie pompa może nie nadążyć z ogrzewaniem, a zasobnik nie dojdzie do temperatury dezynfekcji. Lepiej ustawić progi T4_IBH_ON i t_IBH_DELAY tak, żeby grzałka pracowała tylko wtedy, gdy jest naprawdę potrzebna.</p>
@@ -125,18 +185,31 @@
       <li><a href="https://www.who.int/news-room/fact-sheets/detail/legionellosis" rel="noopener" target="_blank">Legionellosis, WHO (ang.)</a>: zakres temperatur, w których rozwija się Legionella.</li>
       <li><a href="https://en.wikipedia.org/wiki/Coefficient_of_performance" rel="noopener" target="_blank">Coefficient of performance, Wikipedia (ang.)</a>: zamiana pracy na ciepło ma COP najwyżej 1; COP pompy rośnie, gdy maleje różnica temperatur.</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda z pompy ciepła: jaka temperatura, harmonogram i legionella</a></li><li><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie pompy ciepła: co jest normalne, a co nie</a></li><li><a href="/blog/projektowa-temperatura-zewnetrzna/">Projektowa temperatura zewnętrzna w Polsce: strefy klimatyczne</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/krzywa-grzewcza-podlogowka-grzejniki/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Krzywa grzewcza dla podłogówki i grzejników: różnice – Pompa w HA</title>
 <meta name="description" content="Podłogówka potrzebuje chłodniejszej wody i łagodniejszej krzywej niż grzejniki. Wykładnik, bezwładność i układy mieszane z buforem lub zaworem.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Krzywa grzewcza dla podłogówki i grzejników: różnice","description":"Podłogówka potrzebuje chłodniejszej wody i łagodniejszej krzywej niż grzejniki. Wykładnik, bezwładność i układy mieszane z buforem lub zaworem.","datePublished":"2026-11-15","dateModified":"2026-11-15","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/krzywa-grzewcza-podlogowka-grzejniki/","image":"https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-podlogowka-grzejniki.jpg"}
 </script>
@@ -28,22 +31,79 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Krzywa grzewcza dla podłogówki i grzejników: czym się różnią</h1>
-    <p class="meta">15 listopada 2026 · 7 min czytania</p>
-    <p class="lead">Podłogówka potrzebuje dużo chłodniejszej wody i łagodniejszej krzywej grzewczej niż grzejniki, bo oddaje ciepło całą powierzchnią podłogi. Jej krzywa jest prawie prostą, krzywa grzejników wyraźniej wygiętym łukiem, a podłoga w wylewce reaguje na zmiany z opóźnieniem wielu godzin.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Krzywa grzewcza dla podłogówki i grzejników: czym się różnią</h1>
+  <p class="meta">15 listopada 2026 · 7 min czytania</p>
+  <p class="lead">Podłogówka potrzebuje dużo chłodniejszej wody i łagodniejszej krzywej grzewczej niż grzejniki, bo oddaje ciepło całą powierzchnią podłogi. Jej krzywa jest prawie prostą, krzywa grzejników wyraźniej wygiętym łukiem, a podłoga w wylewce reaguje na zmiany z opóźnieniem wielu godzin.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#dlaczego-podlogowka-potrzebuje-chlodniejszej-wod">Dlaczego podłogówka potrzebuje chłodniejszej wody</a></li><li><a href="#krzywa-podlogowki-i-grzejnikow-przyklad-liczbowy">Krzywa podłogówki i grzejników: przykład liczbowy</a></li><li><a href="#wykladnik-grzejnika-1-3-kontra-1-1">Wykładnik grzejnika: 1,3 kontra 1,1</a></li><li><a href="#bezwladnosc-podloga-reaguje-godzinami">Bezwładność: podłoga reaguje godzinami</a></li><li><a href="#instalacja-mieszana-grzejniki-i-podlogowka-razem">Instalacja mieszana: grzejniki i podłogówka razem</a></li><li><a href="#podlogowka-i-grzejniki-podsumowanie-roznic">Podłogówka i grzejniki: podsumowanie różnic</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul><li>W przykładzie z kalkulatora podłogówka przy −20°C potrzebuje ok. 38°C wody, grzejniki ok. 52°C.</li><li>Nachylenie krzywej podłogówki jest mniej więcej o połowę mniejsze: ok. 0,4°C zamiast 0,7°C wody na 1°C na dworze.</li><li>Grzejnik ma wykładnik ok. 1,3 (norma PN-EN 442), podłoga ok. 1,1, dlatego jej krzywa jest prawie prosta.</li><li>W instalacji mieszanej pompa pracuje na krzywej grzejników, a podłogówka dostaje chłodniejszą wodę przez zawór mieszający albo drugą strefę.</li></ul></div>
 
-    <h2>Dlaczego podłogówka potrzebuje chłodniejszej wody</h2>
+    <h2 id="dlaczego-podlogowka-potrzebuje-chlodniejszej-wod">Dlaczego podłogówka potrzebuje chłodniejszej wody</h2>
     <p>Grzejnik ma kilka metrów kwadratowych blachy, podłoga w pokoju kilkanaście albo kilkadziesiąt. Żeby oddać tyle samo ciepła, duża powierzchnia może być dużo chłodniejsza. Dlatego podłogówka grzeje wodą, która w grzejniku dałaby niewiele.</p>
     <p>Podłogę ogranicza też komfort. Jako zalecaną średnią temperaturę powierzchni podłogi podaje się 26°C, a jako najwyższą 29°C w miejscach, po których się chodzi. W łazienkach dopuszcza się 33°C, w pasach przy oknach i ścianach zewnętrznych 35°C.</p>
     <p>Dla pompy ciepła to dobra wiadomość: chłodniejsza woda oznacza wyższy COP – współczynnik efektywności. Więcej w artykule <a href="/blog/temperatura-zasilania-a-cop/">o temperaturze zasilania i COP</a>.</p>
 
-    <h2>Krzywa podłogówki i grzejników: przykład liczbowy</h2>
+    <h2 id="krzywa-podlogowki-i-grzejnikow-przyklad-liczbowy">Krzywa podłogówki i grzejników: przykład liczbowy</h2>
     <p>Dwa przykładowe domy dały w teście ten sam wynik: 20,5°C w środku przy +3°C na dworze i różnicy zasilanie–powrót 4°C. Pierwszy ma podłogówkę i robił test na wodzie 28°C, drugi ma grzejniki płytowe i robił test na 36°C. Oba chcą 21°C w domu, oba leżą w III strefie (−20°C).</p>
     <div class="tabwrap"><table>
       <tr><th>Na dworze</th><th>Podłogówka</th><th>Grzejniki płytowe</th></tr>
@@ -58,7 +118,7 @@
     <p>To przykład z modelu, którego używa kalkulator, a nie typowe wartości dla każdego domu. Pokazuje jednak dwie rzeczy, które powtarzają się prawie zawsze: krzywa podłogówki leży niżej i rośnie wolniej.</p>
     <p>Kalkulator ostrzega, gdy podłogówka przy projektowym mrozie potrzebuje ponad 40°C. Przy takim wyniku warto sprawdzić, czy w czasie testu wszystkie pętle były otwarte.</p>
 
-    <h2>Wykładnik grzejnika: 1,3 kontra 1,1</h2>
+    <h2 id="wykladnik-grzejnika-1-3-kontra-1-1">Wykładnik grzejnika: 1,3 kontra 1,1</h2>
     <p>Każdy odbiornik ciepła oddaje moc proporcjonalnie do różnicy „średnia woda minus pokój” podniesionej do potęgi n. Wykładnik n mówi, jak bardzo moc rośnie szybciej niż sama różnica temperatur.</p>
     <ul>
       <li><b>Grzejniki płytowe:</b> producenci podają n w granicach ok. 1,29–1,38, badane według normy PN-EN 442. W obliczeniach przyjmuje się zwykle 1,3.</li>
@@ -74,7 +134,7 @@
     </table></div>
     <p>Wartości dla konwektorów i klimakonwektorów to założenia kalkulatora. Jeśli producent Twojego grzejnika podaje w katalogu inny wykładnik, ufaj katalogowi.</p>
 
-    <h2>Bezwładność: podłoga reaguje godzinami</h2>
+    <h2 id="bezwladnosc-podloga-reaguje-godzinami">Bezwładność: podłoga reaguje godzinami</h2>
     <p>Rury podłogówki leżą w kilku centymetrach wylewki, a nad nią jest jeszcze płytka albo panel. Zanim zmiana temperatury wody dotrze do pokoju, ta masa musi się nagrzać albo ostygnąć. Trwa to wiele godzin.</p>
     <p>Stąd trzy praktyczne zasady:</p>
     <ul>
@@ -86,7 +146,7 @@
 
     <div class="ramka"><b>Podłogówka czy grzejniki, policz swoją krzywą.</b> <a href="/kalkulator-krzywej-grzewczej/">Darmowy kalkulator krzywej grzewczej</a> ma osobne ustawienia dla podłogi, grzejników, konwektorów i klimakonwektorów.</div>
 
-    <h2>Instalacja mieszana: grzejniki i podłogówka razem</h2>
+    <h2 id="instalacja-mieszana-grzejniki-i-podlogowka-razem">Instalacja mieszana: grzejniki i podłogówka razem</h2>
     <p>W wielu domach na dole jest podłogówka, a na piętrze grzejniki. Pompa ciepła wysyła jedną temperaturę wody, więc trzeba zdecydować, kto dostaje jaką.</p>
     <h3>Zawór mieszający przed podłogówką</h3>
     <p>Pompa pracuje na krzywej grzejników, bo to one potrzebują cieplejszej wody. Przed podłogówką zawór mieszający dolewa do zasilania chłodną wodę z powrotu i obniża temperaturę do tej, której potrzebuje podłoga.</p>
@@ -99,7 +159,7 @@
     <h3>Jak zrobić test w instalacji mieszanej</h3>
     <p>Test na stałej wodzie rób dla obiegu, który wyznacza krzywą pompy, zwykle grzejnikowego. Podłogówka za zaworem mieszającym ma własne nastawy i własny test: przez kilka dni trzymasz na zaworze stałą temperaturę i notujesz temperaturę w pomieszczeniach z podłogówką. Opis testu krok po kroku znajdziesz w artykule <a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">jak wyznaczyć krzywą grzewczą</a>.</p>
 
-    <h2>Podłogówka i grzejniki: podsumowanie różnic</h2>
+    <h2 id="podlogowka-i-grzejniki-podsumowanie-roznic">Podłogówka i grzejniki: podsumowanie różnic</h2>
     <div class="tabwrap"><table>
       <tr><th></th><th>Podłogówka</th><th>Grzejniki</th></tr>
       <tr><td>Temperatura wody</td><td>niska</td><td>wyższa</td></tr>
@@ -110,7 +170,7 @@
     </table></div>
     <p>Wspólne jest jedno: krzywą wyznaczasz z pomiaru, a nie z tabelki. Ogólny opis krzywej grzewczej jest w artykule <a href="/blog/krzywa-grzewcza-pompy-ciepla/">krzywa grzewcza pompy ciepła</a>.</p>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Jaka temperatura zasilania jest dobra dla podłogówki?</h3><p>Taka, jaka wynika z testu na stałej wodzie dla Twojego domu. W przykładzie z kalkulatora podłogówka potrzebowała ok. 30°C przy 0°C na dworze i ok. 38°C przy −20°C. Ponad 40°C przy mrozie to sygnał, żeby sprawdzić instalację.</p>
     <h3>Czy podłogówka może pracować na krzywej od grzejników?</h3><p>Nie bezpośrednio. Woda dobrana do grzejników jest dla podłogi za ciepła, więc przed podłogówką potrzebny jest zawór mieszający albo osobna strefa z własną krzywą.</p>
     <h3>Dlaczego krzywa podłogówki jest prawie prosta?</h3><p>Bo oddawanie ciepła przez podłogę rośnie z różnicą temperatur prawie liniowo, z wykładnikiem ok. 1,1. Grzejnik ma wykładnik ok. 1,3, dlatego jego krzywa jest wyraźniej wygięta.</p>
@@ -122,18 +182,31 @@
 
     <h2>Źródła</h2>
     <ul class="zrodla"><li><a href="https://inzynierbudownictwa.pl/wodne-ogrzewanie-podlogowe-charakterystyka-systemu/" rel="noopener">Wodne ogrzewanie podłogowe. Charakterystyka systemu</a>, Inżynier Budownictwa: zalecana średnia temperatura powierzchni podłogi 26°C, najwyżej 29°C, w łazienkach 33°C, w strefach brzegowych 35°C.</li><li>Vogel&amp;Noot, <a href="https://www.vogelundnoot.com/static_files/pl/media/downloads/grzejniki_plytowe_dane_techniczne.pdf" rel="noopener">Grzejniki płytowe – katalog techniczny</a> (PDF): moc cieplna badana według EN 442-2 i wykładnik n podany dla każdego typu grzejnika, w granicach ok. 1,29–1,38.</li><li><a href="https://bcpw.bg.pw.edu.pl/Content/2621/download" rel="noopener">Cieplne właściwości dynamiczne grzejnika podłogowego</a>, rozprawa doktorska, Politechnika Warszawska, 2009 (PDF): współczynnik przejmowania ciepła podłogi h = 8,92·Δt<sup>0,1</sup> W/(m²·K) według DIN 4725, czyli oddawane ciepło rośnie jak Δt<sup>1,1</sup>.</li><li>Instrukcja montażu i obsługi pompy ciepła Rotenso Aquami AQM120X3 (rozdz. 10.5, menu serwisanta) oraz instrukcja jej sterownika przewodowego: krzywe 1–8 jako gotowe tabele, krzywa nr 9 jako prosta przez dwa punkty (T4H1 i T1SetH1, T4H2 i T1SetH2), druga strefa z własną temperaturą T1S2.</li></ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza pompy ciepła: co to jest i jak ją ustawić</a></li><li><a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">Jak wyznaczyć krzywą grzewczą: test na stałej temperaturze wody krok po kroku</a></li><li><a href="/blog/temperatura-zasilania-a-cop/">Temperatura zasilania a COP: ile kosztuje każdy stopień wody</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/kreator/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -20,64 +21,85 @@
 <title>Kreator konfiguracji – Rotenso / Midea przez Modbus w Home Assistant</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Wpisz swoje encje i taryfę – dostaniesz gotowe pakiety YAML, widoki pulpitu i listę kroków instalacji. Twoje encje zostają w przeglądarce; na serwer licencji idzie tylko klucz.">
-<style>
-  :root{--bg:#0d1117;--panel:#141b25;--line:#243041;--txt:#dde5f1;--mut:#8b9ab3;--acc:#5cb8ff;--ok:#3ecf8e;--bad:#ff6b7a;--warn:#f0b35a;--code:#0a0f16}
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif}
-  main{max-width:960px;margin:0 auto;padding:28px 16px 60px}
-  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
-  h2{font-size:17px;margin:0 0 14px;color:var(--acc);text-transform:uppercase;letter-spacing:.08em}
-  p{margin:0 0 10px}.lead{color:var(--mut);margin-bottom:22px}
-  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-  label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
-  label b{color:var(--txt);font-weight:600}
-  input[type=text],input[type=number],input[type=time]{width:100%;background:var(--code);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:14px ui-monospace,SFMono-Regular,Menlo,monospace}
-  input:focus{border-color:var(--acc)}
-  input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-  input.zle{border-color:var(--bad)}
-  .pod{font-size:12px;color:var(--mut);margin-top:4px}
-  .chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--txt);padding-top:6px}
-  .chk input{width:18px;height:18px;accent-color:var(--acc)}
-  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .row input[type=time]{width:120px}
-  .bledy{color:var(--bad);font-size:14px;margin:10px 0 0;min-height:1em}
-  button{cursor:pointer;border:1px solid var(--line);background:#1b2534;color:var(--txt);border-radius:9px;padding:9px 16px;font:600 14px inherit}
-  button:hover{border-color:var(--acc)}
-  button.glowny{background:var(--acc);color:#061018;border-color:var(--acc)}
-  .blok{margin-top:16px}
-  .blok .naglowek{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-  .blok .naglowek h3{margin:0;font-size:15px}
-  .blok .naglowek small{color:var(--mut)}
-  pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;max-height:420px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d6e8;white-space:pre}
-  ol.kroki{padding-left:22px;margin:0}ol.kroki li{margin-bottom:8px}ol.kroki code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:13px}
-  .uwaga{border-left:3px solid var(--warn);padding:8px 12px;background:rgba(240,179,90,.08);border-radius:6px;font-size:14px;margin-top:10px}
-  .cta{margin-top:26px;text-align:center;font-size:15px}
-  .cta a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(92,184,255,.4)}
-  .cta a:hover{border-bottom-color:var(--acc)}
-  .skopiowano{color:var(--ok)}
-  footer{margin-top:30px;color:var(--mut);font-size:13px;text-align:center}
-  footer a{color:var(--mut)}
-  #wynik:empty{display:none}
-  .promo{background:linear-gradient(135deg,rgba(92,184,255,.14),rgba(62,207,142,.12));border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 18px;line-height:1.6}
-  .promo a{color:var(--acc);font-weight:700;text-decoration:none}
-  .promo a:hover{text-decoration:underline}
-  .reklamy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:22px 0 8px}
-  .reklamy a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--txt);text-decoration:none}
-  .reklamy a:hover{border-color:var(--acc)}
-  .reklamy b{display:block;font-size:15.5px;margin-bottom:4px}
-  .reklamy span{color:var(--mut);font-size:13.5px}
-</style>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
+<style>
+.wstepu{background:#fff;border-radius:22px;padding:26px 30px;margin-bottom:44px;line-height:1.65}.wstepu a{font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}.grid label{display:block;margin-bottom:8px;font-size:16px}.grid label b{font-weight:700}.pod{font-size:14.5px;color:var(--mut);margin-top:7px;line-height:1.45}.arkusz .grid input[type=text],.arkusz .grid input[type=number]{font:500 15px ui-monospace,SFMono-Regular,Menlo,monospace}.arkusz input.zle{border:2px solid var(--bad)}
+.grid .chk{display:flex;align-items:center;gap:12px;margin:0;padding-top:8px;font-weight:600}.chk input{width:22px;height:22px;flex:none;accent-color:#d4561c}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.arkusz .row input[type=time]{width:130px}.bledy{color:var(--bad);font-weight:700}
+form>.row{padding:30px 0;border-top:1px solid var(--line)}.arkusz .row button,.blok button{border:0;border-radius:12px;min-height:46px;padding:8px 20px;background:#d2ddec;color:#0b1331;font-weight:700;cursor:pointer}.arkusz button.glowny{min-height:56px;padding:10px 28px;background:var(--zar);color:#200b02}.arkusz button.glowny:hover{background:var(--zar2)}
+#wynik:empty{display:none}.blok{margin-top:34px}.blok .naglowek{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-bottom:12px}.arkusz .blok h3{margin:0}.blok small{color:var(--mut);flex:1;overflow-wrap:anywhere}pre{margin:0;background:#0b1331;color:#dbe5fa;border-radius:16px;padding:20px;overflow:auto;max-height:440px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}.arkusz .skopiowano{background:#0b7449;color:#fff}
+.reklamy{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 44px;margin-top:50px}.reklamy a{border-top:1px solid var(--line);padding:20px 0;text-decoration:none}.reklamy a:hover b{text-decoration:underline;text-decoration-color:var(--zar)}.reklamy b{display:block;font-size:18.5px;line-height:1.3;margin-bottom:6px}.reklamy span{color:var(--mut);font-size:15.5px}p.cta[hidden]{display:none}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.wstepu{padding:22px 20px;margin-inline:-6px}}
+</style>
 </head>
 <body>
-<main>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
+
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<header class="glowa" data-t="kotlownia"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › Kreator konfiguracji</nav>
   <h1>Kreator konfiguracji: Rotenso / Midea M‑Thermal przez Modbus</h1>
   <p class="lead">Wpisz encje ze swojego Home Assistanta i parametry taryfy. Kreator złoży z tego trzy pakiety YAML, widoki pulpitu z kartami
     i listę kroków instalacji. Pakiety Pro pobierają się z serwera licencji po wpisaniu klucza z maila. Twoje encje i ustawienia zostają w przeglądarce. Zostaw wartości domyślne,
     jeśli używasz tylko modułu ESPHome z tego repozytorium.</p>
-
-  <div class="promo"><b>Masz Home Assistant OS</b> (Raspberry Pi, Home Assistant Green, mini PC)? Nie musisz nic kopiować:
+</div></header>
+<div class="arkusz"><div class="w narz">
+  <div class="wstepu"><b>Masz Home Assistant OS</b> (Raspberry Pi, Home Assistant Green, mini PC)? Nie musisz nic kopiować:
     dodatek „Pompa w HA” sam zapisze pakiety, karty i pulpit po wpisaniu klucza. <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FWoleOze%2Frotenso-midea-modbus-ha" target="_blank" rel="noopener">Dodaj dodatek do mojego HA →</a><br>
     Nie masz klucza? <a href="https://pompa.woleoze.pl/#ceny">Kup Pro · 149 zł →</a> albo <a href="https://pompa.woleoze.pl/#ceny">zestaw gotowy do podpięcia (od 499 zł) →</a></div>
 
@@ -135,8 +157,7 @@
     <a href="https://woleoze.pl/firmy/pompy-ciepla/" target="_blank" rel="noopener"><b>woleOZE: firmy od pomp ciepła</b><span>Katalog firm montujących i serwisujących pompy ciepła.</span></a>
   </div>
   <p class="cta" id="cta" hidden></p>
-
-  <footer><a href="https://pompa.woleoze.pl">pompa.woleoze.pl</a> · repozytorium Start: <a href="https://github.com/WoleOze/rotenso-midea-modbus-ha" target="_blank" rel="noopener">github.com/WoleOze/rotenso-midea-modbus-ha</a> · projekt <a href="https://woleoze.pl" target="_blank" rel="noopener">woleOZE</a></footer>
+</div></div>
 </main>
 
 <!-- Szablony pakietów: treść wstawia skrypt _zrodla/buduj-kreator.py z homeassistant/packages/*.szablon.yaml. Nie edytuj ręcznie. -->
@@ -336,6 +357,18 @@ ${karta('rotenso-raport', wspolne)}
   f.addEventListener('input', () => { if (wynik.innerHTML) generuj(); });
 })();
 </script>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

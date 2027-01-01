@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/samsung-ehs-home-assistant/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Samsung EHS w Home Assistant: ESP32, RS-485 czy Modbus</title>
 <meta name="description" content="Czy ESP32 z RS-485 zadziała z pompą Samsung EHS split lub mono? Zaciski F1/F2, protokół NASA, moduł MIM-B19N i płatne SmartThings: co wybrać do HA.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Samsung EHS w Home Assistant: ESP32, RS-485 czy Modbus","description":"Czy ESP32 z RS-485 zadziała z pompą Samsung EHS split lub mono? Zaciski F1/F2, protokół NASA, moduł MIM-B19N i płatne SmartThings: co wybrać do HA.","datePublished":"2026-12-12","dateModified":"2026-12-27","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/samsung-ehs-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-samsung-ehs-home-assistant.jpg"}
 </script>
@@ -26,13 +29,71 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Samsung EHS w Home Assistant: czy ESP32 z RS-485 zadziała?</h1>
-    <p class="meta">12 grudnia 2026 · aktualizacja 27 grudnia 2026 · 3 min czytania</p>
-    <p class="lead"><b>Nasz gotowy moduł z pompą Samsung EHS nie zadziała.</b> Samsung ma własny protokół NASA, a my nie mamy jeszcze do niego programu. Zwykły ESP32 z RS-485 da się podłączyć, ale program z projektu społeczności musisz wgrać sam.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
+
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa" data-t="kotlownia"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Samsung EHS w Home Assistant: czy ESP32 z RS-485 zadziała?</h1>
+  <p class="meta">12 grudnia 2026 · aktualizacja 27 grudnia 2026 · 3 min czytania</p>
+  <p class="lead"><b>Nasz gotowy moduł z pompą Samsung EHS nie zadziała.</b> Samsung ma własny protokół NASA, a my nie mamy jeszcze do niego programu. Zwykły ESP32 z RS-485 da się podłączyć, ale program z projektu społeczności musisz wgrać sam.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#split-5-kw-co-sprawdzic-przed-zakupem">Split 5 kW: co sprawdzić przed zakupem</a></li><li><a href="#droga-1-modul-modbus-mim-b19n">Droga 1: moduł Modbus MIM-B19N</a></li><li><a href="#droga-2-esp32-z-rs-485-na-zaciskach-f1-f2">Droga 2: ESP32 z RS-485 na zaciskach F1/F2</a></li><li><a href="#droga-3-smartthings">Droga 3: SmartThings</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul>
       <li>Moduł Pompa w HA: nie działa z Samsungiem.</li>
       <li>Własny ESP32 z RS-485: tak, na zaciskach F1/F2 i z projektem ESPHome dla NASA.</li>
@@ -40,35 +101,35 @@
       <li>SmartThings: tak, ale dostęp z Home Assistant jest płatny.</li>
     </ul></div>
 
-    <h2>Split 5 kW: co sprawdzić przed zakupem</h2>
+    <h2 id="split-5-kw-co-sprawdzic-przed-zakupem">Split 5 kW: co sprawdzić przed zakupem</h2>
     <p>Projekt esphome-samsung-nasa obsługuje płyty sterujące MIM-E03CN, MIM-E03DN i MIM-E03EN. Starszych pomp bez protokołu NASA nie obsługuje. Potwierdzenie znaleźliśmy dla monobloku R290 5 kW, dla splitu 5 kW nie, więc najpierw zapytaj w projekcie o swój model.</p>
     <p>Immergas Magis Pro V2 i Combo V2 mają jednostkę Samsunga, więc dotyczy ich to samo.</p>
 
-    <h2>Droga 1: moduł Modbus MIM-B19N</h2>
+    <h2 id="droga-1-modul-modbus-mim-b19n">Droga 1: moduł Modbus MIM-B19N</h2>
     <p>MIM-B19N (lub MIM-B19NT) montuje się w jednostce zewnętrznej. Łączy się z nią po F1/F2, a zasilanie 12 V bierze z płyty głównej. Na zaciskach R1/R2 wystawia Modbus RTU: 9600 bodów, 8E1.</p>
-    <table><tr><th>Rejestr</th><th>Co to jest</th><th>Dostęp</th></tr>
+    <div class="tabwrap"><table><tr><th>Rejestr</th><th>Co to jest</th><th>Dostęp</th></tr>
       <tr><td>65 / 66</td><td>Temperatura powrotu / zasilania</td><td>odczyt</td></tr>
       <tr><td>68</td><td>Zadana temperatura wody</td><td>odczyt i zapis</td></tr>
       <tr><td>74 / 75</td><td>Zadana CWU / temperatura zasobnika</td><td>zapis / odczyt</td></tr>
       <tr><td>52 / 53</td><td>Włącz/wyłącz, tryb pracy</td><td>odczyt i zapis</td></tr>
       <tr><td>78 / 79</td><td>Tryb cichy / nieobecność</td><td>odczyt i zapis</td></tr>
       <tr><td>0, 1, 63</td><td>Kody błędów</td><td>odczyt</td></tr>
-    </table>
+    </table></div>
     <p>W podstawowej mapie nie ma mocy elektrycznej ani przesunięcia krzywej. Projekt <a href="https://github.com/ZimKev/MIM-B19n_Modbus">MIM-B19n_Modbus</a> pokazuje, jak przez rejestry 6000/7000 wyciągnąć dodatkowe dane NASA (Hz sprężarki, przepływ, krzywą). Autor sam nazywa to eksperymentem. Moduł obsługuje jednego klienta Modbus, a przy zrywaniu połączenia pomagał rezystor 120 Ω na końcu linii.</p>
 
-    <h2>Droga 2: ESP32 z RS-485 na zaciskach F1/F2</h2>
+    <h2 id="droga-2-esp32-z-rs-485-na-zaciskach-f1-f2">Droga 2: ESP32 z RS-485 na zaciskach F1/F2</h2>
     <p>Dwa projekty do wyboru:</p>
     <ul>
       <li><a href="https://github.com/Beormund/esphome-samsung-nasa" target="_blank" rel="noopener">esphome-samsung-nasa</a>: ESPHome tylko do pomp ciepła Samsunga. Odczytuje m.in. temperatury zasilania i powrotu, przepływ, częstotliwość sprężarki, pobraną i oddaną energię. Pozwala zmieniać nastawy CWU i ogrzewania oraz ustawienia FSV.</li>
       <li><a href="https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus" target="_blank" rel="noopener">esphome_samsung_hvac_bus</a>: głównie do klimatyzatorów, obejmuje też pompy ciepła.</li>
     </ul>
     <p>Podłączenie według esphome-samsung-nasa:</p>
-    <table><tr><th>Płytka z RS-485</th><th>Płyta sterująca Samsunga</th></tr>
+    <div class="tabwrap"><table><tr><th>Płytka z RS-485</th><th>Płyta sterująca Samsunga</th></tr>
       <tr><td>A</td><td>F1</td></tr>
       <tr><td>B</td><td>F2</td></tr>
       <tr><td>Zasilanie +12 V</td><td>V1</td></tr>
       <tr><td>Masa</td><td>V2</td></tr>
-    </table>
+    </table></div>
     <ul>
       <li><b>Wyłącz zasilanie pompy</b>, bo w obudowie jest napięcie sieciowe. Przy gwarancji najpierw zapytaj instalatora.</li>
       <li><b>Na V1 jest 12 V.</b> Płytkę na 5 V zasil osobnym zasilaczem, inaczej możesz ją uszkodzić.</li>
@@ -76,7 +137,7 @@
       <li><b>Nie podłączaj się do F3/F4.</b> To zaciski sterownika ściennego i zwykły RS-485 tam nie zadziała.</li>
     </ul>
 
-    <h2>Droga 3: SmartThings</h2>
+    <h2 id="droga-3-smartthings">Droga 3: SmartThings</h2>
     <p>Potrzebny jest moduł Wi-Fi Samsunga i konto SmartThings. Uwaga na koszt: dokumentacja Home Assistant podaje, że dostęp wymaga teraz <b>płatnego planu SmartThings API</b>. W USA to 4,99 dolara miesięcznie plus podatek. Bez planu integracja nie połączy się z pompą, choć sama aplikacja SmartThings pozostaje bezpłatna.</p>
     <div class="wskrocie"><b>Masz Samsung EHS i Home Assistant? Tak przyspieszysz obsługę swojej marki</b>
       <p>Nie sprzedamy Ci modułu, który nie pasuje. Każdą nową markę zaczynamy od pierwszego testera: właściciela, który ma tę pompę i Home Assistant OS. Na jego pompie sprawdzamy odczyty, zanim cokolwiek trafi do sprzedaży.</p>
@@ -85,7 +146,7 @@
       <p>Masz jeszcze inną pompę w domu albo u rodziców? <a href="/sprawdz/?src=blog-samsung">Sprawdź za 0 zł, czy pasuje</a> po zdjęciu tabliczki.</p>
     </div>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Czy gotowy moduł ESP32 z RS-485 będzie działał z Samsung EHS split 5 kW?</h3><p>Nasz nie. Własny ESP32 może działać na zaciskach F1/F2 z projektem ESPHome dla protokołu NASA, jeśli płyta sterująca pompy go używa.</p>
     <h3>Do których zacisków Samsunga podłączyć RS-485?</h3><p>Do F1 i F2: przewód A do F1, przewód B do F2. Jeśli dane się nie pojawiają, zamień je miejscami. Zaciski F3 i F4 sterownika ściennego wymagają innego układu.</p>
     <h3>Jaki moduł Modbus do Samsung EHS?</h3><p>Oficjalny to MIM-B19N (lub MIM-B19NT), montowany w jednostce zewnętrznej. Modbus RTU 9600 8E1 na zaciskach R1/R2.</p>
@@ -103,18 +164,31 @@
       <li>Repozytoria ZimKev/MIM-B19n_Modbus, glynhudson/samsung-modbus-mim-b19n, Beormund/esphome-samsung-nasa (także zgłoszenie nr 103 o zamianie A i B), omerfaruk-aran/esphome_samsung_hvac_bus, 70p4z/samsung-nasa-mqtt (monoblok R290 5 kW, zaciski F3/F4); stan na 27.12.2026.</li>
       <li>Home Assistant: dokumentacja integracji SmartThings (wymagany płatny plan API); forum OpenEnergyMonitor (tabela komunikatów NASA).</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Pompa nie pasuje do modułu? Co zamiast</a></li><li><a href="/blog/lg-therma-v-home-assistant/">LG Therma V w Home Assistant</a></li><li><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma w Home Assistant</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

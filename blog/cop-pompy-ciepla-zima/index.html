@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/cop-pompy-ciepla-zima/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>COP pompy ciepła zimą: ile naprawdę przy mrozie – Pompa w HA</title>
 <meta name="description" content="Jaki COP ma pompa ciepła zimą? Dane z kart (−7°C, −15°C) i pomiary z setek domów (Fraunhofer, UK): od ok. 2 w mroźnym miesiącu do 3,4 w skali roku.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"COP pompy ciepła zimą: ile naprawdę przy mrozie","description":"Jaki COP ma pompa ciepła zimą? Dane z kart (−7°C, −15°C) i pomiary z setek domów (Fraunhofer, UK): od ok. 2 w mroźnym miesiącu do 3,4 w skali roku.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/cop-pompy-ciepla-zima/","image":"https://pompa.woleoze.pl/docs/og/blog-cop-pompy-ciepla-zima.jpg"}
 </script>
@@ -26,13 +29,71 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>COP pompy ciepła zimą: ile wychodzi przy mrozie naprawdę</h1>
-    <p class="meta">12 grudnia 2026 · 3 min czytania</p>
-    <p class="lead">Karta katalogowa podaje COP 4 albo 5, a w styczniu licznik pokazuje coś zupełnie innego. To nie musi być awaria. <b>COP pompy ciepła zimą</b> zależy od mrozu, temperatury wody i odszraniania. Tu masz liczby z kart katalogowych i z pomiarów setek prawdziwych domów, żeby wiedzieć, co jest normalne, a co powinno zaniepokoić.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
+
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>COP pompy ciepła zimą: ile wychodzi przy mrozie naprawdę</h1>
+  <p class="meta">12 grudnia 2026 · 3 min czytania</p>
+  <p class="lead">Karta katalogowa podaje COP 4 albo 5, a w styczniu licznik pokazuje coś zupełnie innego. To nie musi być awaria. <b>COP pompy ciepła zimą</b> zależy od mrozu, temperatury wody i odszraniania. Tu masz liczby z kart katalogowych i z pomiarów setek prawdziwych domów, żeby wiedzieć, co jest normalne, a co powinno zaniepokoić.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#cop-scop-i-spf-trzy-rozne-liczby">COP, SCOP i SPF: trzy różne liczby</a></li><li><a href="#cop-przy-mrozie-wedlug-kart-katalogowych">COP przy mrozie według kart katalogowych</a></li><li><a href="#cop-zima-w-prawdziwych-domach">COP zimą w prawdziwych domach</a></li><li><a href="#co-obniza-cop-zima">Co obniża COP zimą</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul>
       <li>Z kart (woda 35°C): przy −7°C COP zwykle ok. 2,7–3,3, przy −15°C ok. 2,3–2,7, przy −20°C zwykle około 2.</li>
       <li>Pomiary w domach: w mroźnym miesiącu średnio ok. 2,0–2,3, w skali roku 2,8–3,4 (Fraunhofer, UK).</li>
@@ -40,18 +101,18 @@
       <li>Roczny wynik w domu wychodzi zwykle 20–30% poniżej SCOP z karty.</li>
     </ul></div>
 
-    <h2>COP, SCOP i SPF: trzy różne liczby</h2>
+    <h2 id="cop-scop-i-spf-trzy-rozne-liczby">COP, SCOP i SPF: trzy różne liczby</h2>
     <p><b>COP</b> to wynik w jednym punkcie pomiaru, np. A7/W35 (7°C na dworze, 35°C wody). <b>SCOP</b> to wynik ważony całym sezonem, liczony według normy, zwykle dla klimatu „średniego” (Strasburg). Dla Polski bliższy jest klimat „chłodny”, w którym SCOP wychodzi niższy. <b>SPF</b> to to, co naprawdę zmierzysz w domu: ciepło podzielone przez prąd za okres.</p>
 
-    <h2>COP przy mrozie według kart katalogowych</h2>
-    <table><tr><th>Pompa (woda 35°C)</th><th>−7°C</th><th>−15°C</th></tr>
+    <h2 id="cop-przy-mrozie-wedlug-kart-katalogowych">COP przy mrozie według kart katalogowych</h2>
+    <div class="tabwrap"><table><tr><th>Pompa (woda 35°C)</th><th>−7°C</th><th>−15°C</th></tr>
       <tr><td>Stiebel HPA-O 07.2 Plus (R290)</td><td>3,25</td><td>brak w karcie</td></tr>
       <tr><td>Stiebel WPL 15/25</td><td>2,83–2,93</td><td>2,51–2,69</td></tr>
       <tr><td>Bosch Compress 3000 AWS</td><td>2,42–2,72</td><td>brak w karcie</td></tr>
-    </table>
+    </table></div>
     <p>Przy wodzie 55°C (grzejniki) każda z tych wartości jest niższa o ok. 0,7–1,0. Punktu −20°C prawie żadna karta nie podaje. Uczciwie: zwykle około 2.</p>
 
-    <h2>COP zimą w prawdziwych domach</h2>
+    <h2 id="cop-zima-w-prawdziwych-domach">COP zimą w prawdziwych domach</h2>
     <ul>
       <li><b>Fraunhofer ISE</b> (77 pomp w starszych domach, 4 lata): pompy powietrze-woda mają średnio 3,4 w skali roku, od 2,6 do 4,9.</li>
       <li>W tym samym badaniu w lutym 2021 (średnio −3,6°C) miesięczny wynik wyniósł średnio 2,3, od 1,6 do 2,8.</li>
@@ -60,7 +121,7 @@
     </ul>
     <p>Polskiego niezależnego badania z rocznym wynikiem nie znaleźliśmy. Klimat mamy chłodniejszy niż w Niemczech i Wielkiej Brytanii, więc 2–2,5 w mroźnym miesiącu to normalny wynik, a nie usterka.</p>
 
-    <h2>Co obniża COP zimą</h2>
+    <h2 id="co-obniza-cop-zima">Co obniża COP zimą</h2>
     <ul>
       <li><b>Temperatura wody.</b> Z danych heatpumpmonitor.org: każdy 1°C średniej wody to ok. −0,1 w rocznym wyniku (30°C → 4,4; 35°C → 3,9; 40°C → 3,4). Żeby mieć wynik 4, w najzimniejsze dni potrzeba wody ok. 37°C.</li>
       <li><b>Odszranianie.</b> W skali roku zabiera ok. 0,1. W wilgotny mróz od 0 do −5°C bywa częste i wtedy dzienny wynik spada wyraźniej (więcej: <a href="/blog/odszranianie-pompy-ciepla/">odszranianie pompy ciepła</a>).</li>
@@ -71,10 +132,10 @@
     <div class="wskrocie"><b>Jaki COP ma Twoja pompa dziś w nocy?</b>
       <p>Sterownik tego nie pokazuje, a chmura producenta pokazuje najwyżej sumy. Moduł <b>Pompa w HA</b> czyta pompę po kablu i w Home Assistant liczy COP na bieżąco, obok temperatury na dworze, wody i startów sprężarki. Po jednej mroźnej nocy wiesz, czy 2,3 to u Ciebie mróz, czy za gorąca woda, czy grzałka.</p>
       <p><b>Start kosztuje 0 zł</b> (odczyty i panel). Pro z kosztami w zł, COP, raportem i alarmami: 149 zł. Gotowy zestaw z modułem: od 499 zł. Moduł pasuje do pomp na płycie Midea (Rotenso Aquami, Kaisai Arctic, Galmet Prima i inne); dla kilku innych marek Pro działa na ich integracji.</p>
-      <p><a href="/sprawdz/?src=blog-cop-zima">📷 Sprawdź swoją pompę za 0 zł →</a></p>
+      <p><a href="/sprawdz/?src=blog-cop-zima">Sprawdź swoją pompę za 0 zł →</a></p>
     </div>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Jaki COP ma pompa ciepła przy −15°C?</h3><p>Przy wodzie 35°C zwykle ok. 2,3–2,7 według kart katalogowych. Przy grzejnikach (55°C) wyraźnie mniej.</p>
     <h3>Czy COP 2 w styczniu to awaria?</h3><p>Niekoniecznie. W pomiarach Fraunhofera mroźny miesiąc dawał średnio 2,3, a najsłabsze instalacje 1,6. Sprawdź temperaturę wody, grzałkę i taktowanie.</p>
     <h3>Czemu w domu wychodzi mniej niż SCOP z karty?</h3><p>SCOP liczy się dla klimatu łagodniejszego niż polski i w warunkach laboratoryjnych. Roczny wynik w domu wychodzi zwykle 20–30% niższy.</p>
@@ -90,18 +151,31 @@
       <li>Stiebel Eltron: karta HPA-O 07.2 Plus; kb.pl: dane COP Stiebel WPL i Bosch Compress 3000 AWS.</li>
       <li>se.pl (materiał partnera, 31.08.2026): dane miesięczne Fraunhofera z lutego 2021.</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/temperatura-zasilania-a-cop/">Temperatura zasilania a COP</a></li><li><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie pompy ciepła</a></li><li><a href="/blog/taryfa-g12-pompa-ciepla/">Taryfa G12 a pompa ciepła</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

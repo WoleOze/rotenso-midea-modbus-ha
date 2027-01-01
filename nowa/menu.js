@@ -23,3 +23,9 @@ const $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [..
   const hero = $('#hero'), tlo = () => gora.classList.toggle('tlo', scrollY > (hero ? hero.offsetHeight - innerHeight * 1.05 : 8)); addEventListener('scroll', tlo, { passive: true }); tlo();
 }
 
+
+/* ---------- spis treści na podstronach: zaznacza czytany rozdział ---------- */
+{
+  const linki = $$('.bok a[href^="#"]'), cele = linki.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  if (linki.length) { let p = 0; const licz = () => { p = 0; let k = 0; cele.forEach((c, i) => { if (c && c.getBoundingClientRect().top < 160) k = i; }); linki.forEach((a, i) => a.classList.toggle('tu', i === k)); }; addEventListener('scroll', () => { if (!p) p = requestAnimationFrame(licz); }, { passive: true }); licz(); }
+}

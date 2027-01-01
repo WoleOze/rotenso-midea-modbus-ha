@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/temperatura-zasilania-a-cop/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Temperatura zasilania a COP: ile kosztuje 1°C wody – Pompa w HA</title>
 <meta name="description" content="Ile prądu kosztuje każdy stopień wody w pompie ciepła? Liczby z karty katalogowej (A7/W35 i A7/W55), granica Carnota i jak obniżyć temperaturę zasilania.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Temperatura zasilania a COP: ile kosztuje 1°C wody","description":"Ile prądu kosztuje każdy stopień wody w pompie ciepła? Liczby z karty katalogowej (A7/W35 i A7/W55), granica Carnota i jak obniżyć temperaturę zasilania.","datePublished":"2026-11-15","dateModified":"2026-11-15","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/temperatura-zasilania-a-cop/","image":"https://pompa.woleoze.pl/docs/og/blog-temperatura-zasilania-a-cop.jpg"}
 </script>
@@ -26,23 +29,80 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Temperatura zasilania a COP: ile kosztuje każdy stopień wody</h1>
-    <p class="meta">15 listopada 2026 · 6 min czytania</p>
-    <p class="lead">Każdy stopień cieplejszej wody w instalacji podnosi rachunek za prąd. Z karty katalogowej pompy Rotenso Aquami 8 kW wychodzi średnio około 2,4% więcej prądu na każdy 1°C temperatury zasilania. Przy +7°C na dworze ta sama pompa ma COP 5,15, gdy grzeje wodę do 35°C, i tylko 3,18, gdy grzeje do 55°C.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa" data-t="pompa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Temperatura zasilania a COP: ile kosztuje każdy stopień wody</h1>
+  <p class="meta">15 listopada 2026 · 6 min czytania</p>
+  <p class="lead">Każdy stopień cieplejszej wody w instalacji podnosi rachunek za prąd. Z karty katalogowej pompy Rotenso Aquami 8 kW wychodzi średnio około 2,4% więcej prądu na każdy 1°C temperatury zasilania. Przy +7°C na dworze ta sama pompa ma COP 5,15, gdy grzeje wodę do 35°C, i tylko 3,18, gdy grzeje do 55°C.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#co-to-jest-cop-i-dlaczego-zalezy-od-temperatury">Co to jest COP i dlaczego zależy od temperatury wody</a></li><li><a href="#granica-fizyki-cop-carnota">Granica fizyki: COP Carnota</a></li><li><a href="#prawdziwe-liczby-a7-w35-a7-w45-i-a7-w55-z-karty">Prawdziwe liczby: A7/W35, A7/W45 i A7/W55 z karty katalogowej</a></li><li><a href="#ile-kosztuje-1-c-wody-2-3-to-przyblizenie">Ile kosztuje 1°C wody: 2–3% to przybliżenie</a></li><li><a href="#skad-sie-bierze-za-wysoka-temperatura-zasilania">Skąd się bierze za wysoka temperatura zasilania</a></li><li><a href="#jak-obnizyc-temperature-zasilania-i-nie-marznac">Jak obniżyć temperaturę zasilania i nie marznąć</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul><li>COP (współczynnik efektywności) mówi, ile kWh ciepła pompa daje z 1 kWh prądu. Im mniejsza różnica między temperaturą powietrza a wody, tym jest wyższy.</li><li>Według karty pompy AQM80X1 ta sama ilość ciepła przy wodzie 55°C kosztuje około 62% więcej prądu niż przy wodzie 35°C (na dworze +7°C).</li><li>Jako przybliżenie: 2–3% prądu na każdy stopień wody. Dokładna wartość zależy od modelu, pogody i zakresu temperatur.</li><li>Najtańszy stopień to ten, którego nie trzeba dawać. Najniższą wodę, przy której w domu jest ciepło, wyznacza krzywa grzewcza.</li></ul></div>
 
-    <h2>Co to jest COP i dlaczego zależy od temperatury wody</h2>
+    <h2 id="co-to-jest-cop-i-dlaczego-zalezy-od-temperatury">Co to jest COP i dlaczego zależy od temperatury wody</h2>
     <p>COP (współczynnik efektywności) to stosunek ciepła oddanego przez pompę do prądu, który w tym czasie pobrała. COP 4 oznacza, że z 1 kWh prądu dostajesz 4 kWh ciepła.</p>
     <p>Pompa ciepła nie wytwarza ciepła z prądu, tylko je przenosi: z powietrza na zewnątrz do wody w instalacji. Prąd zasila głównie sprężarkę, która to ciepło „podnosi” na wyższy poziom temperatury.</p>
     <p>Im wyżej trzeba podnieść ciepło, tym więcej pracy ma sprężarka. Dlatego COP spada, gdy na dworze robi się zimniej, i spada, gdy zażądasz cieplejszej wody.</p>
     <p>Temperatura zasilania to temperatura wody, która wypływa z pompy do grzejników albo podłogówki. W sterownikach Midea i Rotenso to czujnik T1, a zadaną wartość (T1S) liczy krzywa grzewcza.</p>
 
-    <h2>Granica fizyki: COP Carnota</h2>
+    <h2 id="granica-fizyki-cop-carnota">Granica fizyki: COP Carnota</h2>
     <p>Fizyka wyznacza sufit, którego żadna pompa nie przebije. To COP Carnota: temperatura wody podzielona przez różnicę temperatur wody i powietrza. Obie temperatury podaje się w kelwinach, czyli °C + 273,15.</p>
     <div class="tabwrap"><table>
       <tr><th>Warunki</th><th>Wyliczenie</th><th>COP Carnota</th></tr>
@@ -52,7 +112,7 @@
     <p>Sufit spada o około 38%, choć woda jest cieplejsza tylko o 20 stopni. Różnica temperatur rośnie bowiem z 28 do 48 stopni.</p>
     <p>Prawdziwa pompa osiąga mniej więcej połowę tej granicy. Model z przykładu poniżej ma 5,15 przy 35°C (47% sufitu) i 3,18 przy 55°C (46% sufitu). Ułamek prawie się nie zmienia, więc o stracie decyduje głównie różnica temperatur.</p>
 
-    <h2>Prawdziwe liczby: A7/W35, A7/W45 i A7/W55 z karty katalogowej</h2>
+    <h2 id="prawdziwe-liczby-a7-w35-a7-w45-i-a7-w55-z-karty">Prawdziwe liczby: A7/W35, A7/W45 i A7/W55 z karty katalogowej</h2>
     <p>Producenci podają COP w punktach pomiarowych. Zapis A7/W35 oznacza powietrze +7°C (A, od ang. air) i wodę 35°C na wyjściu z pompy (W, od ang. water).</p>
     <p>Poniżej dane z karty katalogowej pompy Rotenso Aquami Monoblock AQM80X1 (8 kW, jedna faza). Ostatnia kolumna to nasze wyliczenie: ile prądu potrzeba na 1000 kWh ciepła.</p>
     <div class="tabwrap"><table>
@@ -64,7 +124,7 @@
     <p>Karta podaje też SCOP (sezonowy współczynnik efektywności, czyli średnią z całego sezonu w przeciętnym klimacie): 5,21 przy wodzie 35°C i 3,36 przy wodzie 55°C.</p>
     <p>Jedno zastrzeżenie: według karty punkty W35 i W45 mierzono przy różnicy 5 K między zasilaniem a powrotem, a W55 przy 8 K. To standardowe warunki pomiaru, ale warto o nich pamiętać przy porównaniach.</p>
 
-    <h2>Ile kosztuje 1°C wody: 2–3% to przybliżenie</h2>
+    <h2 id="ile-kosztuje-1-c-wody-2-3-to-przyblizenie">Ile kosztuje 1°C wody: 2–3% to przybliżenie</h2>
     <p>Przejście z wody 35°C na 55°C podnosi zużycie prądu na tę samą ilość ciepła ze 194 do 314 kWh, czyli o około 62%. Rozłożone na 20 stopni daje to średnio około 2,4% na każdy stopień (procent składany).</p>
     <p>Ten koszt nie jest równy w całym zakresie. Według tej samej karty:</p>
     <ul>
@@ -77,7 +137,7 @@
 
     <div class="ramka"><b>Policz to dla swojego domu.</b> <a href="/kalkulator-krzywej-grzewczej/">Darmowy kalkulator krzywej grzewczej</a>: test na stałej wodzie, wykres i nastawy do sterownika.</div>
 
-    <h2>Skąd się bierze za wysoka temperatura zasilania</h2>
+    <h2 id="skad-sie-bierze-za-wysoka-temperatura-zasilania">Skąd się bierze za wysoka temperatura zasilania</h2>
     <p>Najczęściej z ustawień, których nikt nie sprawdził po pierwszej zimie:</p>
     <ul>
       <li><b>Krzywa „na zapas”.</b> Instalator ustawia ją wyżej, żeby nikt nie zmarzł, i tak zostaje. W sterownikach Midea i Rotenso fabryczna krzywa nr 9 to 35°C przy −5°C na dworze i 28°C przy +7°C (według instrukcji pompy Rotenso Aquami). Twój dom może potrzebować mniej albo więcej. Jak ją zmienić, opisujemy w poradniku o <a href="/blog/krzywa-grzewcza-midea-rotenso/">krzywej grzewczej w Midea i Rotenso</a>.</li>
@@ -86,7 +146,7 @@
       <li><b>Ciepła woda użytkowa.</b> Ładowanie zasobnika CWU wymaga wyższej temperatury, ale to osobny cykl i <a href="/blog/cwu-pompa-ciepla-nastawy/">osobne nastawy</a>.</li>
     </ul>
 
-    <h2>Jak obniżyć temperaturę zasilania i nie marznąć</h2>
+    <h2 id="jak-obnizyc-temperature-zasilania-i-nie-marznac">Jak obniżyć temperaturę zasilania i nie marznąć</h2>
     <ol>
       <li><b>Wyznacz krzywą z pomiaru.</b> Przez 2–4 dni grzej na stałej temperaturze wody i notuj temperatury w domu i na dworze. Z tego wynika, ile stopni wody potrzebujesz przy każdej pogodzie.</li>
       <li><b>Obniżaj powoli.</b> Po 1–2 stopnie i czekaj: grzejniki reagują w kilka godzin, podłogówka nawet w dobę lub dłużej.</li>
@@ -95,7 +155,7 @@
     </ol>
     <p>Cel nie brzmi „jak najniższa woda za wszelką cenę”. Celem jest najniższa woda, przy której wszystkie pokoje trzymają zadaną temperaturę.</p>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Ile procent COP traci pompa ciepła na każdy stopień wody?</h3><p>Nie ma jednej stałej. Z karty pompy Rotenso Aquami 8 kW (AQM80X1) przy +7°C na dworze wychodzi średnio około 2,4% więcej prądu na każdy 1°C między 35 a 55°C. Jako przybliżenie przyjmuje się 2–3% na stopień.</p>
     <h3>Jakie COP ma pompa ciepła przy A7/W35 i A7/W55?</h3><p>To zależy od modelu. Rotenso Aquami AQM80X1 według karty katalogowej ma COP 5,15 przy A7/W35 i 3,18 przy A7/W55. A7/W35 oznacza powietrze +7°C i wodę 35°C na wyjściu z pompy.</p>
     <h3>Czy niższa temperatura zasilania zawsze się opłaca?</h3><p>Tylko do granicy komfortu. Gdy woda jest za chłodna, w domu robi się zimno i ktoś podnosi nastawy albo dogrzewa grzałką, co kosztuje więcej. Celem jest najniższa woda, przy której wszystkie pokoje trzymają zadaną temperaturę.</p>
@@ -114,18 +174,31 @@
       <li>Instrukcja montażu i obsługi pompy Rotenso Aquami Monoblock, rozdz. 10.5 (menu DLA SERWISANTA, parametry krzywej nr 9: T1SetH1, T1SetH2, T4H1, T4H2).</li>
       <li>Wyliczenia procentowe (2,9%, 1,9%, 2,4% i 2,2% na stopień, prąd na 1000 kWh ciepła, 47% i 46% granicy Carnota): własne, z danych karty katalogowej.</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza pompy ciepła: co to jest i jak ją ustawić</a></li><li><a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">Jak wyznaczyć krzywą grzewczą: test na stałej temperaturze wody</a></li><li><a href="/blog/glowice-termostatyczne-a-pompa-ciepla/">Głowice termostatyczne a pompa ciepła: odkręcać czy nie</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/taryfa-g12-pompa-ciepla/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Taryfa G12 a pompa ciepła: czy się opłaca (2026) – Pompa w HA</title>
 <meta name="description" content="G12, G12w czy G11 do pompy ciepła w 2026: godziny taniej strefy, ceny w PGE, Tauronie, Enei i Enerdze, przykład wyliczenia i kiedy to się opłaca.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Taryfa G12 a pompa ciepła: czy się opłaca (2026)","description":"G12, G12w czy G11 do pompy ciepła w 2026: godziny taniej strefy, ceny w PGE, Tauronie, Enei i Enerdze, przykład wyliczenia i kiedy to się opłaca.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/taryfa-g12-pompa-ciepla/","image":"https://pompa.woleoze.pl/docs/og/blog-taryfa-g12-pompa-ciepla.jpg"}
 </script>
@@ -26,13 +29,71 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Taryfa G12 a pompa ciepła: kiedy się opłaca w 2026</h1>
-    <p class="meta">12 grudnia 2026 · 4 min czytania</p>
-    <p class="lead">Pompa ciepła to zwykle największy odbiornik prądu w domu, więc taryfa ma znaczenie. W <b>G12</b> prąd w nocy i po południu jest o ok. 40% tańszy niż w G11, ale tylko wtedy, gdy pompa naprawdę pracuje w tych godzinach. Tu masz godziny stref, ceny na 2026, przykład wyliczenia i to, jak sprawdzić u siebie, ile prądu zużywasz w taniej strefie.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
+
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Taryfa G12 a pompa ciepła: kiedy się opłaca w 2026</h1>
+  <p class="meta">12 grudnia 2026 · 4 min czytania</p>
+  <p class="lead">Pompa ciepła to zwykle największy odbiornik prądu w domu, więc taryfa ma znaczenie. W <b>G12</b> prąd w nocy i po południu jest o ok. 40% tańszy niż w G11, ale tylko wtedy, gdy pompa naprawdę pracuje w tych godzinach. Tu masz godziny stref, ceny na 2026, przykład wyliczenia i to, jak sprawdzić u siebie, ile prądu zużywasz w taniej strefie.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#godziny-taniej-strefy-g12-w-2026">Godziny taniej strefy G12 w 2026</a></li><li><a href="#ceny-pradu-g12-i-g11-w-2026">Ceny prądu G12 i G11 w 2026</a></li><li><a href="#przyklad-dom-w-ktorym-pompa-zuzywa-5000-kwh-rocz">Przykład: dom, w którym pompa zużywa 5000 kWh rocznie</a></li><li><a href="#jak-przesunac-prace-pompy-do-taniej-strefy">Jak przesunąć pracę pompy do taniej strefy</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul>
       <li>G12 u PGE, Tauron i Energa: tanio 13–15 i 22–6. Enea: 8 godzin w oknie 22–7 i 2 godziny w oknie 13–17. G12w dodatkowo całe weekendy i święta.</li>
       <li>Strefa tania z dystrybucją kosztuje średnio ok. 0,60 zł/kWh brutto, G11 ok. 1,02 zł/kWh (wyliczenie globenergia.pl na 2026).</li>
@@ -40,36 +101,36 @@
       <li>Najpierw zmierz, potem zmieniaj taryfę.</li>
     </ul></div>
 
-    <h2>Godziny taniej strefy G12 w 2026</h2>
-    <table><tr><th>Operator</th><th>G12: tania strefa</th><th>G12w: dodatkowo</th></tr>
+    <h2 id="godziny-taniej-strefy-g12-w-2026">Godziny taniej strefy G12 w 2026</h2>
+    <div class="tabwrap"><table><tr><th>Operator</th><th>G12: tania strefa</th><th>G12w: dodatkowo</th></tr>
       <tr><td>PGE</td><td>13–15 i 22–6</td><td>weekendy i święta całe</td></tr>
       <tr><td>Tauron</td><td>13–15 i 22–6</td><td>weekendy i święta całe</td></tr>
       <tr><td>Energa</td><td>13–15 i 22–6</td><td>weekendy i święta całe</td></tr>
       <tr><td>Enea</td><td>8 kolejnych godzin w oknie 22–7 i 2 w oknie 13–17 (wyznacza operator)</td><td>w dni robocze 21–6, weekendy całe</td></tr>
-    </table>
+    </table></div>
     <p>Portale podają te godziny różnie, a niektóre operatory przesuwają je latem. Ostateczne źródło to tabela stref w taryfie Twojego operatora sieci na 2026 rok.</p>
 
-    <h2>Ceny prądu G12 i G11 w 2026</h2>
+    <h2 id="ceny-pradu-g12-i-g11-w-2026">Ceny prądu G12 i G11 w 2026</h2>
     <p>Od 2026 roku nie ma już zamrożenia cen. Prezes URE zatwierdził taryfy sprzedawców: średnio 495,16 zł/MWh netto za samą energię, a dystrybucja podrożała średnio o 9,36%.</p>
-    <table><tr><th>Sama energia, brutto</th><th>G12 dzień</th><th>G12 noc</th></tr>
+    <div class="tabwrap"><table><tr><th>Sama energia, brutto</th><th>G12 dzień</th><th>G12 noc</th></tr>
       <tr><td>PGE</td><td>0,7018 zł</td><td>0,4635 zł</td></tr>
       <tr><td>Tauron</td><td>0,67 zł</td><td>0,51 zł</td></tr>
       <tr><td>Enea</td><td>0,7170 zł</td><td>0,4205 zł</td></tr>
       <tr><td>Energa</td><td>0,7182 zł</td><td>0,4678 zł</td></tr>
-    </table>
+    </table></div>
     <p>Do tego dochodzi dystrybucja. Według wyliczenia globenergia.pl strefa tania G12 z dystrybucją kosztuje średnio ok. 0,60 zł/kWh brutto, a G11 ok. 1,02 zł/kWh. Tania strefa jest więc o ok. 41% tańsza niż G11 (od 34% w Tauronie do 47% w PGE).</p>
     <p>Od 24.08.2024 duzi sprzedawcy muszą też oferować umowę z ceną dynamiczną (godzinowe ceny z giełdy). Wymaga licznika zdalnego odczytu.</p>
 
-    <h2>Przykład: dom, w którym pompa zużywa 5000 kWh rocznie</h2>
+    <h2 id="przyklad-dom-w-ktorym-pompa-zuzywa-5000-kwh-rocz">Przykład: dom, w którym pompa zużywa 5000 kWh rocznie</h2>
     <p>Założenia (szacunek, nie oferta): G11 1,02 zł/kWh, tania strefa G12 0,60 zł/kWh, droga strefa G12 ok. 1,15 zł/kWh brutto.</p>
-    <table><tr><th>Wariant</th><th>Średnia cena kWh</th><th>Rocznie</th></tr>
+    <div class="tabwrap"><table><tr><th>Wariant</th><th>Średnia cena kWh</th><th>Rocznie</th></tr>
       <tr><td>G11</td><td>1,02 zł</td><td>ok. 5100 zł</td></tr>
       <tr><td>G12, 70% w taniej strefie</td><td>0,765 zł</td><td>ok. 3825 zł (−25%)</td></tr>
       <tr><td>G12, 40% w taniej strefie</td><td>0,93 zł</td><td>ok. 4650 zł (−9%)</td></tr>
-    </table>
+    </table></div>
     <p>Cała różnica zależy od jednej liczby: jaki procent prądu pompy idzie w taniej strefie. Tej liczby nie zgadniesz z rachunku, bo rachunek obejmuje cały dom.</p>
 
-    <h2>Jak przesunąć pracę pompy do taniej strefy</h2>
+    <h2 id="jak-przesunac-prace-pompy-do-taniej-strefy">Jak przesunąć pracę pompy do taniej strefy</h2>
     <ul>
       <li><b>Ciepła woda w oknie 13–15.</b> To najcieplejsza pora dnia, więc COP jest wyższy, a prąd tańszy. Podwójny zysk.</li>
       <li><b>Podłogówka jako magazyn.</b> Wylewka 6–8 cm trzyma ciepło kilka godzin. Podnieś zadaną o 1–2°C w taniej strefie, nie więcej.</li>
@@ -81,10 +142,10 @@
     <div class="wskrocie"><b>Ile prądu Twoja pompa zużywa w taniej strefie?</b>
       <p>Rachunek tego nie pokaże. Pro w dodatku <b>Pompa w HA</b> liczy koszt ogrzewania godzina po godzinie: każdą godzinę w jej cenie, z Twoimi stawkami taniej i drogiej strefy oraz oknami taryfy. Potrzebny jest licznik prądu pompy w Home Assistant. Po tygodniu widzisz, ile realnie zostawiasz w drogich godzinach i czy G12 ma u Ciebie sens.</p>
       <p><b>Start kosztuje 0 zł</b> (odczyty i panel). Pro z kosztami w zł, COP, raportem i alarmami: 149 zł. Gotowy zestaw z modułem: od 499 zł. Moduł pasuje do pomp na płycie Midea (Rotenso Aquami, Kaisai Arctic, Galmet Prima i inne); dla kilku innych marek Pro działa na ich integracji.</p>
-      <p><a href="/sprawdz/?src=blog-taryfa-g12">📷 Sprawdź swoją pompę za 0 zł →</a></p>
+      <p><a href="/sprawdz/?src=blog-taryfa-g12">Sprawdź swoją pompę za 0 zł →</a></p>
     </div>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Czy G12 opłaca się z pompą ciepła?</h3><p>Zwykle tak, jeśli większość pracy pompy wypada w taniej strefie. Przy 70% oszczędność to ok. 25% kosztu prądu pompy, przy 40% tylko ok. 9%.</p>
     <h3>G12 czy G12w do pompy ciepła?</h3><p>G12w ma tanie całe weekendy i święta, ale droższą strefę dzienną. Opłaca się, gdy w weekendy zużywasz dużo prądu, np. grzejesz wodę i dom na zapas.</p>
     <h3>W jakich godzinach jest tani prąd w G12?</h3><p>U PGE, Tauron i Energa 13–15 i 22–6. Enea wyznacza 8 godzin w nocy i 2 po południu. Sprawdź taryfę swojego operatora.</p>
@@ -101,18 +162,31 @@
       <li>Enerad.pl: strefy czasowe w taryfach domowych; Gramwzielone.pl: taryfa dynamiczna.</li>
       <li>Wyliczenie przykładu: własne, na liczbach z tabel powyżej.</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/temperatura-zasilania-a-cop/">Temperatura zasilania a COP</a></li><li><a href="/blog/cwu-pompa-ciepla-nastawy/">Nastawy CWU w pompie ciepła</a></li><li><a href="/blog/cop-pompy-ciepla-zima/">COP pompy ciepła zimą</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

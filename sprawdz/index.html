@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/sprawdz/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -20,94 +21,88 @@
 <title>Czy Twoja pompa pasuje? – Pompa w HA</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Wrzuć zdjęcie tabliczki znamionowej pompy ciepła albo sterownika. Odczytamy markę i model i od razu powiemy, czy moduł Pompa w HA do niej pasuje.">
-<style>
-  :root{--bg:#0d1117;--panel:#141b25;--line:#243041;--txt:#dde5f1;--mut:#8b9ab3;--acc:#5cb8ff;--ok:#3ecf8e;--bad:#ff6b7a;--warn:#f0b35a;--code:#0a0f16;--zl:linear-gradient(135deg,#ffe066,#ffb627 55%,#ff8f1f)}
-  *{box-sizing:border-box}
-  html{overflow-x:clip;scroll-padding-top:56px}
-  html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif}
-  main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
-  .wroc{color:var(--mut);text-decoration:none;font-size:14px}.wroc:hover{color:var(--txt)}
-  h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:14px 0 8px;letter-spacing:-.02em}
-  h1 em{font-style:normal;background:linear-gradient(90deg,#3cc8ff,#3fe08a);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{color:var(--mut);margin:0 0 20px}
-  section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
-  .strefa{display:block;border:2px dashed #33465f;border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
-  .strefa:hover,.strefa.nad{border-color:var(--acc);background:rgba(92,184,255,.06)}
-  .strefa b{display:block;font-size:18px;margin:6px 0 4px}
-  .strefa small{color:var(--mut)}
-  .strefa .ik{font-size:40px;line-height:1}
-  #pliki{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-  .miniatury{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .miniatury:empty{display:none}
-  .min{position:relative;width:92px;height:92px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--code)}
-  .min img{width:100%;height:100%;object-fit:cover;display:block}
-  .min button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:15px;line-height:26px;padding:0;cursor:pointer}
-  .podpowiedzi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:14px;font-size:14px;color:var(--mut)}
-  .podpowiedzi div{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-  .podpowiedzi b{color:var(--txt)}
-  label.opis{display:block;margin-top:16px;font-size:14px;color:var(--mut)}
-  textarea{width:100%;margin-top:6px;min-height:76px;resize:vertical;background:var(--code);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;line-height:1.45}
-  textarea:focus{outline:none;border-color:var(--acc)}
-  .akcja{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;border-radius:12px;padding:14px 22px;font-family:inherit;font-size:16px;line-height:1.2;font-weight:800;text-decoration:none;color:#1f1300;background:var(--zl);box-shadow:0 8px 24px rgba(255,170,40,.25)}
-  .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
-  .btn.drugi{background:#1b2534;color:var(--txt);border:1px solid var(--line);box-shadow:none;font-weight:700}
-  .btn.drugi:hover{border-color:var(--acc)}
-  .btn:focus-visible,textarea:focus-visible,.strefa:focus-within{outline:2px solid var(--acc);outline-offset:2px}
-  .info{font-size:13px;color:var(--mut);margin:12px 0 0}
-  .info a{color:var(--mut)}
-  .blad{color:var(--bad);font-size:15px;margin-top:12px}
-  .blad:empty{display:none}
-  .czeka{display:none;align-items:center;gap:12px;color:var(--mut);margin-top:14px}
-  .czeka.wid{display:flex}
-  .krec{width:22px;height:22px;border:3px solid #2b3a52;border-top-color:var(--acc);border-radius:50%;animation:k 0.8s linear infinite}
-  @keyframes k{to{transform:rotate(360deg)}}
-  #wynik{display:none;scroll-margin-top:56px}
-  #wynik.wid{display:block}
-  .werdykt{display:flex;gap:14px;align-items:flex-start}
-  .werdykt .ik{font-size:38px;line-height:1}
-  .werdykt h2{margin:0 0 4px;font-size:22px;line-height:1.2}
-  .werdykt p{margin:0;color:var(--txt)}
-  #wynik.pasuje{border-color:rgba(62,207,142,.6)}#wynik.powinno{border-color:rgba(62,207,142,.4)}
-  #wynik.testy{border-color:rgba(240,179,90,.6)}#wynik.integracja{border-color:rgba(92,184,255,.6)}
-  #wynik.nie{border-color:rgba(255,107,122,.5)}#wynik.nie_wiem{border-color:rgba(139,154,179,.6)}
-  dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0;font-size:14px}
-  dt{color:var(--mut)}dd{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
-  .brak{margin-top:12px;border-left:3px solid var(--warn);padding:8px 12px;background:rgba(240,179,90,.08);border-radius:6px;font-size:14px}
-  .brak:empty{display:none}
-  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .naMail{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-  .naMail .rzad{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
-  .naMail input[type=email]{flex:1 1 220px;min-width:0;background:var(--code);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:16px}
-  .naMail input[type=email]:focus{outline:none;border-color:var(--acc)}
-  .zgoda{display:flex;gap:9px;align-items:flex-start;margin-top:10px;font-size:13.5px;color:var(--mut);cursor:pointer}
-  .zgoda input{margin-top:3px;width:18px;height:18px;flex:none}
-  .mInfo{font-size:14.5px;margin-top:8px}.mInfo:empty{display:none}.mInfo.ok{color:var(--ok)}.mInfo.zle{color:var(--bad)}
-  .pewnosc{font-size:12px;color:var(--mut);margin-top:12px}
-  footer{margin-top:28px;color:var(--mut);font-size:13px;text-align:center}
-  footer a{color:var(--mut)}
-  /* baner grupy na Facebooku, przypięty u góry (jak na stronie głównej) */
-  .fbpas{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 16px;background:#1468e0;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-  .fbpas:hover{background:#0d55bd}
-  .fbpas:focus-visible{outline:3px solid var(--warn);outline-offset:-3px}
-  .fbpas b{font-weight:900}
-  .fbpas .dol{flex:none;background:#fff;color:#1468e0;border-radius:999px;padding:3px 12px;font-weight:900}
-  .fbpas .kr{display:none}
-  @media (max-width:640px){.fbpas .dl{display:none}.fbpas .kr{display:inline}.fbpas{padding:6px 12px;font-size:13.5px;gap:8px;height:36px}.fbpas .dol{padding:2px 10px}}
-  @media (max-width:520px){.btn{width:100%}.akcja{flex-direction:column;align-items:stretch}}
-</style>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
+<style>
+.narz section:first-of-type{display:block}.narz section:first-of-type>*{max-width:none}
+.strefa{display:flex;flex-direction:column;align-items:center;border:2px dashed #8fa2c2;border-radius:22px;background:#fff;padding:44px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}.strefa:hover,.strefa.nad{border-color:var(--zar);background:#fff7f2}.strefa:focus-within{outline:3px solid var(--zar);outline-offset:3px}.strefa b{font-size:26px;letter-spacing:-.025em;margin:12px 0 4px}.strefa small{color:var(--mut);font-size:16px}.strefa svg{color:var(--zar)}
+#pliki{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.miniatury{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.miniatury:empty{display:none}.min{position:relative;width:112px;height:112px;border-radius:14px;overflow:hidden;background:#fff}.min img{width:100%;height:100%;object-fit:cover}.min button{position:absolute;top:4px;right:4px;width:34px;height:34px;border-radius:50%;border:0;background:#0b1331;color:#fff;font-size:19px;line-height:1;cursor:pointer}
+.podpowiedzi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 34px;margin-top:28px;color:var(--mut);font-size:16px}.podpowiedzi b{color:var(--txt);font-size:17.5px}label.opis{display:block;margin-top:30px;font-weight:700}.arkusz textarea{margin-top:8px;min-height:96px;resize:vertical;font-weight:500}
+.info{font-size:14.5px;color:var(--mut);margin-top:18px!important;max-width:90ch}.czeka{display:none;align-items:center;gap:14px;margin-top:18px;font-weight:700}.czeka.wid{display:flex}.krec{width:26px;height:26px;border:3px solid #b9c8dd;border-top-color:var(--zar);border-radius:50%;animation:k .8s linear infinite}@keyframes k{to{transform:rotate(360deg)}}
+.narz #wynik{display:none;background:#fff;border:0;border-radius:22px;padding:32px;margin-top:10px;scroll-margin-top:90px}#wynik>*{max-width:none}.narz #wynik.wid{display:block}.werdykt{display:flex;gap:18px;align-items:flex-start}.werdykt .ik{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;line-height:1;color:#fff;background:#48557a}.werdykt h2{margin:4px 0 8px;font-size:32px}.werdykt p{color:var(--mut)}
+#wynik.pasuje .ik,#wynik.powinno .ik{background:#0b7449}#wynik.testy .ik{background:#855600}#wynik.integracja .ik{background:#1b5fb4}#wynik.nie .ik{background:#b9233a}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:26px 0 0}dt{color:var(--mut)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}.brak{background:var(--warnbg);border-radius:14px;padding:16px 20px;margin-top:20px}.brak:empty{display:none}.pewnosc{color:var(--mut);font-size:15px;margin-top:14px}
+.naMail{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}.naMail>b{font-size:20px;letter-spacing:-.02em}.naMail .rzad{display:flex;gap:10px;margin-top:12px}.arkusz .naMail input[type=email]{flex:1;min-width:0;min-height:54px}.zgoda{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:15px;color:var(--mut);cursor:pointer}.zgoda input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:#d4561c}.mInfo{margin-top:12px;font-weight:700}.mInfo:empty{display:none}
+@media(max-width:800px){.podpowiedzi{grid-template-columns:minmax(0,1fr)}.narz #wynik{padding:24px 20px;margin-inline:-6px}.naMail .rzad{flex-direction:column}.strefa{padding:34px 16px}}
+</style>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <a class="wroc" href="/">← Pompa w Home Assistant</a>
-  <h1>Czy Twoja pompa <em>pasuje?</em></h1>
-  <p class="lead">Zrób zdjęcie tabliczki znamionowej albo sterownika. Odczytamy markę i model i od razu powiemy, co dalej.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<header class="glowa" data-t="pompa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › Sprawdź pompę</nav>
+  <h1>Czy Twoja pompa pasuje?</h1>
+  <p class="lead">Zrób zdjęcie tabliczki znamionowej albo sterownika. Odczytamy markę i model i od razu powiemy, co dalej.</p>
+</div></header>
+<div class="arkusz"><div class="w narz">
   <section>
     <label class="strefa" id="strefa" for="pliki">
-      <span class="ik">📷</span>
+      <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="26" r="7.5"/></svg>
       <b>Dodaj zdjęcia (do 4)</b>
       <small>Kliknij, przeciągnij albo zrób zdjęcie telefonem</small>
       <input id="pliki" type="file" accept="image/*" multiple>
@@ -122,7 +117,7 @@
       <textarea id="opis" maxlength="1000" placeholder="np. Kaisai Arctic 10 kW, sterownik czarno-biały, mam Home Assistant na Raspberry"></textarea>
     </label>
     <div class="akcja">
-      <button class="btn" id="sprawdz" type="button" disabled>🔍 Sprawdź moją pompę</button>
+      <button class="btn" id="sprawdz" type="button" disabled>Sprawdź moją pompę</button>
     </div>
     <div class="czeka" id="czeka"><span class="krec"></span><span id="czekaTekst">Czytam tabliczkę…</span></div>
     <div class="blad" id="blad" role="alert"></div>
@@ -136,15 +131,14 @@
     <div class="cta" id="wCta"></div>
     <div class="pewnosc" id="wPewnosc"></div>
     <form class="naMail" id="naMail" novalidate>
-      <b>📧 Wyślij mi ten wynik na e-mail</b>
+      <b>Wyślij mi ten wynik na e-mail</b>
       <div class="rzad"><input id="mEmail" type="email" inputmode="email" autocomplete="email" placeholder="twoj@adres.pl" required><button class="btn" type="submit" id="mWyslij">Wyślij</button></div>
       <label class="zgoda"><input type="checkbox" id="mZgoda"> <span>Chcę dostawać od WOLEOZE.PL Sp. z o.o. e-maile o Pompie w HA: gdy moja pompa będzie obsługiwana, nowości i oferty. Zgodę mogę w każdej chwili wycofać.</span></label>
       <div class="mInfo" id="mInfo" role="status"></div>
       <p class="info">Adres zapisujemy razem z marką i modelem, żeby odpowiedzieć na Twoje zapytanie: bez zgody najwyżej 12 miesięcy, ze zgodą do jej wycofania. Wysyłka przez Brevo. <a href="/prywatnosc/">Prywatność</a></p>
     </form>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a></footer>
+</div></div>
 </main>
 <script>
 (() => {
@@ -159,11 +153,11 @@
     pro: ['https://buy.stripe.com/3cIeVd9SIgVa9rS6aL3Je03', 'Kupuję Pro · 149 zł', 'btn'],
     tester: ['/#testy', 'Zgłaszam się na testera', 'btn drugi'],
     inne: ['/#inne-marki', 'Jak działa Pro na mojej integracji', 'btn drugi'],
-    grupa: ['https://www.facebook.com/groups/pompacieplahomeassistant', '👥 Zapytaj w grupie', 'btn drugi'],
+    grupa: ['https://www.facebook.com/groups/pompacieplahomeassistant', 'Zapytaj w grupie', 'btn drugi'],
     lista: ['/#zgodnosc', 'Lista pomp, z którymi działa', 'btn drugi'],
-    znowu: ['#', '📷 Dodaj inne zdjęcie', 'btn drugi'],
-    oferta: ['', '✉️ Wyślij do nas: sprawdzimy i przygotujemy ofertę', 'btn'],
-    oferta2: ['', '✉️ Wolisz wycenę? Napisz do nas', 'btn drugi'],
+    znowu: ['#', 'Dodaj inne zdjęcie', 'btn drugi'],
+    oferta: ['', 'Wyślij do nas: sprawdzimy i przygotujemy ofertę', 'btn'],
+    oferta2: ['', 'Wolisz wycenę? Napisz do nas', 'btn drugi'],
   };
   // 15.11: zapytanie o ofertę mailem – gotowy temat i treść z odczytu (zdjęcia klient dołącza sam, nic nie zapisujemy)
   function mailOferta(r) {
@@ -174,12 +168,12 @@
     return `mailto:pompa@woleoze.pl?subject=${encodeURIComponent('Oferta: ' + nazwa)}&body=${encodeURIComponent(tresc)}`;
   }
   const WERDYKT = {
-    pasuje: ['✅', 'Pasuje', ['wifi', 'lan']],
-    powinno: ['🟢', 'Powinno pasować', ['wifi', 'lan', 'grupa']],
-    testy: ['🧪', 'W testach: szukamy pierwszego testera', ['oferta', 'tester', 'grupa']],
-    integracja: ['🔌', 'Działa z Licencją Pro', ['pro', 'oferta2', 'inne']],
-    nie: ['❌', 'Tej pompy na dziś nie obsługujemy', ['oferta', 'grupa']],
-    nie_wiem: ['📷', 'Potrzebuję wyraźniejszego zdjęcia', ['znowu', 'oferta2']],
+    pasuje: ['✓', 'Pasuje', ['wifi', 'lan']],
+    powinno: ['✓', 'Powinno pasować', ['wifi', 'lan', 'grupa']],
+    testy: ['?', 'W testach: szukamy pierwszego testera', ['oferta', 'tester', 'grupa']],
+    integracja: ['✓', 'Działa z Licencją Pro', ['pro', 'oferta2', 'inne']],
+    nie: ['✕', 'Tej pompy na dziś nie obsługujemy', ['oferta', 'grupa']],
+    nie_wiem: ['?', 'Potrzebuję wyraźniejszego zdjęcia', ['znowu', 'oferta2']],
   };
 
   function stan() {
@@ -248,7 +242,7 @@
     const dl = $('wDane'); dl.textContent = '';
     [['Marka', r.marka], ['Model', r.model_jednostki], ['Jednostka wewn.', r.model_wewnetrzny], ['Sterownik', r.sterownik], ['Czynnik', r.czynnik]]
       .filter(([, v]) => v && String(v).trim()).forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
-    $('wBrak').textContent = r.czego_brakuje ? `📷 ${r.czego_brakuje}` : '';
+    $('wBrak').textContent = r.czego_brakuje ? `${r.czego_brakuje}` : '';
     const c = $('wCta'); c.textContent = '';
     let lista = cta;
     if (r.werdykt === 'pasuje' || r.werdykt === 'powinno') lista = r.rekomendacja === 'zestaw_lan' ? ['lan', 'wifi'] : cta;
@@ -275,11 +269,23 @@
         body: JSON.stringify({ email, zgoda: $('mZgoda').checked, zrodlo: ZRODLO, wynik: { werdykt: r.werdykt, marka: r.marka, model: r.model_jednostki, wew: r.model_wewnetrzny, sterownik: r.sterownik, wyjasnienie: r.wyjasnienie } }) });
       const j = await odp.json().catch(() => ({}));
       if (!odp.ok || !j.ok) throw new Error(j.blad || 'Nie udało się wysłać.');
-      info.className = 'mInfo ok'; info.textContent = `✅ Wysłane na ${email}. Nie widzisz maila? Zajrzyj do spamu albo do Ofert.`;
+      info.className = 'mInfo ok'; info.textContent = `Wysłane na ${email}. Nie widzisz maila? Zajrzyj do spamu albo do Ofert.`;
     } catch (e) { info.className = 'mInfo zle'; info.textContent = e.message && !/fetch|network/i.test(e.message) ? e.message : 'Brak połączenia. Spróbuj ponownie.'; $('mWyslij').disabled = false; }
   });
 })();
 </script>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

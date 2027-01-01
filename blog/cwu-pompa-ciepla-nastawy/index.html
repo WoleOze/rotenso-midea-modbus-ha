@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/cwu-pompa-ciepla-nastawy/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>CWU z pompy ciepła: temperatura, harmonogram i legionella – Pompa w HA</title>
 <meta name="description" content="Jaką temperaturę ciepłej wody ustawić w pompie ciepła, jak często robić dezynfekcję przeciw legionelli i jak grzać CWU w tańszych godzinach G12.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"CWU z pompy ciepła: temperatura, harmonogram i legionella","description":"Jaką temperaturę ciepłej wody ustawić w pompie ciepła, jak często robić dezynfekcję przeciw legionelli i jak grzać CWU w tańszych godzinach G12.","datePublished":"2026-11-15","dateModified":"2026-11-15","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/cwu-pompa-ciepla-nastawy/","image":"https://pompa.woleoze.pl/docs/og/blog-cwu-pompa-ciepla-nastawy.jpg"}
 </script>
@@ -26,14 +29,71 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Ciepła woda z pompy ciepła: jaka temperatura, harmonogram i legionella</h1>
-    <p class="meta">15 listopada 2026 · 7 min czytania</p>
-    <p class="lead">Ciepłą wodę użytkową (CWU) z pompy ciepła ustawia się możliwie nisko: poradnik Polskiej Organizacji Rozwoju Technologii Pomp Ciepła (PORT PC) podaje jako przykład 42–44°C, bo im chłodniejsza woda, tym wydajniej pracuje pompa. Ryzyko bakterii Legionella ogranicza się wtedy okresową dezynfekcją termiczną powyżej 60°C, na przykład raz w tygodniu. Zbiornik najlepiej ładować w tańszych godzinach taryfy, na przykład w G12 u TAURON Dystrybucja to 22:00–6:00 i 13:00–15:00.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa" data-t="kotlownia"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Ciepła woda z pompy ciepła: jaka temperatura, harmonogram i legionella</h1>
+  <p class="meta">15 listopada 2026 · 7 min czytania</p>
+  <p class="lead">Ciepłą wodę użytkową (CWU) z pompy ciepła ustawia się możliwie nisko: poradnik Polskiej Organizacji Rozwoju Technologii Pomp Ciepła (PORT PC) podaje jako przykład 42–44°C, bo im chłodniejsza woda, tym wydajniej pracuje pompa. Ryzyko bakterii Legionella ogranicza się wtedy okresową dezynfekcją termiczną powyżej 60°C, na przykład raz w tygodniu. Zbiornik najlepiej ładować w tańszych godzinach taryfy, na przykład w G12 u TAURON Dystrybucja to 22:00–6:00 i 13:00–15:00.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#jaka-temperatura-cieplej-wody-z-pompy-ciepla">Jaka temperatura ciepłej wody z pompy ciepła</a></li><li><a href="#legionella-od-jakiej-temperatury-rosnie-ryzyko">Legionella: od jakiej temperatury rośnie ryzyko</a></li><li><a href="#dezynfekcja-termiczna-cwu-funkcja-antylegionella">Dezynfekcja termiczna CWU (funkcja antylegionella)</a></li><li><a href="#harmonogram-cwu-w-taniej-taryfie-g12-i-g12w">Harmonogram CWU w taniej taryfie G12 i G12w</a></li><li><a href="#grzalka-w-zbiorniku-cwu-kiedy-sie-wlacza">Grzałka w zbiorniku CWU: kiedy się włącza</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul>
       <li>Typowa potrzebna temperatura CWU to 40–46°C (PORT PC). Każdy stopień więcej to niższa efektywność pompy.</li>
       <li>Legionella rozwija się w wodzie o temperaturze 20–50°C (Światowa Organizacja Zdrowia, WHO). Przy niskiej temperaturze CWU włącz dezynfekcję termiczną.</li>
@@ -42,7 +102,7 @@
       <li>Godziny tańszej strefy G12 i G12w sprawdź w taryfie swojego operatora sieci.</li>
     </ul></div>
 
-    <h2>Jaka temperatura ciepłej wody z pompy ciepła</h2>
+    <h2 id="jaka-temperatura-cieplej-wody-z-pompy-ciepla">Jaka temperatura ciepłej wody z pompy ciepła</h2>
     <p>Poradnik PORT PC „Pompuj ciepło z głową” (część II, 2024) przyjmuje, że potrzebna temperatura ciepłej wody to zwykle 40–46°C. Radzi zadać pompie możliwie niską wartość, na przykład 42–44°C.</p>
     <p>Powód: im mniejsza różnica między wodą zimną a zadaną, tym wyższa efektywność pompy i mniejsze straty ciepła. Ten sam poradnik podaje, że uśredniona sezonowa efektywność (SCOP, czyli COP, współczynnik efektywności, uśredniony za sezon) przy grzaniu CWU wynosi 2,5–3,6 i jest niższa niż przy ogrzewaniu domu.</p>
     <p>Ustawienie 60 czy 65°C według PORT PC wymusza częste włączanie grzałki elektrycznej. Pompa ma wtedy problem, żeby sama dogrzać wodę do takiej temperatury.</p>
@@ -52,14 +112,14 @@
     <p>Wysoka temperatura wody to niski COP. Więcej o tej zależności w artykule <a href="/blog/temperatura-zasilania-a-cop/">temperatura zasilania a COP</a>.</p>
     <p>Instrukcja Rotenso Aquami (Midea M-Thermal) podaje zakres pracy dla CWU od +12 do +60°C. Do dezynfekcji (fabrycznie 65°C) wymaga grzałki zbiornika albo dodatkowego źródła ciepła.</p>
 
-    <h2>Legionella: od jakiej temperatury rośnie ryzyko</h2>
+    <h2 id="legionella-od-jakiej-temperatury-rosnie-ryzyko">Legionella: od jakiej temperatury rośnie ryzyko</h2>
     <p>Legionella to bakteria, która może wywołać ciężkie zapalenie płuc. Zakażenie następuje przez wdychanie drobnych kropelek wody, na przykład pod prysznicem.</p>
     <p>Według WHO bakterie żyją i namnażają się w instalacjach wodnych w temperaturze 20–50°C, najlepiej w około 35°C. WHO zaleca utrzymywać ciepłą wodę powyżej 50°C, co wymaga, by woda wychodząca z podgrzewacza miała co najmniej 60°C.</p>
     <p>Polskie rozporządzenie w sprawie warunków technicznych, jakim powinny odpowiadać budynki (z 2002 r., § 120), wymagało, by instalacja dawała w punktach poboru wodę o temperaturze 55–60°C. Miała też umożliwiać okresową dezynfekcję, a do dezynfekcji termicznej potrzebne było 70–80°C w punktach poboru.</p>
     <p>To rozporządzenie utraciło moc 20 września 2026 r. Według stanu z początku października 2026 nowe przepisy nie zostały ogłoszone, a przez 18 miesięcy od tej daty projekty mogą być sporządzane według dotychczasowych zasad.</p>
     <p>Jest więc rozjazd: poradnik dla pomp ciepła mówi o 42–44°C na co dzień, a WHO i dawne przepisy o 55–60°C. Kompromis, który opisuje PORT PC, to niska temperatura na co dzień i regularny przegrzew wody.</p>
 
-    <h2>Dezynfekcja termiczna CWU (funkcja antylegionella)</h2>
+    <h2 id="dezynfekcja-termiczna-cwu-funkcja-antylegionella">Dezynfekcja termiczna CWU (funkcja antylegionella)</h2>
     <p>Funkcja antylegionella raz na jakiś czas podgrzewa cały zbiornik do wysokiej temperatury. PORT PC podaje przykład: raz w tygodniu powyżej 60°C. Poradnik radzi też zrobić taki przegrzew po dłuższej nieobecności, na przykład po powrocie z wakacji.</p>
     <p>Jeśli masz cyrkulację CWU, pamiętaj, że sam przegrzew zbiornika nie dogrzewa rur. Dlatego niektóre sterowniki włączają podczas dezynfekcji pompę cyrkulacyjną.</p>
 
@@ -80,7 +140,7 @@
     <p>W trybie URLOP POZA DOMEM dezynfekcja, jeśli jest włączona, odbywa się o 23:00 ostatniego dnia urlopu.</p>
     <div class="uwaga"><b>Parametry 1.x to nastawy serwisowe.</b> Ich zmiana to zadanie dla instalatora albo działanie na własną odpowiedzialność, z instrukcją w ręku. Według instrukcji sterownika po wyjściu z menu serwisanta jednostka się wyłącza: sprawdź potem, czy CWU i grzanie znów są włączone.</div>
 
-    <h2>Harmonogram CWU w taniej taryfie G12 i G12w</h2>
+    <h2 id="harmonogram-cwu-w-taniej-taryfie-g12-i-g12w">Harmonogram CWU w taniej taryfie G12 i G12w</h2>
     <p>Zbiornik CWU magazynuje ciepło, więc wodę można grzać wtedy, gdy prąd jest tańszy, a zużywać później. PORT PC radzi dopasować harmonogram do taryfy albo do produkcji z fotowoltaiki.</p>
     <p>Godziny tańszej strefy ustala operator sieci dystrybucyjnej. Przykład z taryfy TAURON Dystrybucja na 2026 rok:</p>
     <div class="tabwrap"><table>
@@ -107,11 +167,11 @@
 
     <div class="ramka"><b>Ciepła woda to jedno, a ogrzewanie domu drugie.</b> Temperaturę wody do grzejników i podłogówki wyznaczysz w <a href="/kalkulator-krzywej-grzewczej/">darmowym kalkulatorze krzywej grzewczej</a>: test na stałej wodzie, wykres i nastawy do sterownika.</div>
 
-    <h2>Grzałka w zbiorniku CWU: kiedy się włącza</h2>
+    <h2 id="grzalka-w-zbiorniku-cwu-kiedy-sie-wlacza">Grzałka w zbiorniku CWU: kiedy się włącza</h2>
     <p>W pompach Midea i Rotenso grzałka zbiornika (TBH) może się włączyć, gdy temperatura na dworze spadnie poniżej wartości <b>1.12 T4_TBH_ON</b> (fabrycznie 5°C) i sprężarka pracuje już dłużej niż <b>1.13 t_TBH_DELAY</b> (fabrycznie 30 min). Grzałka zamienia 1 kWh prądu na 1 kWh ciepła. Pompa przy grzaniu CWU daje średnio 2,5–3,6 kWh ciepła z 1 kWh prądu (SCOP według PORT PC).</p>
     <p>Jeśli grzałka pracuje często, PORT PC wskazuje dwie typowe przyczyny: za wysoką zadaną temperaturę CWU (60 czy 65°C) i duże zużycie ciepłej wody. Więcej w artykule <a href="/blog/grzalka-w-pompie-ciepla/">grzałka w pompie ciepła</a>.</p>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Jaką temperaturę ciepłej wody ustawić w pompie ciepła?</h3><p>Możliwie niską, która wystarcza domownikom. Poradnik PORT PC podaje, że potrzebna temperatura to zwykle 40–46°C, i jako przykład nastawy 42–44°C. Przy niskiej temperaturze włącz okresową dezynfekcję termiczną.</p>
     <h3>Jak często robić dezynfekcję termiczną CWU?</h3><p>PORT PC podaje przykład raz w tygodniu, z podgrzaniem wody powyżej 60°C, oraz dodatkowo po dłuższej nieobecności w domu. W pompach Midea i Rotenso fabryczna temperatura dezynfekcji to 65°C.</p>
     <h3>W jakiej temperaturze rozwija się Legionella?</h3><p>Według WHO bakterie Legionella żyją i namnażają się w wodzie o temperaturze 20–50°C, najlepiej w około 35°C.</p>
@@ -131,7 +191,7 @@
       <li>TAURON Dystrybucja, <a href="https://www.tauron-dystrybucja.pl/-/media/offer-documents/dystrybucja/aktualna-taryfa/wyciag-z-taryfy-td-sa-na-rok-2026-dla-odbiorcow-grup-g.ashx" rel="noopener">Wyciąg z taryfy na rok 2026 dla odbiorców grup G</a> (strefy czasowe G12, G12w, G12as).</li>
       <li>Instrukcja montażu i obsługi Rotenso Aquami AQM120X3 R13 (Midea M-Thermal): zakres pracy, tabela parametrów KONF. TRYB CWU, rozwiązywanie problemów (objaw 8). Instrukcja sterownika przewodowego Rotenso Reni (Midea KJRH-120H): rozdz. 6.3.1 (dezynfekcja), 6.4 (harmonogram), tryb urlopowy.</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul>
     <li><a href="/blog/grzalka-w-pompie-ciepla/">Grzałka w pompie ciepła</a></li>
@@ -142,11 +202,24 @@
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

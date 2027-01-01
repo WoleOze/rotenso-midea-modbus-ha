@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/glowice-termostatyczne-a-pompa-ciepla/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Głowice termostatyczne a pompa ciepła: odkręcać czy nie? – Pompa w HA</title>
 <meta name="description" content="Odkręcać głowice przy pompie ciepła czy nie? Regulacja pogodowa a głowice, pomieszczenie referencyjne, równoważenie i wpływ na przepływ oraz taktowanie.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Głowice termostatyczne a pompa ciepła: odkręcać czy nie?","description":"Odkręcać głowice przy pompie ciepła czy nie? Regulacja pogodowa a głowice, pomieszczenie referencyjne, równoważenie i wpływ na przepływ oraz taktowanie.","datePublished":"2026-11-15","dateModified":"2026-11-15","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/glowice-termostatyczne-a-pompa-ciepla/","image":"https://pompa.woleoze.pl/docs/og/blog-glowice-termostatyczne-a-pompa-ciepla.jpg"}
 </script>
@@ -26,14 +29,71 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Głowice termostatyczne a pompa ciepła: odkręcać czy nie</h1>
-    <p class="meta">15 listopada 2026 · 7 min czytania</p>
-    <p class="lead">Odkręcać, przynajmniej na czas ustawiania krzywej grzewczej i w pomieszczeniu, według którego regulujesz dom. Przy pompie ciepła temperaturą wody steruje krzywa pogodowa, a głowice mają tylko przycinać ciepło w pokojach, które mają być chłodniejsze. Gdy przykręcone głowice zamykają większość grzejników, pompie spada przepływ i częściej się włącza i wyłącza.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Głowice termostatyczne a pompa ciepła: odkręcać czy nie</h1>
+  <p class="meta">15 listopada 2026 · 7 min czytania</p>
+  <p class="lead">Odkręcać, przynajmniej na czas ustawiania krzywej grzewczej i w pomieszczeniu, według którego regulujesz dom. Przy pompie ciepła temperaturą wody steruje krzywa pogodowa, a głowice mają tylko przycinać ciepło w pokojach, które mają być chłodniejsze. Gdy przykręcone głowice zamykają większość grzejników, pompie spada przepływ i częściej się włącza i wyłącza.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#regulacja-pogodowa-a-regulacja-glowicami">Regulacja pogodowa a regulacja głowicami</a></li><li><a href="#odkrecic-glowice-kiedy-i-po-co">Odkręcić głowice: kiedy i po co</a></li><li><a href="#pomieszczenie-referencyjne">Pomieszczenie referencyjne</a></li><li><a href="#przykrecone-glowice-a-przeplyw-i-taktowanie">Przykręcone głowice a przepływ i taktowanie</a></li><li><a href="#rownowazenie-hydrauliczne-zamiast-przykrecania-g">Równoważenie hydrauliczne zamiast przykręcania głowic</a></li><li><a href="#jak-ustawic-glowice-przy-pompie-ciepla-krok-po-k">Jak ustawić głowice przy pompie ciepła, krok po kroku</a></li><li><a href="#podlogowka-silowniki-i-termostaty-w-pokojach">Podłogówka: siłowniki i termostaty w pokojach</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul>
       <li>Na czas ustawiania krzywej odkręć wszystkie głowice do oporu. Tak radzi poradnik Polskiej Organizacji Rozwoju Technologii Pomp Ciepła (PORT PC).</li>
       <li>Krzywą ustaw tak, żeby było ciepło w najzimniejszym pokoju. Dopiero potem przycinaj głowicami pokoje za ciepłe.</li>
@@ -42,21 +102,21 @@
       <li>Za dużo zamkniętych grzejników naraz to mniejszy przepływ, krótsze cykle sprężarki i ryzyko błędu przepływu.</li>
     </ul></div>
 
-    <h2>Regulacja pogodowa a regulacja głowicami</h2>
+    <h2 id="regulacja-pogodowa-a-regulacja-glowicami">Regulacja pogodowa a regulacja głowicami</h2>
     <p>W domu z pompą ciepła działają zwykle dwa regulatory naraz.</p>
     <p><b>Regulacja pogodowa</b> (krzywa grzewcza) ustawia temperaturę wody w całej instalacji na podstawie temperatury na dworze. Im zimniej, tym cieplejsza woda. Pompa nie wie, ile stopni masz w pokoju, ale jeśli krzywa jest dobrze dobrana, w domu i tak robi się tyle, ile trzeba.</p>
     <p><b>Głowica termostatyczna</b> pilnuje jednego grzejnika. Gdy w pokoju robi się cieplej niż nastawa, przymyka zawór i przez grzejnik płynie mniej wody.</p>
     <p>Kłopot zaczyna się, gdy oba regulatory chcą robić to samo. Jeśli krzywa daje za ciepłą wodę, a głowice przykręcają grzejniki, dom ma właściwą temperaturę, ale pompa pracuje na zbyt gorącej wodzie. A im cieplejsza woda, tym niższy COP (współczynnik efektywności, czyli ile ciepła pompa daje z 1 kWh prądu). Więcej o tym w artykule <a href="/blog/temperatura-zasilania-a-cop/">temperatura zasilania a COP</a>.</p>
     <p>Kolejność jest więc taka: najpierw krzywa robi większość pracy, a głowice tylko przycinają.</p>
 
-    <h2>Odkręcić głowice: kiedy i po co</h2>
+    <h2 id="odkrecic-glowice-kiedy-i-po-co">Odkręcić głowice: kiedy i po co</h2>
     <p>Poradnik PORT PC „Pompuj ciepło z głową” (część II, 2024) radzi, żeby przy instalacji grzejnikowej na początku sezonu odkręcić głowice termostatyczne do końca i co kilka dni porównywać temperaturę w pomieszczeniach z zadaną. Dopiero na tej podstawie poprawia się krzywą.</p>
     <p>Powód jest prosty. Jeśli głowice są przykręcone, nie widać, czy w pokoju jest ciepło dzięki krzywej, czy dzięki temu, że zawór się otworzył albo zamknął. Krzywej nie da się wtedy ocenić.</p>
     <p>Tak samo działa test na stałej wodzie, od którego zaczyna się wyznaczanie krzywej: głowice odkręcone, siłowniki podłogówki otwarte, termostat pokojowy ustawiony tak wysoko, żeby nie wyłączał grzania. Szczegóły są w artykule <a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">jak wyznaczyć krzywą grzewczą</a>.</p>
 
     <div class="ramka"><b>Masz odkręcone głowice? To dobry moment na test.</b> <a href="/kalkulator-krzywej-grzewczej/">Darmowy kalkulator krzywej grzewczej</a>: wpisujesz temperatury z kilku dni na stałej wodzie i dostajesz krzywą oraz nastawy do sterownika.</div>
 
-    <h2>Pomieszczenie referencyjne</h2>
+    <h2 id="pomieszczenie-referencyjne">Pomieszczenie referencyjne</h2>
     <p>Pomieszczenie referencyjne to pokój, według którego oceniasz, czy krzywa jest dobra. Grzejniki w nim są otwarte (bez głowic albo z głowicami odkręconymi do końca). Jeśli masz termostat pokojowy albo czujnik temperatury, to właśnie tam.</p>
     <p>Jak je wybrać:</p>
     <ul>
@@ -67,7 +127,7 @@
     <p>Taki dobór opisuje raport EA Technology dla brytyjskiego Energy Saving Trust (2011). W domu testowym autorzy zaproponowali przeniesienie strefy referencyjnej z przedpokoju do salonu z jadalnią. Najmniejsza moc oddawana przez otwarte grzejniki wzrosłaby wtedy z 745 W do 1738 W, a najmniejsza objętość wody w obiegu z około 21 do około 40 litrów. Jednocześnie ostrzegli, żeby nie wybierać pokoju z kominkiem.</p>
     <p>Instrukcja pomp Midea i Rotenso mówi to samo o termostacie pokojowym: trzymać go z dala od źródeł ciepła.</p>
 
-    <h2>Przykręcone głowice a przepływ i taktowanie</h2>
+    <h2 id="przykrecone-glowice-a-przeplyw-i-taktowanie">Przykręcone głowice a przepływ i taktowanie</h2>
     <p>Gdy kolejne pokoje osiągają nastawę, głowice przymykają zawory. Spada wtedy ilość ciepła, którą instalacja może oddać, i objętość wody, która krąży w obiegu. Pompa szybciej dogrzewa tę małą ilość wody, wyłącza się i po chwili znów startuje. To taktowanie, czyli zbyt częste włączanie i wyłączanie sprężarki (więcej w artykule <a href="/blog/taktowanie-pompy-ciepla/">taktowanie pompy ciepła</a>).</p>
     <p>Raport EA Technology mierzył to na pompie ze sprężarką o stałej prędkości. Gdy sprężarka pracowała w jednym cyklu krócej niż 3,5 minuty, COP spadał. Przy cyklach dłuższych niż 8 minut był zbliżony do pracy ciągłej. Autorzy piszą też, że producenci zwykle ograniczają liczbę startów do około 6 na godzinę, żeby chronić sprężarkę.</p>
     <p>Nowsze badanie Uniwersytetu Salford (2026), prowadzone w domu testowym w komorze klimatycznej na pompie z grzejnikami, pokazało, że głowice przycinające temperaturę w pokojach obniżyły zużycie energii na ogrzewanie o 6–8% bez pogorszenia sprawności pompy. Ale z zastrzeżeniem: przynajmniej jeden grzejnik ma zostać otwarty albo instalacja potrzebuje zaworu obejściowego (bypassu), bo pompa potrzebuje stałego przepływu.</p>
@@ -88,13 +148,13 @@
     <p>Gdy przepływ spadnie za nisko, pompa zgłasza błąd przepływu wody. Wśród przyczyn instrukcja wymienia między innymi zamknięte zawory, zapchany filtr i powietrze w instalacji.</p>
     <p>Aktualny przepływ (w m³/h) sterownik pokazuje w menu PARAMETR OPERACJI. Producent zaznacza, że to wartość wyliczana, z odchyłką do 15%.</p>
 
-    <h2>Równoważenie hydrauliczne zamiast przykręcania głowic</h2>
+    <h2 id="rownowazenie-hydrauliczne-zamiast-przykrecania-g">Równoważenie hydrauliczne zamiast przykręcania głowic</h2>
     <p>Jeśli jeden pokój jest za ciepły, a drugi za zimny, kusi, żeby przykręcić głowicę w ciepłym i podnieść krzywą dla zimnego. Tak pompa pracuje na cieplejszej wodzie niż potrzeba, a głowice cały czas dławią przepływ.</p>
     <p>Właściwe rozwiązanie to równoważenie hydrauliczne. Polega na takim ustawieniu zaworów, żeby każdy grzejnik dostawał tyle wody, ile potrzebuje. W grzejnikach robi się to nastawami na wkładkach zaworów termostatycznych albo na zaworach powrotnych, w podłogówce na rozdzielaczu.</p>
     <p>Portal GLOBEnergia pisze wprost: bez równoważenia część grzejników może być przegrzewana, a inne niedogrzane, a równoważenie wymaga obliczeń projektowych i często specjalistycznych narzędzi pomiarowych. To zadanie dla instalatora.</p>
     <p>Badanie z Salford podsumowuje to podobnie: głowice to dodatek do dobrze dobranej temperatury wody i zrównoważonej instalacji, a nie ich zamiennik.</p>
 
-    <h2>Jak ustawić głowice przy pompie ciepła, krok po kroku</h2>
+    <h2 id="jak-ustawic-glowice-przy-pompie-ciepla-krok-po-k">Jak ustawić głowice przy pompie ciepła, krok po kroku</h2>
     <ol>
       <li><b>Odkręć wszystkie głowice do końca.</b> Siłowniki podłogówki zdejmij albo otwórz.</li>
       <li><b>Ustaw krzywą</b> tak, żeby w najzimniejszym pokoju, w którym chcesz mieć ciepło, była właściwa temperatura. Zmieniaj ją po trochu i oceniaj po dobie lub dwóch.</li>
@@ -105,11 +165,11 @@
     </ol>
     <p>Liczbę startów sprężarki i przepływ najłatwiej śledzić w historii. Bez tego zostaje obserwacja jednostki zewnętrznej i zapisywanie godzin.</p>
 
-    <h2>Podłogówka: siłowniki i termostaty w pokojach</h2>
+    <h2 id="podlogowka-silowniki-i-termostaty-w-pokojach">Podłogówka: siłowniki i termostaty w pokojach</h2>
     <p>Przy podłogówce rolę głowic grają siłowniki na rozdzielaczu sterowane termostatami w pokojach. Zasada jest ta sama.</p>
     <p>Podłoga reaguje wolno. Termostat zamyka pętlę, gdy pokój jest już nagrzany, a wylewka i tak oddaje jeszcze przez pewien czas zgromadzone ciepło. Tym bardziej obowiązuje tu kolejność z grzejników: temperaturę ustala krzywa, termostaty przycinają tylko tam, gdzie ma być chłodniej, a pętle w pomieszczeniu referencyjnym zostają otwarte. O różnicach między podłogówką a grzejnikami piszemy w artykule <a href="/blog/krzywa-grzewcza-podlogowka-grzejniki/">krzywa grzewcza: podłogówka a grzejniki</a>.</p>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Czy przy pompie ciepła trzeba zdjąć głowice termostatyczne?</h3><p>Nie trzeba ich zdejmować. Na czas ustawiania krzywej grzewczej odkręć je do końca, a potem zostaw otwarte w pomieszczeniu referencyjnym. W pozostałych pokojach mogą przycinać temperaturę, byle nie zamykały większości grzejników jednocześnie.</p>
     <h3>Dlaczego pompa ciepła często się włącza i wyłącza po przykręceniu głowic?</h3><p>Przykręcone głowice zmniejszają przepływ i objętość wody w obiegu. Pompa szybciej dogrzewa małą ilość wody, wyłącza się i zaraz startuje ponownie. To taktowanie sprężarki.</p>
     <h3>Co to jest pomieszczenie referencyjne?</h3><p>To pokój, według którego oceniasz krzywą grzewczą. Grzejniki są w nim otwarte, a jeśli masz termostat pokojowy, to stoi właśnie tam. Wybierz pokój bez kominka i bez mocnego słońca.</p>
@@ -127,7 +187,7 @@
       <li>GLOBEnergia, <a href="https://globenergia.pl/cieplo-w-domu-pod-kontrola-glowice-termostatyczne-i-rownowazenie-hydrauliczne/" rel="noopener">Ciepło w domu pod kontrolą: głowice termostatyczne i równoważenie hydrauliczne</a>, 10.04.2026.</li>
       <li>Instrukcja montażu i obsługi Rotenso Aquami AQM120X3 R13 (Midea M-Thermal): zakres przepływu wody, rozdz. 9.4.2 (objętość wody), kody błędów (rozdz. 13.4), termostat pokojowy.</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul>
     <li><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie pompy ciepła</a></li>
@@ -138,11 +198,24 @@
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

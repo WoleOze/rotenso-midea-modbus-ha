@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/york-ykf-home-assistant/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Pompa ciepła York YKF w Home Assistant: podłączenie Modbus – Pompa w HA</title>
 <meta name="description" content="York YKF (6, 9 i 14 kW, R32) ma sterownik YKF-KJRH-120F z rodziny Midea, z zaciskami H1/H2. Jak sprawdzić model i podłączyć moduł do Home Assistant.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Pompa ciepła York YKF w Home Assistant: podłączenie Modbus","description":"York YKF (6, 9 i 14 kW, R32) ma sterownik YKF-KJRH-120F z rodziny Midea, z zaciskami H1/H2. Jak sprawdzić model i podłączyć moduł do Home Assistant.","datePublished":"2026-11-16","dateModified":"2026-11-16","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/york-ykf-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-york-ykf-home-assistant.jpg"}
 </script>
@@ -26,21 +29,78 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Pompa ciepła York YKF w Home Assistant: podłączenie przez Modbus</h1>
-    <p class="meta">16 listopada 2026 · 2 min czytania</p>
-    <p class="lead">Pompy York YKF (6, 9 i 14 kW na R32) mają sterownik ścienny YKF-KJRH-120F. To wersja sterownika Midea KJRH-120F z logo York, z tymi samymi zaciskami H1/H2 i tym samym menu serwisowym. Dlatego moduł Modbus podłączysz tak samo jak w Rotenso Aquami: dwiema żyłami do sterownika.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa" data-t="pompa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Pompa ciepła York YKF w Home Assistant: podłączenie przez Modbus</h1>
+  <p class="meta">16 listopada 2026 · 2 min czytania</p>
+  <p class="lead">Pompy York YKF (6, 9 i 14 kW na R32) mają sterownik ścienny YKF-KJRH-120F. To wersja sterownika Midea KJRH-120F z logo York, z tymi samymi zaciskami H1/H2 i tym samym menu serwisowym. Dlatego moduł Modbus podłączysz tak samo jak w Rotenso Aquami: dwiema żyłami do sterownika.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#york-ykf-a-midea">York YKF a Midea</a></li><li><a href="#jak-sprawdzic-swoja-pompe">Jak sprawdzić swoją pompę</a></li><li><a href="#jak-podlaczyc-modul">Jak podłączyć moduł</a></li><li><a href="#co-zobaczysz-w-home-assistant">Co zobaczysz w Home Assistant</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul><li>York YKF 6, 9 i 14 kW (R32): pasuje, to rodzina Midea M-Thermal.</li><li>Znak rozpoznawczy: sterownik YKF-KJRH-120F i pozycja 17.2 w menu serwisanta.</li><li>Moduł podłączasz w domu, do sterownika, a jednostki zewnętrznej nie otwierasz.</li></ul></div>
 
-    <h2>York YKF a Midea</h2>
+    <h2 id="york-ykf-a-midea">York YKF a Midea</h2>
     <p>Wiele marek sprzedaje pompy powietrze-woda zbudowane na tej samej płycie Midea M-Thermal. Najprościej poznać to po sterowniku ściennym: w York YKF nazywa się on YKF-KJRH-120F, czyli to sterownik Midea KJRH-120F z dopisanym prefiksem marki. Ma czarno-biały ekran, osiem przycisków i zaciski H1/H2 z tyłu.</p>
     <p>Zgodność York YKF z modułem znamy ze zgłoszeń użytkowników, którzy podłączyli te pompy przez Modbus. Przed zakupem prosimy o zdjęcie menu 17.2, żeby dobrać właściwe ustawienia.</p>
 
-    <h2>Jak sprawdzić swoją pompę</h2>
+    <h2 id="jak-sprawdzic-swoja-pompe">Jak sprawdzić swoją pompę</h2>
     <ul>
       <li><b>Tabliczka</b>: York YKF, moc 6, 9 albo 14 kW, czynnik R32.</li>
       <li><b>Sterownik</b>: na obudowie albo z tyłu oznaczenie YKF-KJRH-120F, zaciski H1 i H2.</li>
@@ -49,7 +109,7 @@
 
     <div class="ramka"><b>Masz Yorka?</b> <a href="/sprawdz/?src=blog-york">Wrzuć zdjęcie tabliczki albo sterownika</a>, odpowiedź dostaniesz od razu.</div>
 
-    <h2>Jak podłączyć moduł</h2>
+    <h2 id="jak-podlaczyc-modul">Jak podłączyć moduł</h2>
     <ol>
       <li>W menu serwisanta (hasło z instrukcji, zwykle 234) ustaw <code>17.2 ADRES HMI DLA BMS</code> = 1 i <code>17.1 HMI SET</code> = GŁÓWNA. Po wyjściu z menu pompa się wyłącza, włącz ją z powrotem.</li>
       <li>Podłącz dwie żyły z tyłu sterownika: H2 do A+, H1 do B− modułu RS-485.</li>
@@ -58,7 +118,7 @@
     </ol>
     <p>Gotowy zestaw przyjeżdża wgrany i sprawdzony (<a href="/instrukcja/">instrukcja montażu</a>). Wolisz złożyć moduł sam? Zobacz <a href="/wlasny-modul/">Pro na własnym module</a>.</p>
 
-    <h2>Co zobaczysz w Home Assistant</h2>
+    <h2 id="co-zobaczysz-w-home-assistant">Co zobaczysz w Home Assistant</h2>
     <ul>
       <li>temperatury: zewnętrzna, zasilania, powrotu, ciepłej wody,</li>
       <li>przepływ wody, częstotliwość sprężarki, pracę grzałki i odszraniania,</li>
@@ -67,7 +127,7 @@
     </ul>
 
     
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Czy York YKF działa z Home Assistant?</h3><p>Tak. York YKF ma sterownik YKF-KJRH-120F z zaciskami H1/H2 i menu 17.2, więc moduł Modbus podłącza się dwiema żyłami do sterownika.</p>
     <h3>Czy ktoś już to podłączył?</h3><p>Zgodność znamy ze zgłoszeń użytkowników. Przed zakupem prosimy o zdjęcie menu 17.2, żeby dobrać właściwe ustawienia.</p>
     <h3>Czy trzeba otwierać jednostkę zewnętrzną?</h3><p>Nie. Moduł podpina się do sterownika ściennego w domu.</p>
@@ -79,18 +139,31 @@
 
     <h2>Źródła</h2>
     <ul class="zrodla"><li><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Lista zgodności Pompa w HA</a> (stan 12.11.2026)</li></ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami w Home Assistant</a></li><li><a href="/blog/de-dietrich-modena-home-assistant/">De Dietrich Modena w Home Assistant</a></li><li><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie pompy ciepła</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

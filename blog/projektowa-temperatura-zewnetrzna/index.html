@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/projektowa-temperatura-zewnetrzna/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Projektowa temperatura zewnętrzna: strefy w Polsce – Pompa w HA</title>
 <meta name="description" content="Strefy klimatyczne w Polsce: −16, −18, −20, −22 i −24°C. Ile godzin w roku jest tak zimno, co to punkt biwalentny i jak dobrać moc pompy ciepła.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Projektowa temperatura zewnętrzna: strefy w Polsce","description":"Strefy klimatyczne w Polsce: −16, −18, −20, −22 i −24°C. Ile godzin w roku jest tak zimno, co to punkt biwalentny i jak dobrać moc pompy ciepła.","datePublished":"2026-11-15","dateModified":"2026-11-15","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/projektowa-temperatura-zewnetrzna/","image":"https://pompa.woleoze.pl/docs/og/blog-projektowa-temperatura-zewnetrzna.jpg"}
 </script>
@@ -26,22 +29,79 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Projektowa temperatura zewnętrzna w Polsce: strefy klimatyczne i co z nich wynika dla pompy ciepła</h1>
-    <p class="meta">15 listopada 2026 · 6 min czytania</p>
-    <p class="lead">Projektowa temperatura zewnętrzna to mróz, dla którego liczy się potrzebną moc ogrzewania domu. Załącznik krajowy do normy PN-EN 12831 dzieli Polskę na pięć stref: −16, −18, −20, −22 i −24°C. Dla pompy ciepła ta liczba wyznacza najzimniejszy punkt krzywej grzewczej i moc potrzebną w największy mróz, choć tak zimnych godzin jest w roku niewiele.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Projektowa temperatura zewnętrzna w Polsce: strefy klimatyczne i co z nich wynika dla pompy ciepła</h1>
+  <p class="meta">15 listopada 2026 · 6 min czytania</p>
+  <p class="lead">Projektowa temperatura zewnętrzna to mróz, dla którego liczy się potrzebną moc ogrzewania domu. Załącznik krajowy do normy PN-EN 12831 dzieli Polskę na pięć stref: −16, −18, −20, −22 i −24°C. Dla pompy ciepła ta liczba wyznacza najzimniejszy punkt krzywej grzewczej i moc potrzebną w największy mróz, choć tak zimnych godzin jest w roku niewiele.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#co-to-jest-projektowa-temperatura-zewnetrzna">Co to jest projektowa temperatura zewnętrzna</a></li><li><a href="#strefy-klimatyczne-w-polsce-wedlug-pn-en-12831">Strefy klimatyczne w Polsce według PN-EN 12831</a></li><li><a href="#normy-sie-starzeja-nowe-temperatury-z-danych-199">Normy się starzeją: nowe temperatury z danych 1991–2020</a></li><li><a href="#ile-godzin-w-roku-jest-naprawde-tak-zimno">Ile godzin w roku jest naprawdę tak zimno</a></li><li><a href="#punkt-biwalentny-od-kiedy-pompa-potrzebuje-pomoc">Punkt biwalentny: od kiedy pompa potrzebuje pomocy</a></li><li><a href="#dobor-mocy-pompy-za-mala-i-za-duza">Dobór mocy pompy: za mała i za duża</a></li><li><a href="#projektowa-temperatura-a-krzywa-grzewcza">Projektowa temperatura a krzywa grzewcza</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul><li>Strefa I: −16°C (np. Szczecin, Gdańsk), II: −18°C (Poznań, Wrocław), III: −20°C (Warszawa, Kraków, Łódź), IV: −22°C (Białystok), V: −24°C (Suwałki, Zakopane).</li><li>W typowym roku meteorologicznym dla Warszawy nie ma ani jednej godziny poniżej −15°C, a poniżej −10°C jest ich 18 na 8760.</li><li>Punkt biwalentny to temperatura, poniżej której sama pompa przestaje wystarczać. Brakującą moc daje wtedy grzałka albo drugie źródło ciepła.</li><li>Strefa podpowiada też, jaką temperaturę zewnętrzną wpisać jako punkt „mróz” w krzywej grzewczej.</li></ul></div>
 
-    <h2>Co to jest projektowa temperatura zewnętrzna</h2>
+    <h2 id="co-to-jest-projektowa-temperatura-zewnetrzna">Co to jest projektowa temperatura zewnętrzna</h2>
     <p>To umowna temperatura powietrza na zewnątrz, którą przyjmuje się w obliczeniach strat ciepła budynku. Nie jest to rekord mrozu, tylko wartość projektowa dla danego regionu.</p>
     <p>Projektant liczy, ile ciepła dom traci przy różnicy między temperaturą w środku (zwykle 20°C w pokojach) a projektową temperaturą zewnętrzną. Wynik to projektowe obciążenie cieplne, czyli moc, jaką musi dać ogrzewanie w najzimniejszych warunkach.</p>
     <p>Metodę podaje norma PN-EN 12831. Wartości dla Polski są w załączniku krajowym, a sam podział na strefy pochodzi jeszcze z normy PN-82/B-02403.</p>
 
-    <h2>Strefy klimatyczne w Polsce według PN-EN 12831</h2>
+    <h2 id="strefy-klimatyczne-w-polsce-wedlug-pn-en-12831">Strefy klimatyczne w Polsce według PN-EN 12831</h2>
     <div class="tabwrap"><table>
       <tr><th>Strefa</th><th>Projektowa temperatura zewnętrzna</th><th>Średnia roczna</th><th>Przykładowe miasta</th></tr>
       <tr><td>I</td><td>−16°C</td><td>7,7°C</td><td>Szczecin, Koszalin, Gdańsk</td></tr>
@@ -53,12 +113,12 @@
     <p>Miasta przy granicach stref sprawdź na mapie (link w źródłach). Jeśli mieszkasz blisko granicy, projektant przyjmie wartość dla strefy, w której leży budynek.</p>
     <p>Średnią roczną temperaturę norma wykorzystuje m.in. do liczenia strat ciepła przez grunt. Przy doborze pompy liczy się przede wszystkim temperatura projektowa.</p>
 
-    <h2>Normy się starzeją: nowe temperatury z danych 1991–2020</h2>
+    <h2 id="normy-sie-starzeja-nowe-temperatury-z-danych-199">Normy się starzeją: nowe temperatury z danych 1991–2020</h2>
     <p>Podział na strefy ma kilkadziesiąt lat. Autorzy artykułu w czasopiśmie Energies (2024) piszą, że parametry klimatyczne stosowane w Polsce do doboru ogrzewania mają około 50 lat i nie odpowiadają obecnemu klimatowi.</p>
     <p>Opracowanie Politechniki Warszawskiej na danych z lat 1991–2020 wyznaczyło dla Warszawy −15,3°C zamiast −20°C. Na razie to wynik opracowania, a nie wartość z normy, którą stosuje projektant.</p>
     <p>Co z tego wynika dla Ciebie? Dom policzony na −20°C ma w praktyce zapas mocy. To dobrze w rekordową zimę, ale przy łagodnej pogodzie za duża pompa częściej się włącza i wyłącza.</p>
 
-    <h2>Ile godzin w roku jest naprawdę tak zimno</h2>
+    <h2 id="ile-godzin-w-roku-jest-naprawde-tak-zimno">Ile godzin w roku jest naprawdę tak zimno</h2>
     <p>Ministerstwo udostępnia typowe lata meteorologiczne: godzinowe dane pogodowe dla stacji w Polsce, używane w obliczeniach energetycznych budynków. Policzyliśmy w nich godziny poniżej kilku progów.</p>
     <div class="tabwrap"><table>
       <tr><th>Stacja</th><th>Najniższa temperatura w typowym roku</th><th>Godziny poniżej −15°C</th><th>poniżej −10°C</th><th>poniżej −5°C</th><th>poniżej 0°C</th></tr>
@@ -73,7 +133,7 @@
 
     <div class="ramka"><b>Policz krzywą dla swojej strefy.</b> <a href="/kalkulator-krzywej-grzewczej/">Darmowy kalkulator krzywej grzewczej</a>: wybierasz strefę, robisz test na stałej wodzie i dostajesz wykres oraz nastawy do sterownika.</div>
 
-    <h2>Punkt biwalentny: od kiedy pompa potrzebuje pomocy</h2>
+    <h2 id="punkt-biwalentny-od-kiedy-pompa-potrzebuje-pomoc">Punkt biwalentny: od kiedy pompa potrzebuje pomocy</h2>
     <p>Punkt biwalentny to temperatura zewnętrzna, przy której moc pompy zrównuje się z zapotrzebowaniem domu na ciepło. Powyżej niego pompa grzeje sama. Poniżej brakującą część daje grzałka albo drugie źródło, np. kocioł.</p>
     <p>Dwie linie przecinają się z prostego powodu: im zimniej, tym dom potrzebuje więcej ciepła, a pompa powietrzna daje go mniej.</p>
     <p>Przykład liczbowy (uproszczony, bez zysków od słońca i ludzi): dom ma 8 kW obciążenia przy −20°C i 20°C w środku. Na każdy stopień różnicy temperatur przypada więc 0,2 kW.</p>
@@ -87,7 +147,7 @@
     <p>Jeśli pompa przy −10°C i potrzebnej temperaturze wody daje 6 kW, punkt biwalentny wypada przy około −10°C. W typowym roku dla Warszawy takich godzin jest 18, więc grzałka dokładałaby tylko w czasie największych mrozów.</p>
     <p>Moc pompy przy niskich temperaturach i przy Twojej temperaturze wody sprawdzisz w danych technicznych producenta. Nie wystarczy moc przy +7°C, bo przy mrozie bywa wyraźnie niższa.</p>
 
-    <h2>Dobór mocy pompy: za mała i za duża</h2>
+    <h2 id="dobor-mocy-pompy-za-mala-i-za-duza">Dobór mocy pompy: za mała i za duża</h2>
     <p>Pompę dobiera się do obciążenia cieplnego z obliczeń, a nie do metrażu. Obie skrajności kosztują:</p>
     <ul>
       <li><b>Za mała pompa</b> wcześnie potrzebuje wsparcia. Punkt biwalentny wypada wysoko, a grzałka pracuje często. Grzałka ma COP równy 1: z 1 kWh prądu daje 1 kWh ciepła, a sprężarka więcej (według karty pompy AQM80X1 przy +7°C od 3,18 do 5,15 kWh, zależnie od temperatury wody).</li>
@@ -95,11 +155,11 @@
     </ul>
     <p>Rozsądny dobór to kompromis: pompa pokrywa większość sezonu sama, a na kilkadziesiąt najzimniejszych godzin zostaje wsparcie. Punkt biwalentny ustala instalator z projektantem na podstawie obliczeń i charakterystyki konkretnej pompy.</p>
 
-    <h2>Projektowa temperatura a krzywa grzewcza</h2>
+    <h2 id="projektowa-temperatura-a-krzywa-grzewcza">Projektowa temperatura a krzywa grzewcza</h2>
     <p>Krzywa grzewcza mówi pompie, jak ciepłą wodę dawać przy danej pogodzie. Jej najzimniejszy punkt warto oprzeć na projektowej temperaturze zewnętrznej, bo dla niej liczono grzejniki i podłogówkę.</p>
     <p>W sterownikach Midea i Rotenso własną krzywą (nr 9) ustawia się dwoma punktami: T4H1 i T1SetH1 (temperatura na dworze i woda przy mrozie) oraz T4H2 i T1SetH2 (przy cieple). Szczegóły opisujemy w poradniku o <a href="/blog/krzywa-grzewcza-midea-rotenso/">krzywej grzewczej w Midea i Rotenso</a>.</p>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Jaka jest projektowa temperatura zewnętrzna dla Warszawy?</h3><p>Według podziału na strefy z załącznika krajowego do PN-EN 12831 Warszawa leży w III strefie, czyli −20°C. Opracowanie Politechniki Warszawskiej na danych z lat 1991–2020 wyznaczyło dla Warszawy −15,3°C, ale to wynik opracowania, a nie wartość z normy. Którą wartość przyjąć, ustal z projektantem.</p>
     <h3>Ile jest stref klimatycznych w Polsce?</h3><p>Pięć: I −16°C, II −18°C, III −20°C, IV −22°C i V −24°C. Najłagodniejsza jest strefa I na północnym zachodzie (m.in. Szczecin i Gdańsk), a najzimniejsza strefa V (m.in. Suwałki i Zakopane).</p>
     <h3>Czy pompa ciepła musi sama pokryć zapotrzebowanie przy temperaturze projektowej?</h3><p>Nie musi. Często dobiera się ją tak, żeby grzała sama do punktu biwalentnego, a przy większym mrozie pomagała jej grzałka albo drugie źródło. Takich godzin jest w roku niewiele, ale grzałka ma COP równy 1, więc punkt biwalentny nie powinien wypadać za wysoko.</p>
@@ -116,18 +176,31 @@
       <li><a href="https://globenergia.pl/nowe-temperatury-obliczeniowe-dla-ogrzewnictwa-klimatyzacji-i-wentylacji/" rel="noopener" target="_blank">Nowe temperatury obliczeniowe dla ogrzewnictwa, klimatyzacji i wentylacji, Globenergia, 9.06.2023</a>: −15,3°C dla Warszawy z danych 1991–2020.</li>
       <li><a href="https://www.gov.pl/web/archiwum-inwestycje-rozwoj/dane-do-obliczen-energetycznych-budynkow" rel="noopener" target="_blank">Dane do obliczeń energetycznych budynków, gov.pl</a>: typowe lata meteorologiczne dla stacji (dane 1971–2000). Liczby godzin w tabeli: wyliczenie własne z plików stacji Szczecin, Poznań, Warszawa-Okęcie, Kraków-Balice i Białystok.</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza pompy ciepła: co to jest i jak ją ustawić</a></li><li><a href="/blog/grzalka-w-pompie-ciepla/">Grzałka w pompie ciepła: kiedy się włącza i jak nie przepłacać</a></li><li><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie pompy ciepła: skąd się bierze i jak je ograniczyć</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/krzywa-grzewcza-pompy-ciepla/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Krzywa grzewcza pompy ciepła: co to jest i jak ją ustawić – Pompa w HA</title>
 <meta name="description" content="Krzywa grzewcza mówi pompie ciepła, jak ciepłej wody użyć przy danej pogodzie. Co oznacza nachylenie i przesunięcie i jak ustawić krzywą z testu.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Krzywa grzewcza pompy ciepła: co to jest i jak ją ustawić","description":"Krzywa grzewcza mówi pompie ciepła, jak ciepłej wody użyć przy danej pogodzie. Co oznacza nachylenie i przesunięcie i jak ustawić krzywą z testu.","datePublished":"2026-11-15","dateModified":"2026-11-15","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/krzywa-grzewcza-pompy-ciepla/","image":"https://pompa.woleoze.pl/docs/og/blog-krzywa-grzewcza-pompy-ciepla.jpg"}
 </script>
@@ -28,28 +31,85 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Krzywa grzewcza pompy ciepła: co to jest i jak ją ustawić</h1>
-    <p class="meta">15 listopada 2026 · 8 min czytania</p>
-    <p class="lead">Krzywa grzewcza to zasada, według której pompa ciepła dobiera temperaturę wody w grzejnikach albo podłogówce do temperatury na dworze: im zimniej, tym cieplejsza woda. Najpewniej ustawisz ją na podstawie testu na stałej temperaturze wody, a potem poprawisz o 1°C, aż w domu będzie równo ciepło przy każdej pogodzie.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Krzywa grzewcza pompy ciepła: co to jest i jak ją ustawić</h1>
+  <p class="meta">15 listopada 2026 · 8 min czytania</p>
+  <p class="lead">Krzywa grzewcza to zasada, według której pompa ciepła dobiera temperaturę wody w grzejnikach albo podłogówce do temperatury na dworze: im zimniej, tym cieplejsza woda. Najpewniej ustawisz ją na podstawie testu na stałej temperaturze wody, a potem poprawisz o 1°C, aż w domu będzie równo ciepło przy każdej pogodzie.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#co-to-jest-krzywa-grzewcza">Co to jest krzywa grzewcza</a></li><li><a href="#po-co-pompie-ciepla-krzywa-zamiast-stalej-temper">Po co pompie ciepła krzywa zamiast stałej temperatury</a></li><li><a href="#nachylenie-i-przesuniecie-krzywej-grzewczej">Nachylenie i przesunięcie krzywej grzewczej</a></li><li><a href="#dlaczego-krzywa-grzewcza-jest-lukiem-a-sterownik">Dlaczego krzywa grzewcza jest łukiem, a sterownik rysuje prostą</a></li><li><a href="#jak-ustawic-krzywa-grzewcza-trzy-sposoby">Jak ustawić krzywą grzewczą: trzy sposoby</a></li><li><a href="#krzywa-grzewcza-dla-podlogowki-i-grzejnikow">Krzywa grzewcza dla podłogówki i grzejników</a></li><li><a href="#jak-poprawic-krzywa-gdy-w-domu-jest-za-zimno-alb">Jak poprawić krzywą, gdy w domu jest za zimno albo za ciepło</a></li><li><a href="#najczestsze-bledy-przy-ustawianiu-krzywej">Najczęstsze błędy przy ustawianiu krzywej</a></li><li><a href="#krzywa-grzewcza-w-pompach-midea-i-rotenso">Krzywa grzewcza w pompach Midea i Rotenso</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul><li>Krzywa grzewcza (inaczej pogodowa) łączy temperaturę na dworze z temperaturą wody, którą pompa wysyła do CO – centralnego ogrzewania.</li><li>Im niżej leży krzywa, tym chłodniejsza woda i tym wyższy COP – współczynnik efektywności pompy. Zbyt nisko – w domu jest zimno.</li><li>Krzywą zmienia się na dwa sposoby: nachyleniem (jak mocno woda rośnie z mrozem) i przesunięciem (cała krzywa wyżej albo niżej).</li><li>Dobry punkt startowy daje test na stałej wodzie przez 2–4 dni. Darmowy kalkulator zamienia jego wynik na nastawy.</li><li>Poprawki rób po 1°C, jedną naraz, i oceniaj po dobie.</li></ul></div>
 
-    <h2>Co to jest krzywa grzewcza</h2>
+    <h2 id="co-to-jest-krzywa-grzewcza">Co to jest krzywa grzewcza</h2>
     <p>Krzywa grzewcza (nazywana też krzywą pogodową, a w instrukcjach Midea i Rotenso krzywą klimatyczną) to wykres. Na osi poziomej jest temperatura na dworze, na pionowej temperatura wody, którą pompa ciepła wysyła do instalacji, czyli temperatura zasilania.</p>
     <p>Sterownik co jakiś czas odczytuje czujnik zewnętrzny i ustawia zadaną temperaturę wody z tego wykresu. Nie musisz niczego przestawiać, gdy przychodzi mróz albo odwilż.</p>
     <p>Skąd ta zależność? Dom traci tym więcej ciepła, im większa różnica temperatur między wnętrzem a dworem. Żeby grzejniki oddały więcej ciepła, potrzebują cieplejszej wody. Krzywa grzewcza zapisuje tę zależność dla jednego, konkretnego domu.</p>
     <p>Przykład z kalkulatora (dom z grzejnikami płytowymi, 21°C w środku): przy +10°C na dworze wystarcza woda ok. 32°C, przy 0°C ok. 39°C, a przy −20°C ok. 52°C.</p>
 
-    <h2>Po co pompie ciepła krzywa zamiast stałej temperatury</h2>
+    <h2 id="po-co-pompie-ciepla-krzywa-zamiast-stalej-temper">Po co pompie ciepła krzywa zamiast stałej temperatury</h2>
     <p>Pompa ciepła pracuje tym sprawniej, im chłodniejszą wodę grzeje. Każdy stopień zasilania mniej to wyższy COP, a więc mniej prądu na tę samą ilość ciepła. Szczegóły opisujemy w artykule <a href="/blog/temperatura-zasilania-a-cop/">o temperaturze zasilania i COP</a>.</p>
     <p>Stała temperatura ustawiona „na mrozy” przez większość sezonu jest za wysoka. Przez większą część zimy na dworze jest kilka stopni powyżej albo poniżej zera, a nie −20°C. Za ciepła woda to niższa sprawność, a do tego głowice i termostat przymykają grzanie i pompa częściej się wyłącza i włącza. To zjawisko nazywa się <a href="/blog/taktowanie-pompy-ciepla/">taktowaniem</a>.</p>
     <p>Krzywa daje wodę tylko tak ciepłą, jak trzeba w danej chwili. Dom dostaje tyle ciepła, ile traci, a pompa pracuje długo i równo.</p>
 
-    <h2>Nachylenie i przesunięcie krzywej grzewczej</h2>
+    <h2 id="nachylenie-i-przesuniecie-krzywej-grzewczej">Nachylenie i przesunięcie krzywej grzewczej</h2>
     <p>Każdą krzywą da się opisać dwiema liczbami. Producenci nazywają je różnie, ale sens jest ten sam.</p>
     <ul>
       <li><b>Nachylenie</b> mówi, o ile stopni rośnie woda, gdy na dworze robi się o 1°C zimniej. W przykładzie z grzejnikami wychodzi ok. 0,7°C wody na każdy stopień mrozu, a dla podłogówki w podobnym domu ok. 0,4°C.</li>
@@ -65,12 +125,12 @@
     </table></div>
     <p>Liczby w tabeli to przykład z kalkulatora, nie nastawy dla Twojego domu.</p>
 
-    <h2>Dlaczego krzywa grzewcza jest łukiem, a sterownik rysuje prostą</h2>
+    <h2 id="dlaczego-krzywa-grzewcza-jest-lukiem-a-sterownik">Dlaczego krzywa grzewcza jest łukiem, a sterownik rysuje prostą</h2>
     <p>Grzejnik oddaje ciepło nieproporcjonalnie do różnicy między wodą a pokojem. Gdy ta różnica rośnie dwukrotnie, grzejnik daje więcej niż dwa razy tyle ciepła. Opisuje to wykładnik n z normy PN-EN 442: dla grzejników płytowych producenci podają wartości bliskie 1,3.</p>
     <p>Dlatego prawdziwa krzywa grzewcza to łagodny łuk: w łagodne dni bardziej stroma, przy mrozie bardziej płaska. W przykładzie z kalkulatora prosta z dwóch punktów różni się od łuku najwyżej o 0,8°C, a przy podłogówce o 0,2°C. To mniej niż typowa poprawka po pierwszej dobie, więc dwa punkty w zupełności wystarczają.</p>
     <p>Więcej o tym, jak ten łuk wpływa na poprawki, piszemy w artykule <a href="/blog/korekta-krzywej-grzewczej/">o korekcie krzywej grzewczej</a>.</p>
 
-    <h2>Jak ustawić krzywą grzewczą: trzy sposoby</h2>
+    <h2 id="jak-ustawic-krzywa-grzewcza-trzy-sposoby">Jak ustawić krzywą grzewczą: trzy sposoby</h2>
     <h3>1. Z projektu instalacji</h3>
     <p>Projektant liczy straty ciepła domu dla projektowej temperatury zewnętrznej z normy PN-EN 12831. W Polsce to od −16°C do −24°C, zależnie od strefy klimatycznej (więcej w artykule <a href="/blog/projektowa-temperatura-zewnetrzna/">o projektowej temperaturze zewnętrznej</a>). Z projektu masz punkt „mróz”: temperaturę wody, przy której grzejniki pokrywają straty.</p>
     <p>Słaba strona tej drogi: projekty liczy się z zapasem, a dom po dociepleniu albo wymianie okien potrzebuje mniej ciepła niż na papierze. Krzywa z projektu bywa więc za wysoka.</p>
@@ -82,11 +142,11 @@
 
     <div class="ramka"><b>Masz wynik testu?</b> <a href="/kalkulator-krzywej-grzewczej/">Darmowy kalkulator krzywej grzewczej</a> zamieni go na wykres, tabelę i nastawy do sterownika z dwoma albo trzema punktami.</div>
 
-    <h2>Krzywa grzewcza dla podłogówki i grzejników</h2>
+    <h2 id="krzywa-grzewcza-dla-podlogowki-i-grzejnikow">Krzywa grzewcza dla podłogówki i grzejników</h2>
     <p>Podłogówka grzeje dużą powierzchnią, więc wystarcza jej dużo chłodniejsza woda. Jej krzywa jest niższa, bardziej płaska i prawie prosta. Ogranicza ją też temperatura samej podłogi: w miejscach, gdzie się chodzi, przyjmuje się najwyżej 29°C.</p>
     <p>Podłoga w wylewce reaguje na zmianę wody po wielu godzinach, grzejniki szybciej. Dlatego test przy podłogówce trwa dłużej, a każdą poprawkę ocenia się później. Porównanie obu instalacji i układy mieszane opisujemy w artykule <a href="/blog/krzywa-grzewcza-podlogowka-grzejniki/">krzywa grzewcza dla podłogówki i grzejników</a>.</p>
 
-    <h2>Jak poprawić krzywą, gdy w domu jest za zimno albo za ciepło</h2>
+    <h2 id="jak-poprawic-krzywa-gdy-w-domu-jest-za-zimno-alb">Jak poprawić krzywą, gdy w domu jest za zimno albo za ciepło</h2>
     <ul>
       <li>Za zimno (albo za ciepło) przy każdej pogodzie: przesuń całą krzywą o 1°C w górę (albo w dół).</li>
       <li>Za zimno tylko w mrozy: zwiększ nachylenie, czyli podnieś wodę w punkcie „mróz”.</li>
@@ -94,7 +154,7 @@
     </ul>
     <p>Jedna zmiana naraz, o 1°C, i co najmniej doba czekania. Przy podłogówce dłużej. Pełną diagnozę objawów znajdziesz w artykule <a href="/blog/korekta-krzywej-grzewczej/">jak poprawić krzywą grzewczą</a>.</p>
 
-    <h2>Najczęstsze błędy przy ustawianiu krzywej</h2>
+    <h2 id="najczestsze-bledy-przy-ustawianiu-krzywej">Najczęstsze błędy przy ustawianiu krzywej</h2>
     <ul>
       <li><b>Przymknięte głowice albo termostat w czasie testu.</b> Wtedy dom wygląda na trudniejszy do ogrzania, niż jest. Więcej w artykule <a href="/blog/glowice-termostatyczne-a-pompa-ciepla/">o głowicach termostatycznych</a>.</li>
       <li><b>Ocena po kilku godzinach.</b> Dom i instalacja mają bezwładność. Po zmianie krzywej temperatura w pokojach dochodzi do nowego poziomu przez dobę, przy podłogówce dłużej.</li>
@@ -103,11 +163,11 @@
       <li><b>Mylenie krzywej z CWU.</b> Krzywa dotyczy ogrzewania domu. Ciepła woda w zasobniku ma osobne nastawy, opisane w artykule <a href="/blog/cwu-pompa-ciepla-nastawy/">o nastawach CWU</a>.</li>
     </ul>
 
-    <h2>Krzywa grzewcza w pompach Midea i Rotenso</h2>
+    <h2 id="krzywa-grzewcza-w-pompach-midea-i-rotenso">Krzywa grzewcza w pompach Midea i Rotenso</h2>
     <p>Sterowniki tych pomp mają osiem gotowych krzywych w tabelach i krzywą nr 9, którą ustawia się dwoma punktami w menu serwisanta: T4H1 i T1SetH1 (temperatura na dworze i woda przy mrozie) oraz T4H2 i T1SetH2 (to samo przy cieple).</p>
     <p>Gotowe krzywe są bardzo płaskie. W tabeli krzywej nr 1 dla niskiej temperatury woda zmienia się z 38°C przy −20°C tylko do 35°C przy 0°C. Typowy dom potrzebuje większej różnicy, dlatego zwykle lepiej wpisać dwa punkty z testu w krzywą nr 9. Krok po kroku pokazujemy to w artykule <a href="/blog/krzywa-grzewcza-midea-rotenso/">o krzywej grzewczej w pompach Midea i Rotenso</a>.</p>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Czym się różni krzywa grzewcza od krzywej pogodowej?</h3><p>Niczym. To dwie nazwy tego samego: zależności temperatury wody w instalacji od temperatury na dworze. W instrukcjach pomp Midea i Rotenso ta sama funkcja nazywa się krzywą klimatyczną.</p>
     <h3>Jakie nachylenie krzywej grzewczej ustawić na start?</h3><p>Najlepiej takie, które wynika z testu na stałej temperaturze wody, a nie wartość z głowy. W przykładzie z kalkulatora wyszło ok. 0,7°C wody na 1°C na dworze dla grzejników i ok. 0,4°C dla podłogówki, ale każdy dom ma swoje liczby.</p>
     <h3>Co ile można zmieniać krzywą grzewczą?</h3><p>Po każdej zmianie o 1°C odczekaj co najmniej dobę, a przy podłogówce w wylewce dłużej. Wcześniej dom nie dojdzie do nowej temperatury i łatwo przesadzić z poprawką.</p>
@@ -119,18 +179,31 @@
 
     <h2>Źródła</h2>
     <ul class="zrodla"><li>Vogel&amp;Noot, <a href="https://www.vogelundnoot.com/static_files/pl/media/downloads/grzejniki_plytowe_dane_techniczne.pdf" rel="noopener">Grzejniki płytowe – katalog techniczny</a> (PDF): moc cieplna badana według EN 442-2 i wykładnik n podany dla każdego typu grzejnika, w granicach ok. 1,29–1,38.</li><li><a href="https://globenergia.pl/nowe-temperatury-obliczeniowe-dla-ogrzewnictwa-klimatyzacji-i-wentylacji/" rel="noopener">Nowe temperatury obliczeniowe dla ogrzewnictwa, klimatyzacji i wentylacji</a>, GLOBEnergia, 2023: pięć stref klimatycznych Polski, projektowe temperatury od −16°C do −24°C co 2°C (PN-EN 12831).</li><li><a href="https://inzynierbudownictwa.pl/wodne-ogrzewanie-podlogowe-charakterystyka-systemu/" rel="noopener">Wodne ogrzewanie podłogowe. Charakterystyka systemu</a>, Inżynier Budownictwa: zalecana średnia temperatura powierzchni podłogi 26°C, najwyżej 29°C, w łazienkach 33°C, w strefach brzegowych 35°C.</li><li>Instrukcja montażu i obsługi pompy ciepła Rotenso Aquami AQM120X3 (rozdz. 10.5, menu serwisanta) oraz instrukcja jej sterownika przewodowego: krzywe 1–8 jako gotowe tabele, krzywa nr 9 jako prosta przez dwa punkty (T4H1 i T1SetH1, T4H2 i T1SetH2), druga strefa z własną temperaturą T1S2.</li></ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">Jak wyznaczyć krzywą grzewczą: test na stałej temperaturze wody krok po kroku</a></li><li><a href="/blog/korekta-krzywej-grzewczej/">Za zimno czy za ciepło? Jak poprawić krzywą grzewczą (przesunięcie i nachylenie)</a></li><li><a href="/blog/krzywa-grzewcza-podlogowka-grzejniki/">Krzywa grzewcza dla podłogówki i grzejników: czym się różnią</a></li><li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza w pompie Midea i Rotenso: krzywe 1–8, krzywa 9 i tryb EKO</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

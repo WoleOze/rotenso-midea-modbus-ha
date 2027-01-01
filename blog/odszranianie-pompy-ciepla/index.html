@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/odszranianie-pompy-ciepla/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Odszranianie pompy ciepła: co jest normalne, a co nie – Pompa w HA</title>
 <meta name="description" content="Szron, para i woda pod jednostką zewnętrzną: kiedy odszranianie pompy ciepła jest normalne, jak często i jak długo trwa i kiedy wezwać serwis.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Odszranianie pompy ciepła: co jest normalne, a co nie","description":"Szron, para i woda pod jednostką zewnętrzną: kiedy odszranianie pompy ciepła jest normalne, jak często i jak długo trwa i kiedy wezwać serwis.","datePublished":"2026-11-15","dateModified":"2026-11-15","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/odszranianie-pompy-ciepla/","image":"https://pompa.woleoze.pl/docs/og/blog-odszranianie-pompy-ciepla.jpg"}
 </script>
@@ -26,14 +29,71 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Odszranianie pompy ciepła: co jest normalne, a co nie</h1>
-    <p class="meta">15 listopada 2026 · 7 min czytania</p>
-    <p class="lead">Szron na jednostce zewnętrznej i regularne odszranianie są normalne: przy temperaturze w okolicach zera i dużej wilgotności każda powietrzna pompa ciepła się szroni i co jakiś czas sama ten szron topi. Trwa to zwykle kilka minut, z jednostki kapie woda i bucha biała para. Problem zaczyna się wtedy, gdy lód zostaje po odszranianiu i narasta, gdy woda zamarza w podstawie jednostki albo gdy dom przestaje być ciepły.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa" data-t="lod"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Odszranianie pompy ciepła: co jest normalne, a co nie</h1>
+  <p class="meta">15 listopada 2026 · 7 min czytania</p>
+  <p class="lead">Szron na jednostce zewnętrznej i regularne odszranianie są normalne: przy temperaturze w okolicach zera i dużej wilgotności każda powietrzna pompa ciepła się szroni i co jakiś czas sama ten szron topi. Trwa to zwykle kilka minut, z jednostki kapie woda i bucha biała para. Problem zaczyna się wtedy, gdy lód zostaje po odszranianiu i narasta, gdy woda zamarza w podstawie jednostki albo gdy dom przestaje być ciepły.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#dlaczego-pompa-ciepla-sie-szroni">Dlaczego pompa ciepła się szroni</a></li><li><a href="#jak-dziala-odszranianie">Jak działa odszranianie</a></li><li><a href="#jak-czesto-i-jak-dlugo-trwa-odszranianie">Jak często i jak długo trwa odszranianie</a></li><li><a href="#para-z-jednostki-zewnetrznej-i-woda-pod-pompa">Para z jednostki zewnętrznej i woda pod pompą</a></li><li><a href="#kiedy-odszranianie-to-problem">Kiedy odszranianie to problem</a></li><li><a href="#odszranianie-a-zuzycie-pradu">Odszranianie a zużycie prądu</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul>
       <li>Najwięcej szronu narasta przy temperaturze około 0°C i dużej wilgotności. Szron przy +2…+5°C też jest normalny.</li>
       <li>Podczas odszraniania pompa odwraca obieg i grzeje wymiennik na zewnątrz. Wentylator na chwilę staje.</li>
@@ -42,14 +102,14 @@
       <li>Niepokojące: lód po zakończeniu odszraniania, lód w podstawie, niedogrzany dom, kody błędów na sterowniku.</li>
     </ul></div>
 
-    <h2>Dlaczego pompa ciepła się szroni</h2>
+    <h2 id="dlaczego-pompa-ciepla-sie-szroni">Dlaczego pompa ciepła się szroni</h2>
     <p>Jednostka zewnętrzna odbiera ciepło z powietrza. Jej wymiennik (lamele z tyłu jednostki) jest przy tym zimniejszy niż powietrze wokół.</p>
     <p>Kanadyjski poradnik rządowy (Natural Resources Canada) opisuje to tak: gdy temperatura na dworze spada w okolice zera albo niżej, wilgoć z powietrza skrapla się na wymienniku i zamarza. Ilość szronu zależy od temperatury i wilgotności powietrza. Szron utrudnia oddawanie ciepła do czynnika chłodniczego, więc w pewnym momencie trzeba go usunąć.</p>
     <p>Badanie Tao, Guo i Chen (Międzynarodowy Kongres Chłodnictwa IIR, 2007) w zakresie od −15 do +5°C i wilgotności 55–90% pokazało, że najwięcej szronu narasta, gdy na dworze jest około 0°C. Przy tej samej temperaturze szronu przybywa tym więcej, im wyższa wilgotność.</p>
     <p>Stąd częste zdziwienie: przy −15°C pompa szroni się wolniej niż przy +2°C. W mroźnym powietrzu jest po prostu mniej pary wodnej. Portal GLOBEnergia pisze wprost, że oszronienie przy +2, +3 czy nawet +5°C to zjawisko naturalne.</p>
     <p>Najgorsze warunki to więc polska zima w wersji „szaro i mokro”: około zera, mgła, duża wilgotność.</p>
 
-    <h2>Jak działa odszranianie</h2>
+    <h2 id="jak-dziala-odszranianie">Jak działa odszranianie</h2>
     <p>Według poradnika Natural Resources Canada odszranianie przebiega tak:</p>
     <ol>
       <li>Zawór czterodrogowy przełącza pompę w tryb chłodzenia. Gorący czynnik chłodniczy płynie do wymiennika na zewnątrz i topi szron.</li>
@@ -61,7 +121,7 @@
     <p>Pompa sama decyduje, kiedy odszraniać. Starsze rozwiązania robią to co stały czas (Natural Resources Canada podaje 30, 60 albo 90 minut), nowsze na podstawie pomiarów, gdy szron rzeczywiście się pojawi. Według tego samego poradnika drugi sposób jest zwykle oszczędniejszy, bo unika niepotrzebnych cykli.</p>
     <p>W pompach Midea i Rotenso sterownik przewodowy pokazuje podczas odszraniania osobną ikonę (w instrukcji: „Aktywowano tryb odszraniania”).</p>
 
-    <h2>Jak często i jak długo trwa odszranianie</h2>
+    <h2 id="jak-czesto-i-jak-dlugo-trwa-odszranianie">Jak często i jak długo trwa odszranianie</h2>
     <p>Nie ma jednej normy, bo wszystko zależy od pogody i od konkretnej pompy. Punkty odniesienia:</p>
     <ul>
       <li><b>Czas:</b> prawidłowe odszranianie trwa zwykle kilka minut. W dokumentacji niektórych modeli najdłuższy czas to 8 lub 10 minut (GLOBEnergia).</li>
@@ -71,7 +131,7 @@
 
     <div class="ramka"><b>Na pogodę nie masz wpływu, na temperaturę wody tak.</b> Sprawdź, czy Twoja krzywa grzewcza nie jest za wysoka: <a href="/kalkulator-krzywej-grzewczej/">darmowy kalkulator krzywej grzewczej</a> wyliczy ją z kilku dni testu na stałej wodzie.</div>
 
-    <h2>Para z jednostki zewnętrznej i woda pod pompą</h2>
+    <h2 id="para-z-jednostki-zewnetrznej-i-woda-pod-pompa">Para z jednostki zewnętrznej i woda pod pompą</h2>
     <p>Podczas odszraniania z jednostki potrafi wydobywać się duża biała chmura. To para z topniejącego szronu, która skrapla się w zimnym powietrzu. Wygląda groźnie, ale jest normalna. Normalne jest też to, że wentylator na chwilę staje.</p>
     <p>Stopiony szron to woda, która musi gdzieś spłynąć. Instrukcja montażu Rotenso Aquami (Midea M-Thermal) zaleca:</p>
     <ul>
@@ -82,7 +142,7 @@
     </ul>
     <p>Poradnik Natural Resources Canada radzi podnieść jednostkę na podstawie 30–60 cm nad gruntem, żeby nie zasypywał jej śnieg i żeby woda z odszraniania miała gdzie odpłynąć. Odradza też miejsce pod okapem dachu, skąd kapie woda i spada lód.</p>
 
-    <h2>Kiedy odszranianie to problem</h2>
+    <h2 id="kiedy-odszranianie-to-problem">Kiedy odszranianie to problem</h2>
     <p>Samo częste odszranianie nie jest jeszcze awarią. Sygnały, że trzeba szukać przyczyny:</p>
     <ul>
       <li><b>Lód zostaje po odszranianiu</b> i z każdym cyklem go przybywa. Pompa nie nadąża albo odszranianie nie działa jak trzeba.</li>
@@ -97,12 +157,12 @@
     <p>Instrukcja montażu Midea ostrzega, że wiatr o prędkości od 5 m/s albo wiejący prosto w wylot powietrza ogranicza przepływ przez jednostkę. Skutki to między innymi spadek mocy i częstsze zamarzanie podczas grzania. Jeśli jednostka stoi w takim miejscu, porozmawiaj z instalatorem o osłonie albo innym ustawieniu.</p>
     <p>PORT PC przypomina, żeby po zawiei sprawdzić, czy śnieg i lód nie blokują przepływu powietrza. Jednostkę czyść ostrożnie, bez ostrych narzędzi, żeby nie uszkodzić lamel wymiennika ani wentylatora.</p>
 
-    <h2>Odszranianie a zużycie prądu</h2>
+    <h2 id="odszranianie-a-zuzycie-pradu">Odszranianie a zużycie prądu</h2>
     <p>Odszranianie kosztuje energię: przez kilka minut pompa nie grzeje domu, tylko oddaje ciepło na zewnątrz. Szron sam w sobie też obniża wydajność, bo utrudnia wymianę ciepła. Dlatego niepotrzebne cykle obniżają sezonową efektywność pompy (Natural Resources Canada).</p>
     <p>W praktyce niewiele na to poradzisz poza dobrym ustawieniem jednostki: wolna przestrzeń wokół, sprawny odpływ, brak wiatru w wylot. Ręcznego wyłączania pompy na noc PORT PC odradza: pompa ciepła lubi stabilną pracę przez całą dobę.</p>
     <p>Jeśli chcesz wiedzieć, ile razy na dobę pompa się odszrania i jak długo, potrzebujesz zapisu jej pracy. Sterownik pokazuje tylko to, co dzieje się teraz. Przy pompach Midea i Rotenso podgląd odszraniania na żywo daje moduł Pompa w HA, a w wersji Pro także raport dzień po dniu, w którym widać też odszraniania.</p>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Czy szron na pompie ciepła jest normalny?</h3><p>Tak. Przy temperaturze w okolicach zera i dużej wilgotności każda powietrzna pompa ciepła się szroni. Szron przy +2, +3, a nawet +5°C też jest normalny. Pompa usuwa go sama, odszraniając wymiennik.</p>
     <h3>Ile trwa odszranianie pompy ciepła?</h3><p>Zwykle kilka minut. W dokumentacji niektórych modeli najdłuższy czas odszraniania to 8 lub 10 minut.</p>
     <h3>Jak często pompa ciepła może się odszraniać?</h3><p>Przy chłodnej i wilgotnej pogodzie nawet kilka razy na godzinę, w suchy mróz dużo rzadziej. Lepiej porównywać dni o podobnej pogodzie niż szukać jednej normy.</p>
@@ -121,7 +181,7 @@
       <li>PORT PC, <a href="https://budujemydom.pl/files/bry/17410-portpc.PDF" rel="noopener">Poradnik „Pompuj ciepło z głową”, część II: Jak optymalnie obsługiwać pompę ciepła?</a>, marzec 2024 (punkty 4 i 9 oraz ramka o nowych domach).</li>
       <li>Instrukcja montażu i obsługi Rotenso Aquami AQM120X3 R13 (Midea M-Thermal): rozdz. 7 (miejsce montażu, wiatr, odpływ skroplin), 9.4.2 (objętość wody), 13.4 (kody błędów), aneks K (taśma grzewcza odpływu). Instrukcja sterownika przewodowego Rotenso Reni (Midea KJRH-120H): ikony stanu.</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul>
     <li><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie pompy ciepła</a></li>
@@ -132,11 +192,24 @@
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

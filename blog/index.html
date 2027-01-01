@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -18,23 +19,93 @@
 <title>Poradnik o pompach ciepła: krzywa grzewcza i nastawy – Pompa w HA</title>
 <meta name="description" content="Poradnik o pompach ciepła: jak ustawić krzywą grzewczą, kiedy włącza się grzałka, jaka temperatura CWU, skąd taktowanie i ile kosztuje każdy stopień wody.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Poradnik: pompa ciepła, krzywa grzewcza i nastawy", "url": "https://pompa.woleoze.pl/blog/", "inLanguage": "pl", "hasPart": [{"@type": "Article", "headline": "Krzywa grzewcza pompy ciepła: co to jest i jak ją ustawić", "url": "https://pompa.woleoze.pl/blog/krzywa-grzewcza-pompy-ciepla/"}, {"@type": "Article", "headline": "Jak wyznaczyć krzywą grzewczą: test na stałej temperaturze wody krok po kroku", "url": "https://pompa.woleoze.pl/blog/jak-wyznaczyc-krzywa-grzewcza/"}, {"@type": "Article", "headline": "Za zimno czy za ciepło? Jak poprawić krzywą grzewczą (przesunięcie i nachylenie)", "url": "https://pompa.woleoze.pl/blog/korekta-krzywej-grzewczej/"}, {"@type": "Article", "headline": "Krzywa grzewcza dla podłogówki i grzejników: czym się różnią", "url": "https://pompa.woleoze.pl/blog/krzywa-grzewcza-podlogowka-grzejniki/"}, {"@type": "Article", "headline": "Krzywa grzewcza w pompie Midea i Rotenso: krzywe 1–8, krzywa 9 i tryb EKO", "url": "https://pompa.woleoze.pl/blog/krzywa-grzewcza-midea-rotenso/"}, {"@type": "Article", "headline": "Temperatura zasilania a COP: ile kosztuje każdy stopień wody", "url": "https://pompa.woleoze.pl/blog/temperatura-zasilania-a-cop/"}, {"@type": "Article", "headline": "Grzałka w pompie ciepła: kiedy się włącza i jak nie przepłacać", "url": "https://pompa.woleoze.pl/blog/grzalka-w-pompie-ciepla/"}, {"@type": "Article", "headline": "Taktowanie pompy ciepła: skąd się bierze i jak je ograniczyć", "url": "https://pompa.woleoze.pl/blog/taktowanie-pompy-ciepla/"}, {"@type": "Article", "headline": "Projektowa temperatura zewnętrzna w Polsce: strefy klimatyczne i co z nich wynika dla pompy ciepła", "url": "https://pompa.woleoze.pl/blog/projektowa-temperatura-zewnetrzna/"}, {"@type": "Article", "headline": "Ciepła woda z pompy ciepła: jaka temperatura, harmonogram i legionella", "url": "https://pompa.woleoze.pl/blog/cwu-pompa-ciepla-nastawy/"}, {"@type": "Article", "headline": "Głowice termostatyczne a pompa ciepła: odkręcać czy nie", "url": "https://pompa.woleoze.pl/blog/glowice-termostatyczne-a-pompa-ciepla/"}, {"@type": "Article", "headline": "Odszranianie pompy ciepła: co jest normalne, a co nie", "url": "https://pompa.woleoze.pl/blog/odszranianie-pompy-ciepla/"}, {"@type": "Article", "headline": "Pompa ciepła Netsu w Home Assistant: kto ją produkuje i jak ją podłączyć", "url": "https://pompa.woleoze.pl/blog/netsu-pompa-ciepla-home-assistant/"}, {"@type": "Article", "headline": "Galmet Prima w Home Assistant: jak ją podłączyć przez Modbus", "url": "https://pompa.woleoze.pl/blog/galmet-prima-home-assistant/"}, {"@type": "Article", "headline": "Kaisai Arctic w Home Assistant: który model pasuje i jak go podłączyć", "url": "https://pompa.woleoze.pl/blog/kaisai-arctic-home-assistant/"}, {"@type": "Article", "headline": "Rotenso Aquami w Home Assistant: odczyty, COP i nastawy z telefonu", "url": "https://pompa.woleoze.pl/blog/rotenso-aquami-home-assistant/"}, {"@type": "Article", "headline": "De Dietrich Modena w Home Assistant: podłączenie przez Modbus", "url": "https://pompa.woleoze.pl/blog/de-dietrich-modena-home-assistant/"}, {"@type": "Article", "headline": "Pompa ciepła York YKF w Home Assistant: podłączenie przez Modbus", "url": "https://pompa.woleoze.pl/blog/york-ykf-home-assistant/"}, {"@type": "Article", "headline": "Immergas Magis M w Home Assistant: podłączenie przez Modbus", "url": "https://pompa.woleoze.pl/blog/immergas-magis-m-home-assistant/"}, {"@type": "Article", "headline": "Midea M-Thermal w Home Assistant: Modbus zamiast chmury", "url": "https://pompa.woleoze.pl/blog/midea-m-thermal-home-assistant/"}, {"@type": "Article", "headline": "Mitsui, Vivax, Hyundai i Kosner w Home Assistant: czy pasują?", "url": "https://pompa.woleoze.pl/blog/mitsui-vivax-kosner-home-assistant/"}, {"@type": "Article", "headline": "Moja pompa ciepła nie pasuje do modułu. Co zamiast?", "url": "https://pompa.woleoze.pl/blog/pompa-ciepla-nie-pasuje-home-assistant/"}, {"@type": "Article", "headline": "Panasonic Aquarea w Home Assistant: HeishaMon i karty Pro", "url": "https://pompa.woleoze.pl/blog/panasonic-aquarea-home-assistant/"}, {"@type": "Article", "headline": "NIBE seria S w Home Assistant: Modbus TCP i karty Pro", "url": "https://pompa.woleoze.pl/blog/nibe-seria-s-home-assistant/"}, {"@type": "Article", "headline": "Mitsubishi Ecodan w Home Assistant: CN105 czy MELCloud", "url": "https://pompa.woleoze.pl/blog/mitsubishi-ecodan-home-assistant/"}, {"@type": "Article", "headline": "Vaillant aroTHERM w Home Assistant: ebusd czy myVAILLANT", "url": "https://pompa.woleoze.pl/blog/vaillant-arotherm-home-assistant/"}, {"@type": "Article", "headline": "Daikin Altherma w Home Assistant: Modbus TCP bez chmury", "url": "https://pompa.woleoze.pl/blog/daikin-altherma-home-assistant/"}, {"@type": "Article", "headline": "Ferroli Omnia w Home Assistant: płyta Midea i Modbus", "url": "https://pompa.woleoze.pl/blog/ferroli-omnia-home-assistant/"}, {"@type": "Article", "headline": "Clivet EDGE w Home Assistant: Midea pod włoską marką", "url": "https://pompa.woleoze.pl/blog/clivet-edge-home-assistant/"}, {"@type": "Article", "headline": "Airwell Wellea w Home Assistant: Modbus ze sterownika", "url": "https://pompa.woleoze.pl/blog/airwell-wellea-home-assistant/"}, {"@type": "Article", "headline": "Baxi HP40 i Inventor w Home Assistant: adres z przełącznika S3", "url": "https://pompa.woleoze.pl/blog/baxi-inventor-home-assistant/"}, {"@type": "Article", "headline": "Sinclair w Home Assistant: dwie platformy, dwie odpowiedzi", "url": "https://pompa.woleoze.pl/blog/sinclair-pompa-ciepla-home-assistant/"}, {"@type": "Article", "headline": "Gree Versati w Home Assistant: port BMS w panelu ściennym", "url": "https://pompa.woleoze.pl/blog/gree-versati-home-assistant/"}, {"@type": "Article", "headline": "Pompa ciepła Haier w Home Assistant: która generacja pasuje", "url": "https://pompa.woleoze.pl/blog/haier-pompa-ciepla-home-assistant/"}, {"@type": "Article", "headline": "LG Therma V w Home Assistant: Modbus i nasz moduł w testach", "url": "https://pompa.woleoze.pl/blog/lg-therma-v-home-assistant/"}, {"@type": "Article", "headline": "Krzywa grzewcza Rotenso Aquami: jak ustawić", "url": "https://pompa.woleoze.pl/blog/krzywa-grzewcza-rotenso/"}, {"@type": "Article", "headline": "Krzywa grzewcza Kaisai Arctic: jak ustawić", "url": "https://pompa.woleoze.pl/blog/krzywa-grzewcza-kaisai/"}, {"@type": "Article", "headline": "Krzywa grzewcza Galmet Prima: jak ustawić", "url": "https://pompa.woleoze.pl/blog/krzywa-grzewcza-galmet/"}, {"@type": "Article", "headline": "Krzywa grzewcza De Dietrich Modena: jak ustawić", "url": "https://pompa.woleoze.pl/blog/krzywa-grzewcza-de-dietrich/"}, {"@type": "Article", "headline": "Thermatec w Home Assistant: co działa", "url": "https://pompa.woleoze.pl/blog/thermatec-pompa-ciepla-home-assistant/"}, {"@type": "Article", "headline": "Kaisai KHX i KHY R290 w Home Assistant", "url": "https://pompa.woleoze.pl/blog/kaisai-khx-khy-home-assistant/"}, {"@type": "Article", "headline": "Samsung EHS w Home Assistant: czy ESP32 z RS-485 zadziała?", "url": "https://pompa.woleoze.pl/blog/samsung-ehs-home-assistant/"}, {"@type": "Article", "headline": "Pompa ciepła TCL w Home Assistant", "url": "https://pompa.woleoze.pl/blog/tcl-pompa-ciepla-home-assistant/"}, {"@type": "Article", "headline": "Hewalex PCCO i PCWU w Home Assistant", "url": "https://pompa.woleoze.pl/blog/hewalex-pompa-ciepla-home-assistant/"}, {"@type": "Article", "headline": "Kospel w Home Assistant: stan na 2026", "url": "https://pompa.woleoze.pl/blog/kospel-pompa-ciepla-home-assistant/"}, {"@type": "Article", "headline": "Taryfa G12 a pompa ciepła: czy się opłaca", "url": "https://pompa.woleoze.pl/blog/taryfa-g12-pompa-ciepla/"}, {"@type": "Article", "headline": "COP pompy ciepła zimą: ile naprawdę", "url": "https://pompa.woleoze.pl/blog/cop-pompy-ciepla-zima/"}, {"@type": "Article", "headline": "Pompa ciepła Lennox w Home Assistant: to Midea pod inną marką", "url": "https://pompa.woleoze.pl/blog/lennox-pompa-ciepla-home-assistant/"}, {"@type": "Article", "headline": "Beretta Hydro Unit M w Home Assistant: podłączenie przez Modbus", "url": "https://pompa.woleoze.pl/blog/beretta-hydro-unit-m-home-assistant/"}]}</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › Poradnik</nav>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
+
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<header class="glowa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › Poradnik</nav>
   <h1>Poradnik o pompach ciepła</h1>
   <p class="lead">Krzywa grzewcza, grzałka, ciepła woda, taktowanie i koszty, po polsku i na konkretnych liczbach. Przykłady na pompach Midea i Rotenso, a większość zasad działa w każdej pompie.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#krzywa-grzewcza">Krzywa grzewcza</a></li><li><a href="#twoja-marka-w-home-assistant">Twoja marka w Home Assistant</a></li><li><a href="#koszty-i-sprawnosc">Koszty i sprawność</a></li><li><a href="#na-co-dzien">Na co dzień</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst szer">
   <div class="ramka"><b>Najpierw policz swoją krzywą.</b> <a href="/kalkulator-krzywej-grzewczej/">Darmowy kalkulator krzywej grzewczej</a>: test na stałej wodzie, wykres i nastawy do sterownika.</div>
-  <h2>Krzywa grzewcza</h2>
+  <h2 id="krzywa-grzewcza">Krzywa grzewcza</h2>
   <ul class="lista">
     <li><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza pompy ciepła: co to jest i jak ją ustawić</a><p>Krzywa grzewcza mówi pompie ciepła, jak ciepłej wody użyć przy danej pogodzie. Co oznacza nachylenie i przesunięcie i jak ustawić krzywą z testu.</p></li>
     <li><a href="/blog/jak-wyznaczyc-krzywa-grzewcza/">Jak wyznaczyć krzywą grzewczą: test na stałej temperaturze wody krok po kroku</a><p>Krzywą grzewczą wyznaczysz sam: 2–4 dni na stałej temperaturze wody, średnia w domu i na dworze, prosty rachunek. Instrukcja z przykładem liczbowym.</p></li>
     <li><a href="/blog/korekta-krzywej-grzewczej/">Za zimno czy za ciepło? Jak poprawić krzywą grzewczą (przesunięcie i nachylenie)</a><p>Za zimno przy każdej pogodzie? Przesuń krzywą. Tylko w mrozy? Zmień nachylenie. Jak poprawiać krzywą grzewczą po 1°C i dlaczego oceniać ją po dobie.</p></li>
     <li><a href="/blog/krzywa-grzewcza-podlogowka-grzejniki/">Krzywa grzewcza dla podłogówki i grzejników: czym się różnią</a><p>Podłogówka potrzebuje chłodniejszej wody i łagodniejszej krzywej niż grzejniki. Wykładnik, bezwładność i układy mieszane z buforem lub zaworem.</p></li>
+    <li><a href="/blog/krzywa-grzewcza-rotenso/">Krzywa grzewcza Rotenso Aquami: jak ustawić</a><p>Fabryczne 35°C przy −5°C, granica −15°C, dwie strefy i podgląd wyliczonej wody na sterowniku.</p></li>
+    <li><a href="/blog/krzywa-grzewcza-kaisai/">Krzywa grzewcza Kaisai Arctic: jak ustawić</a><p>Ścieżka w menu, kolorowy sterownik z odchyłką, fabryczne nastawy i pułapki polskiej instrukcji.</p></li>
+    <li><a href="/blog/krzywa-grzewcza-galmet/">Krzywa grzewcza Galmet Prima: jak ustawić</a><p>Domyślna krzywa 4, ECO 6, zalecane T4HMIN −25°C i ścieżka w menu.</p></li>
+    <li><a href="/blog/krzywa-grzewcza-de-dietrich/">Krzywa grzewcza De Dietrich Modena: jak ustawić</a><p>Dwie nazwy menu, przykłady krzywej 9 i zalecane T4HMIN −20°C.</p></li>
+    <li><a href="/blog/taryfa-g12-pompa-ciepla/">Taryfa G12 a pompa ciepła: czy się opłaca</a><p>Godziny taniej strefy, ceny 2026 u czterech operatorów i przykład na 5000 kWh.</p></li>
+    <li><a href="/blog/cop-pompy-ciepla-zima/">COP pompy ciepła zimą: ile naprawdę</a><p>Karty katalogowe i pomiary z setek domów: co jest normalne przy mrozie.</p></li>
+    <li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza w pompie Midea i Rotenso: krzywe 1–8, krzywa 9 i tryb EKO</a><p>Gdzie w sterowniku Midea i Rotenso włączyć krzywą grzewczą, czym różnią się krzywe 1–8 od krzywej 9 (T1SetH1, T4H1…) i jak działa tryb EKO.</p></li>
+  </ul>
+  <h2 id="twoja-marka-w-home-assistant">Twoja marka w Home Assistant</h2>
+  <ul class="lista">
     <li><a href="/blog/galmet-prima-home-assistant/">Galmet Prima w Home Assistant: jak ją podłączyć przez Modbus</a><p>Prima 6–16 GT to płyta Midea M-Thermal z menu 17.2 i działa z modułem. Airmax3 nie pasuje.</p></li>
     <li><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic w Home Assistant: który model pasuje i jak go podłączyć</a><p>Arctic KHC i KHA z czarno-białym panelem to Midea M-Thermal i działają z modułem. KHX nie pasuje. Jak to sprawdzić w minutę.</p></li>
     <li><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami w Home Assistant: odczyty, COP i nastawy z telefonu</a><p>Co widać przez Modbus, co da się zmienić z telefonu i które Rotenso pasuje (Aquami tak, Airmi nie).</p></li>
@@ -57,31 +128,24 @@
     <li><a href="/blog/gree-versati-home-assistant/">Gree Versati w Home Assistant: port BMS w panelu ściennym</a><p>Gdzie jest Modbus w Versati, co da się odczytać i zapisać, czego brakuje.</p></li>
     <li><a href="/blog/haier-pompa-ciepla-home-assistant/">Pompa ciepła Haier w Home Assistant: która generacja pasuje</a><p>Monoblok z YR-E27, split R32 i R290: gdzie jest Modbus i co da się dziś zrobić.</p></li>
     <li><a href="/blog/lg-therma-v-home-assistant/">LG Therma V w Home Assistant: Modbus i nasz moduł w testach</a><p>Wbudowany Modbus LG, montaż przez instalatora i dlaczego to jeszcze testy.</p></li>
-    <li><a href="/blog/krzywa-grzewcza-rotenso/">Krzywa grzewcza Rotenso Aquami: jak ustawić</a><p>Fabryczne 35°C przy −5°C, granica −15°C, dwie strefy i podgląd wyliczonej wody na sterowniku.</p></li>
-    <li><a href="/blog/krzywa-grzewcza-kaisai/">Krzywa grzewcza Kaisai Arctic: jak ustawić</a><p>Ścieżka w menu, kolorowy sterownik z odchyłką, fabryczne nastawy i pułapki polskiej instrukcji.</p></li>
-    <li><a href="/blog/krzywa-grzewcza-galmet/">Krzywa grzewcza Galmet Prima: jak ustawić</a><p>Domyślna krzywa 4, ECO 6, zalecane T4HMIN −25°C i ścieżka w menu.</p></li>
-    <li><a href="/blog/krzywa-grzewcza-de-dietrich/">Krzywa grzewcza De Dietrich Modena: jak ustawić</a><p>Dwie nazwy menu, przykłady krzywej 9 i zalecane T4HMIN −20°C.</p></li>
     <li><a href="/blog/thermatec-pompa-ciepla-home-assistant/">Thermatec w Home Assistant: co działa</a><p>PREMIUM-LINE to PHNIX, PLUS S to Solareast. Gotowe integracje, port RS-485 i czemu nasz moduł nie pasuje.</p></li>
     <li><a href="/blog/kaisai-khx-khy-home-assistant/">Kaisai KHX i KHY R290 w Home Assistant</a><p>Płyta PHNIX, Modbus 9600 8N1, gotowe integracje i jak odróżnić KHX od Arctic.</p></li>
     <li><a href="/blog/samsung-ehs-home-assistant/">Samsung EHS w Home Assistant: czy ESP32 z RS-485 zadziała?</a><p>Zaciski F1/F2 i protokół NASA, moduł MIM-B19N albo płatne SmartThings: co sprawdzić przed zakupem.</p></li>
     <li><a href="/blog/tcl-pompa-ciepla-home-assistant/">Pompa ciepła TCL w Home Assistant</a><p>Złącze CN20, Modbus 9600 8N1, pierwsze rejestry i wzór na temperaturę.</p></li>
     <li><a href="/blog/hewalex-pompa-ciepla-home-assistant/">Hewalex PCCO i PCWU w Home Assistant</a><p>Protokół GECO, gotowe projekty społeczności, sprzęt i ryzyka.</p></li>
     <li><a href="/blog/kospel-pompa-ciepla-home-assistant/">Kospel w Home Assistant: stan na 2026</a><p>HPM2 bez integracji, HPI-4 przez Modbus i ESPHome, projekty dla kotłów.</p></li>
-    <li><a href="/blog/taryfa-g12-pompa-ciepla/">Taryfa G12 a pompa ciepła: czy się opłaca</a><p>Godziny taniej strefy, ceny 2026 u czterech operatorów i przykład na 5000 kWh.</p></li>
-    <li><a href="/blog/cop-pompy-ciepla-zima/">COP pompy ciepła zimą: ile naprawdę</a><p>Karty katalogowe i pomiary z setek domów: co jest normalne przy mrozie.</p></li>
     <li><a href="/blog/lennox-pompa-ciepla-home-assistant/">Pompa ciepła Lennox w Home Assistant: to Midea pod inną marką</a><p>LV-HPS10-I5T ma te same dane co split Midea M-Thermal. Porównanie, podłączenie i jak rozpoznać Mideę pod inną marką.</p></li>
     <li><a href="/blog/beretta-hydro-unit-m-home-assistant/">Beretta Hydro Unit M w Home Assistant: podłączenie przez Modbus</a><p>A2WHPR32M ma konstrukcję Midea i Modbus na sterowniku. Jak ją rozpoznać, co sprawdzić w menu 17.2 i jak podłączyć. Pasuje też do Riello NXHM.</p></li>
     <li><a href="/blog/netsu-pompa-ciepla-home-assistant/">Pompa ciepła Netsu w Home Assistant: kto ją produkuje i jak ją podłączyć</a><p>Netsu (Klima-Therm) to pompa Midea. Jak rozpoznać sterownik z zaciskami H1/H2, co zobaczysz w Home Assistant i jak podłączyć moduł.</p></li>
-    <li><a href="/blog/krzywa-grzewcza-midea-rotenso/">Krzywa grzewcza w pompie Midea i Rotenso: krzywe 1–8, krzywa 9 i tryb EKO</a><p>Gdzie w sterowniku Midea i Rotenso włączyć krzywą grzewczą, czym różnią się krzywe 1–8 od krzywej 9 (T1SetH1, T4H1…) i jak działa tryb EKO.</p></li>
   </ul>
-  <h2>Koszty i sprawność</h2>
+  <h2 id="koszty-i-sprawnosc">Koszty i sprawność</h2>
   <ul class="lista">
     <li><a href="/blog/temperatura-zasilania-a-cop/">Temperatura zasilania a COP: ile kosztuje każdy stopień wody</a><p>Ile prądu kosztuje każdy stopień wody w pompie ciepła? Liczby z karty katalogowej (A7/W35 i A7/W55), granica Carnota i jak obniżyć temperaturę zasilania.</p></li>
     <li><a href="/blog/grzalka-w-pompie-ciepla/">Grzałka w pompie ciepła: kiedy się włącza i jak nie przepłacać</a><p>Kiedy w pompie ciepła włącza się grzałka CO i grzałka CWU? Parametry T4_IBH_ON i T4_TBH_ON w Midea i Rotenso, dezynfekcja, odszranianie i COP równy 1.</p></li>
     <li><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie pompy ciepła: skąd się bierze i jak je ograniczyć</a><p>Pompa ciepła często się włącza i wyłącza? Przyczyny taktowania: za duża moc, za wysoka krzywa, mało wody, wąska histereza. Co sprawdzić i co zmienić.</p></li>
     <li><a href="/blog/projektowa-temperatura-zewnetrzna/">Projektowa temperatura zewnętrzna w Polsce: strefy klimatyczne i co z nich wynika dla pompy ciepła</a><p>Strefy klimatyczne w Polsce: −16, −18, −20, −22 i −24°C. Ile godzin w roku jest tak zimno, co to punkt biwalentny i jak dobrać moc pompy ciepła.</p></li>
   </ul>
-  <h2>Na co dzień</h2>
+  <h2 id="na-co-dzien">Na co dzień</h2>
   <ul class="lista">
     <li><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda z pompy ciepła: jaka temperatura, harmonogram i legionella</a><p>Jaką temperaturę ciepłej wody ustawić w pompie ciepła, jak często robić dezynfekcję przeciw legionelli i jak grzać CWU w tańszych godzinach G12.</p></li>
     <li><a href="/blog/glowice-termostatyczne-a-pompa-ciepla/">Głowice termostatyczne a pompa ciepła: odkręcać czy nie</a><p>Odkręcać głowice przy pompie ciepła czy nie? Regulacja pogodowa a głowice, pomieszczenie referencyjne, równoważenie i wpływ na przepływ oraz taktowanie.</p></li>
@@ -91,10 +155,23 @@
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+  </div>
+</div></div>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

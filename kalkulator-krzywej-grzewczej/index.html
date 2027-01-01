@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/kalkulator-krzywej-grzewczej/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -20,76 +21,84 @@
 <title>Kalkulator krzywej grzewczej za darmo – Pompa w HA</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Darmowy kalkulator krzywej grzewczej dla pompy ciepła i kotła. Test na stałej temperaturze wody, wykres, tabela i nastawy punktów krzywej. Liczy się w przeglądarce.">
-<style>
-  :root{--bg:#0d1117;--panel:#141b25;--line:#243041;--txt:#dde5f1;--mut:#8b9ab3;--acc:#5cb8ff;--ok:#3ecf8e;--bad:#ff6b7a;--warn:#f0b35a;--code:#0a0f16;--zl:linear-gradient(135deg,#ffe066,#ffb627 55%,#ff8f1f)}
-  *{box-sizing:border-box}
-  html{overflow-x:clip;scroll-padding-top:56px}
-  html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif}
-  main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
-  .wroc{color:var(--mut);text-decoration:none;font-size:14px}.wroc:hover{color:var(--txt)}
-  h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:14px 0 8px;letter-spacing:-.02em}
-  h1 em{font-style:normal;background:linear-gradient(90deg,#3cc8ff,#3fe08a);-webkit-background-clip:text;background-clip:text;color:transparent}
-  h2{font-size:20px;margin:0 0 10px;line-height:1.25}
-  h3{font-size:16px;margin:18px 0 6px}
-  .lead{color:var(--mut);margin:0 0 14px}
-  .darmo{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
-  .darmo span{background:rgba(62,207,142,.1);border:1px solid rgba(62,207,142,.35);color:#bff3da;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
-  section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
-  ol.kroki{margin:0;padding-left:20px}ol.kroki li{margin-bottom:6px}
-  details{margin-top:10px;color:var(--mut);font-size:14.5px}details summary{cursor:pointer;color:var(--txt)}
-  .siatka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
-  .pole{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mut);min-width:0}
-  .pole.cale{grid-column:1/-1}
-  .pole small{font-size:12.5px}
-  input,select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;background:var(--code);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:16px}
-  input:focus,select:focus{outline:none;border-color:var(--acc)}
-  .akcja{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;border-radius:12px;padding:14px 22px;font-family:inherit;font-size:16px;line-height:1.2;font-weight:800;text-decoration:none;color:#1f1300;background:var(--zl);box-shadow:0 8px 24px rgba(255,170,40,.25)}
-  .btn.drugi{background:#1b2534;color:var(--txt);border:1px solid var(--line);box-shadow:none;font-weight:700}
-  .btn.drugi:hover{border-color:var(--acc)}
-  .btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-  .blad{color:var(--bad);font-size:15px;margin-top:12px}.blad:empty{display:none}
-  .uwagi{margin-top:12px}.uwagi:empty{display:none}
-  .uwaga{border-left:3px solid var(--warn);padding:8px 12px;background:rgba(240,179,90,.08);border-radius:6px;font-size:14px;margin-top:8px}
-  #wynik{display:none;scroll-margin-top:56px}#wynik.wid{display:block}
-  .teraz{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 14px}
-  .kafel{flex:1 1 150px;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-  .kafel small{display:block;color:var(--mut);font-size:12.5px}.kafel b{font-size:26px;letter-spacing:-.02em}
-  svg{display:block;width:100%;height:auto}
-  .legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
-  .legenda i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
-  th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
-  th:first-child,td:first-child{text-align:left}
-  th{color:var(--mut);font-weight:600;font-size:13px}
-  .tabwrap{overflow-x:auto}
-  .nastawy{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}
-  .nastawy div{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
-  .nastawy b{display:block;font-size:15px;margin-bottom:4px}
-  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-  .mut{color:var(--mut);font-size:14px}
-  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  footer{margin-top:28px;color:var(--mut);font-size:13px;text-align:center}
-  footer a{color:var(--mut)}
-  .fbpas{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 16px;background:#1468e0;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-  .fbpas:hover{background:#0d55bd}
-  .fbpas:focus-visible{outline:3px solid var(--warn);outline-offset:-3px}
-  .fbpas b{font-weight:900}
-  .fbpas .dol{flex:none;background:#fff;color:#1468e0;border-radius:999px;padding:3px 12px;font-weight:900}
-  .fbpas .kr{display:none}
-  @media (max-width:640px){.fbpas .dl{display:none}.fbpas .kr{display:inline}.fbpas{padding:6px 12px;font-size:13.5px;gap:8px;height:36px}.fbpas .dol{padding:2px 10px}}
-  @media (max-width:520px){.siatka{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.akcja{flex-direction:column;align-items:stretch}}
-</style>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
+<style>
+.siatka{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}.pole{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;font-weight:700;font-size:16px;line-height:1.35}.pole.cale{grid-column:1/-1}.pole small{font-weight:500;color:var(--mut);font-size:14.5px}
+.arkusz details{border-top:1px solid var(--line);margin-top:8px}.arkusz details summary{padding:16px 0;font-weight:700;cursor:pointer}
+#wynik{display:none;scroll-margin-top:90px}#wynik.wid{display:grid}.uwagi:empty{display:none}
+.teraz{display:flex;gap:24px 48px;flex-wrap:wrap;margin-bottom:26px}.kafel small{display:block;color:var(--mut);font-size:15px}.kafel b{font-size:46px;line-height:1.1;letter-spacing:-.03em;font-weight:800}
+#wykres svg{display:block;width:100%;height:auto}.legenda{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;color:var(--mut);margin-top:10px}.legenda i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin-right:8px}
+.nastawy{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:15.5px}.nastawy>div{border-top:3px solid var(--txt);padding-top:14px}.nastawy b{display:block;font-size:18px;line-height:1.25}.nastawy .mono{display:inline-block;margin:10px 0;font-weight:700;font-size:16px}
+.arkusz #tabela th,.arkusz #tabela td{text-align:right}.arkusz #tabela th:first-child,.arkusz #tabela td:first-child{text-align:left}.arkusz #tabela td{font-variant-numeric:tabular-nums}
+@media(max-width:800px){.nastawy{grid-template-columns:minmax(0,1fr)}.kafel b{font-size:38px}}@media(max-width:520px){.siatka{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <a class="wroc" href="/">← Pompa w Home Assistant</a>
-  <h1>Kalkulator <em>krzywej grzewczej</em></h1>
-  <p class="lead">Krzywa grzewcza mówi pompie ciepła albo kotłowi, jak ciepłą wodę dawać do grzejników i podłogówki przy danej temperaturze na dworze. Tu wyznaczysz ją z prostego testu we własnym domu, bez projektu i bez audytu.</p>
-  <div class="darmo"><span>✓ Za darmo</span><span>✓ Bez logowania</span><span>✓ Liczy się w Twojej przeglądarce</span></div>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
 
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<header class="glowa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › Kalkulator krzywej</nav>
+  <h1>Kalkulator krzywej grzewczej</h1>
+  <p class="lead">Krzywa grzewcza mówi pompie ciepła albo kotłowi, jak ciepłą wodę dawać do grzejników i podłogówki przy danej temperaturze na dworze. Tu wyznaczysz ją z prostego testu we własnym domu, bez projektu i bez audytu.</p>
+  <p class="meta">Za darmo, bez logowania. Liczy się w twojej przeglądarce.</p>
+</div></header>
+<div class="arkusz"><div class="w narz">
   <section>
     <h2>1. Zrób test (2–4 dni)</h2>
     <ol class="kroki">
@@ -141,7 +150,7 @@
         <input id="tmax" type="text" inputmode="decimal" autocomplete="off" value="55"><small>°C, pompa ciepła zwykle 55–60</small></label>
     </div>
     <div class="akcja">
-      <button class="btn" id="licz" type="button">📈 Wylicz krzywą</button>
+      <button class="btn" id="licz" type="button">Wylicz krzywą</button>
       <button class="btn drugi" id="przyklad" type="button">Pokaż przykład</button>
     </div>
     <div class="blad" id="blad" role="alert"></div>
@@ -151,7 +160,7 @@
     <h2>3. Twoja krzywa grzewcza</h2>
     <div class="teraz" id="kafle"></div>
     <div id="wykres"></div>
-    <div class="legenda"><span><i style="background:#3fe08a"></i>krzywa z testu</span><span><i style="background:#5cb8ff"></i>prosta z 2 punktów (do pompy)</span><span><i style="background:#f0b35a;height:10px;width:10px;border-radius:50%"></i>punkt testu</span></div>
+    <div class="legenda"><span><i style="background:#e8571a"></i>krzywa z testu</span><span><i style="background:#1f6fd0"></i>prosta z 2 punktów (do pompy)</span><span><i style="background:#0b1331;height:10px;width:10px;border-radius:50%"></i>punkt testu</span></div>
     <div class="uwagi" id="uwagi"></div>
 
     <h3>Nastawy do sterownika</h3>
@@ -160,9 +169,9 @@
     <h3>Tabela</h3>
     <div class="tabwrap"><table id="tabela"></table></div>
     <p class="mut">To punkt startowy. Po ustawieniu odczekaj dobę. Za zimno w domu: przesuń całą krzywą o +1°C, za ciepło: o −1°C. Każdy 1°C chłodniejszej wody to zwykle 2–3% mniej prądu.</p>
-    <div class="uwaga" style="border-left-color:var(--ok);background:rgba(62,207,142,.08)">
+    <div class="uwaga" style="background:#fff">
       <b>Następny test bez kartki?</b> Moduł Pompa w HA zapisuje wodę, powrót i temperaturę na dworze z czujnika pompy co kilka sekund. Średnie z testu odczytasz z wykresu w Home Assistant, zamiast zapisywać je co kilka godzin.
-      <div class="cta"><a class="btn" href="/sprawdz/?src=kalkulator-krzywej">📷 Sprawdź, czy Twoja pompa pasuje</a></div>
+      <div class="cta"><a class="btn" href="/sprawdz/?src=kalkulator-krzywej">Sprawdź, czy Twoja pompa pasuje</a></div>
     </div>
   </section>
 
@@ -177,12 +186,11 @@
     <h2>Masz pompę Midea, Rotenso albo jej bliźniaka?</h2>
     <p class="mut">Moduł Pompa w HA pokazuje w Home Assistant temperatury potrzebne do tego testu: wodę, powrót i temperaturę na dworze z czujnika pompy, do tego historię każdej doby. Średnie odczytasz z wykresu zamiast zapisywać na kartce.</p>
     <div class="cta">
-      <a class="btn" href="/sprawdz/">📷 Sprawdź, czy Twoja pompa pasuje</a>
+      <a class="btn" href="/sprawdz/">Sprawdź, czy Twoja pompa pasuje</a>
       <a class="btn drugi" href="/#ceny">Zobacz zestawy</a>
     </div>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a> · <a href="/prywatnosc/">Prywatność</a></footer>
+</div></div>
 </main>
 <script>
 (() => {
@@ -244,7 +252,7 @@
     $('kafle').innerHTML = k.map(([a, b]) => `<div class="kafel"><small>${a}</small><b>${b}</b></div>`).join('');
 
     rysuj(p, xs, ys, L);
-    $('uwagi').innerHTML = uwagi.map((u) => `<div class="uwaga">⚠️ ${u}</div>`).join('');
+    $('uwagi').innerHTML = uwagi.map((u) => `<div class="uwaga">${u}</div>`).join('');
 
     const nach = (L(p.tz) - L(15)) / (15 - p.tz);
     $('nastawy').innerHTML = [
@@ -268,15 +276,15 @@
     const yMin = Math.floor(Math.min(...ys, L(15), p.ti) / 5) * 5, yMax = Math.ceil(Math.max(...ys, L(p.tz)) / 5) * 5 + 2;
     const X = (x) => ml + (x - x0) / (x1 - x0) * (W - ml - mr), Y = (y) => mt + (yMax - y) / (yMax - yMin) * (H - mt - mb);
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wykres krzywej grzewczej">`;
-    for (let y = yMin; y <= yMax; y += 5) s += `<line x1="${ml}" x2="${W - mr}" y1="${Y(y)}" y2="${Y(y)}" stroke="#243041"/><text x="${ml - 8}" y="${Y(y) + 4}" fill="#8b9ab3" font-size="12" text-anchor="end">${y}°</text>`;
-    for (let x = Math.ceil(x0 / 5) * 5; x <= x1; x += 5) s += `<line y1="${mt}" y2="${H - mb}" x1="${X(x)}" x2="${X(x)}" stroke="#1c2635"/><text x="${X(x)}" y="${H - mb + 18}" fill="#8b9ab3" font-size="12" text-anchor="middle">${x > 0 ? '+' : ''}${x}°</text>`;
-    s += `<text x="${W - mr}" y="${H - 4}" fill="#8b9ab3" font-size="12" text-anchor="end">temperatura na dworze</text>`;
-    s += `<text x="${ml}" y="${mt - 2}" fill="#8b9ab3" font-size="12">woda (zasilanie)</text>`;
-    if (p.tmax < yMax) s += `<line x1="${ml}" x2="${W - mr}" y1="${Y(p.tmax)}" y2="${Y(p.tmax)}" stroke="#ff6b7a" stroke-dasharray="4 4" opacity=".7"/>`;
-    s += `<line x1="${X(x0)}" y1="${Y(L(x0))}" x2="${X(x1)}" y2="${Y(L(x1))}" stroke="#5cb8ff" stroke-width="2" stroke-dasharray="7 5"/>`;
-    s += `<polyline fill="none" stroke="#3fe08a" stroke-width="3.5" stroke-linejoin="round" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join(' ')}"/>`;
-    if (p.to0 >= x0 && p.to0 <= x1) s += `<circle cx="${X(p.to0)}" cy="${Y(p.ts)}" r="6" fill="#f0b35a" stroke="#0d1117" stroke-width="2"/>`;
-    if (Number.isFinite(p.tn) && p.tn >= x0 && p.tn <= x1) { const yt = Math.min(model(p)(p.tn), p.tmax); s += `<line x1="${X(p.tn)}" x2="${X(p.tn)}" y1="${mt}" y2="${H - mb}" stroke="#dde5f1" stroke-dasharray="3 4" opacity=".5"/><circle cx="${X(p.tn)}" cy="${Y(yt)}" r="5" fill="#dde5f1"/>`; }
+    for (let y = yMin; y <= yMax; y += 5) s += `<line x1="${ml}" x2="${W - mr}" y1="${Y(y)}" y2="${Y(y)}" stroke="#cbd6e6"/><text x="${ml - 8}" y="${Y(y) + 4}" fill="#48557a" font-size="12" text-anchor="end">${y}°</text>`;
+    for (let x = Math.ceil(x0 / 5) * 5; x <= x1; x += 5) s += `<line y1="${mt}" y2="${H - mb}" x1="${X(x)}" x2="${X(x)}" stroke="#dce4ef"/><text x="${X(x)}" y="${H - mb + 18}" fill="#48557a" font-size="12" text-anchor="middle">${x > 0 ? '+' : ''}${x}°</text>`;
+    s += `<text x="${W - mr}" y="${H - 4}" fill="#48557a" font-size="12" text-anchor="end">temperatura na dworze</text>`;
+    s += `<text x="${ml}" y="${mt - 2}" fill="#48557a" font-size="12">woda (zasilanie)</text>`;
+    if (p.tmax < yMax) s += `<line x1="${ml}" x2="${W - mr}" y1="${Y(p.tmax)}" y2="${Y(p.tmax)}" stroke="#b9233a" stroke-dasharray="4 4" opacity=".7"/>`;
+    s += `<line x1="${X(x0)}" y1="${Y(L(x0))}" x2="${X(x1)}" y2="${Y(L(x1))}" stroke="#1f6fd0" stroke-width="2" stroke-dasharray="7 5"/>`;
+    s += `<polyline fill="none" stroke="#e8571a" stroke-width="3.5" stroke-linejoin="round" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join(' ')}"/>`;
+    if (p.to0 >= x0 && p.to0 <= x1) s += `<circle cx="${X(p.to0)}" cy="${Y(p.ts)}" r="6" fill="#0b1331" stroke="#fff" stroke-width="2"/>`;
+    if (Number.isFinite(p.tn) && p.tn >= x0 && p.tn <= x1) { const yt = Math.min(model(p)(p.tn), p.tmax); s += `<line x1="${X(p.tn)}" x2="${X(p.tn)}" y1="${mt}" y2="${H - mb}" stroke="#0b1331" stroke-dasharray="3 4" opacity=".5"/><circle cx="${X(p.tn)}" cy="${Y(yt)}" r="5" fill="#0b1331"/>`; }
     $('wykres').innerHTML = s + '</svg>';
   }
 
@@ -288,6 +296,18 @@
   if (new URLSearchParams(location.search).has('przyklad')) $('przyklad').click();
 })();
 </script>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>

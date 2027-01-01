@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
 <link rel="canonical" href="https://pompa.woleoze.pl/blog/hewalex-pompa-ciepla-home-assistant/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
@@ -18,7 +19,9 @@
 <title>Hewalex PCCO i PCWU w Home Assistant (2026) – Pompa w HA</title>
 <meta name="description" content="Hewalex PCCO MONO, SPLIT i PCWU w Home Assistant: protokół GECO zamiast Modbus, port RS-485, gotowe projekty (hewalex2mqtt, ESPHome) i ryzyka.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="preload" href="/nowa/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nowa/baza.css?v=20270102">
+<link rel="stylesheet" href="/nowa/podstrona.css?v=20270102">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Hewalex PCCO i PCWU w Home Assistant (2026)","description":"Hewalex PCCO MONO, SPLIT i PCWU w Home Assistant: protokół GECO zamiast Modbus, port RS-485, gotowe projekty (hewalex2mqtt, ESPHome) i ryzyka.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pl","author":{"@type":"Organization","name":"Pompa w HA"},"publisher":{"@type":"Organization","name":"WOLEOZE.PL Sp. z o.o."},"mainEntityOfPage":"https://pompa.woleoze.pl/blog/hewalex-pompa-ciepla-home-assistant/","image":"https://pompa.woleoze.pl/docs/og/blog-hewalex-pompa-ciepla-home-assistant.jpg"}
 </script>
@@ -26,13 +29,71 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
 <body>
-<a class="fbpas" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><span class="dl">👥 Nowa grupa na Facebooku: <b>Pompa Ciepła – Home Assistant</b></span><span class="kr">👥 Nowa grupa na Facebooku</span><span class="dol">Dołącz →</span></a>
-<main>
-  <nav class="okruchy"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
-  <article>
-    <h1>Pompa ciepła Hewalex w Home Assistant: co działa i czym to grozi</h1>
-    <p class="meta">12 grudnia 2026 · 3 min czytania</p>
-    <p class="lead">Pompy <b>Hewalex</b> (PCCO MONO, PCCO SPLIT i pompy do ciepłej wody PCWU) nie mówią Modbusem, tylko własnym protokołem <b>GECO</b> po RS-485. Oficjalna droga to modem EKO-LAN i chmura EKONTROL. Do <b>Home Assistant</b> właściciele dochodzą przez projekty społeczności. Tu masz, które działają, czego potrzebujesz i co tracisz.</p>
+<!--gora-->
+<a class="skok" href="#tresc">Przejdź do treści</a>
+
+<header class="gora" id="gora">
+  <div class="w pasek">
+    <a class="logo" href="/" aria-label="Pompa w HA, strona główna"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" fill="none"/><path d="M4 15 16 5l12 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 20h14" stroke="#ff7a3d" stroke-width="2.8" stroke-linecap="round"/><path d="M9 25h14" stroke="#6fb4ff" stroke-width="2.8" stroke-linecap="round"/></svg>Pompa w HA</a>
+    <nav class="glowne" aria-label="Menu główne">
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-produkt">Produkt</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-pompy">Twoja pompa</button>
+      <button type="button" class="mb" aria-expanded="false" aria-controls="m-poradnik">Poradnik</button>
+      <a class="mb bez" href="/#ceny">Cennik</a>
+    </nav>
+    <div class="prawo">
+      <a class="cichy" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+      <a class="b b1 maly" href="/#zestaw">Zamów zestaw</a>
+      <button type="button" class="ham" id="ham" aria-expanded="false" aria-controls="tel" aria-label="Otwórz menu"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="m-produkt" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Zobacz</b><a href="/demo/">Dom 3D<small>Ustaw mróz i godzinę</small></a><a href="/#panel">Panele<small>Zrzuty z naszej instalacji</small></a><a href="/#siec">Sieć energetyczna<small>Twój dom na mapie Polski</small></a></div>
+      <div class="r"><b>Kup</b><a href="/#zestaw">Gotowy zestaw<small>Od 499 zł, z paczkomatem</small></a><a href="/#pro">Licencja Pro<small>149 zł, na własny moduł</small></a><a href="/#start">Start<small>Za darmo, tylko odczyt</small></a></div>
+      <div class="r"><b>Zrobimy za ciebie</b><a href="/#uslugi">Twoja kotłownia w HA<small>Własny ekran, 199 zł</small></a><a href="/#uslugi">Przegląd nastaw<small>Co zmienić i o ile, 99 zł</small></a><a href="/#uslugi">Wgranie na twój moduł<small>Z licencją Pro, 299 zł</small></a></div>
+    </div>
+    <a class="promo" href="/demo/"><img src="/demo/okladka.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Pobaw się domem 3D</b>Działa w przeglądarce, bez logowania.<em>Otwórz demo</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-pompy" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Sprawdź swoją</b><a href="/sprawdz/">Ze zdjęcia tabliczki<small>Odpowiedź od razu</small></a><a href="/#zgodnosc">Wpisz model<small>Szukaj na liście</small></a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/zgodnosc.md">Pełna lista<small>Modele i źródła</small></a></div>
+      <div class="r"><b>Potwierdzone</b><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami<small>Taka działa u nas</small></a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic<small>Czarno-biały panel</small></a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima<small>Od 6 do 16 GT</small></a></div>
+      <div class="r"><b>W testach</b><a href="/blog/panasonic-aquarea-home-assistant/">Panasonic Aquarea<small>Przez HeishaMon</small></a><a href="/blog/daikin-altherma-home-assistant/">Daikin Altherma<small>Przez Modbus TCP</small></a><a href="/blog/lg-therma-v-home-assistant/">LG Therma V<small>Szukamy testera</small></a></div>
+    </div>
+    <a class="promo" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener"><img src="/film/montaz-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Nie ma twojej pompy?</b>W grupie wybieramy, którą markę obsłużyć następną.<em>Zagłosuj na Facebooku</em></span></a>
+  </div></div></div>
+
+  <div class="mega" id="m-poradnik" hidden><div class="w"><div class="mk">
+    <div class="rz">
+      <div class="r"><b>Montaż</b><a href="/instrukcja/">Krok po kroku<small>Dwie żyły i dodatek</small></a><a href="/wlasny-modul/">Na własnym module<small>Lista zakupów i program</small></a><a href="/instalator/">Karta dla instalatora<small>Jedna strona do druku</small></a></div>
+      <div class="r"><b>Nastawy</b><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej<small>Za darmo</small></a><a href="/blog/krzywa-grzewcza-pompy-ciepla/">Krzywa grzewcza<small>Jak ją ustawić</small></a><a href="/blog/cwu-pompa-ciepla-nastawy/">Ciepła woda<small>Kiedy i do ilu stopni</small></a></div>
+      <div class="r"><b>Gdy coś nie gra</b><a href="/blog/taktowanie-pompy-ciepla/">Taktowanie<small>Za dużo startów</small></a><a href="/blog/odszranianie-pompy-ciepla/">Odszranianie<small>Lód na jednostce</small></a><a href="/blog/cop-pompy-ciepla-zima/">COP zimą<small>Ile to jest dobrze</small></a></div>
+    </div>
+    <a class="promo" href="/blog/"><img src="/film/dom3d-poster.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Cały poradnik</b>Pompy, krzywe, taryfy i marki. Po polsku i za darmo.<em>Przejdź do wpisów</em></span></a>
+  </div></div></div>
+</header>
+<div class="tel" id="tel" hidden>
+  <details open><summary>Produkt</summary><a href="/demo/">Dom 3D na żywo</a><a href="/#panel">Panele</a><a href="/#siec">Sieć energetyczna</a><a href="/#zestaw">Gotowy zestaw, od 499 zł</a><a href="/#pro">Licencja Pro, 149 zł</a><a href="/#start">Start za darmo</a><a href="/#uslugi">Usługi</a></details>
+  <details><summary>Twoja pompa</summary><a href="/sprawdz/">Sprawdź ze zdjęcia tabliczki</a><a href="/#zgodnosc">Wpisz model</a><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic</a><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></details>
+  <details><summary>Poradnik</summary><a href="/instrukcja/">Montaż krok po kroku</a><a href="/wlasny-modul/">Pro na własnym module</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wszystkie wpisy</a></details>
+  <a class="tl" href="/#ceny">Cennik</a><a class="tl" href="/#pytania">Pytania</a><a class="tl" href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a>
+  <a class="b b1" href="/#zestaw">Zamów zestaw</a>
+</div>
+<!--/gora-->
+<main id="tresc">
+<article>
+<header class="glowa" data-t="pompa"><div class="w">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="/">Pompa w HA</a> › <a href="/blog/">Poradnik</a></nav>
+  <h1>Pompa ciepła Hewalex w Home Assistant: co działa i czym to grozi</h1>
+  <p class="meta">12 grudnia 2026 · 3 min czytania</p>
+  <p class="lead">Pompy <b>Hewalex</b> (PCCO MONO, PCCO SPLIT i pompy do ciepłej wody PCWU) nie mówią Modbusem, tylko własnym protokołem <b>GECO</b> po RS-485. Oficjalna droga to modem EKO-LAN i chmura EKONTROL. Do <b>Home Assistant</b> właściciele dochodzą przez projekty społeczności. Tu masz, które działają, czego potrzebujesz i co tracisz.</p>
+</div></header>
+<div class="arkusz"><div class="w uklad">
+  <aside class="bok wpis"><!--spis--><nav aria-label="Spis treści"><b>Na tej stronie</b><ul><li><a href="#jak-hewalex-komunikuje-sie-ze-swiatem">Jak Hewalex komunikuje się ze światem</a></li><li><a href="#hewalex-pcco-w-home-assistant">Hewalex PCCO w Home Assistant</a></li><li><a href="#hewalex-pcwu-pompa-do-cieplej-wody-w-home-assist">Hewalex PCWU (pompa do ciepłej wody) w Home Assistant</a></li><li><a href="#ryzyka-zanim-otworzysz-obudowe">Ryzyka, zanim otworzysz obudowę</a></li><li><a href="#czemu-modul-pompa-w-ha-nie-pasuje-do-hewalex">Czemu moduł Pompa w HA nie pasuje do Hewalex</a></li><li><a href="#najczestsze-pytania">Najczęstsze pytania</a></li></ul></nav><!--/spis--></aside>
+  <div class="tekst">
     <div class="wskrocie"><b>W skrócie</b><ul>
       <li>PCCO (panel PG-426, moduł MG-426) i PCWU (sterownik G-422): protokół GECO, nie Modbus. Hewalex nie publikuje mapy dla tych pomp.</li>
       <li>Oficjalnie: modem EKO-LAN i EKONTROL. Lokalnie: hewalex-pcco-mqtt, hewalex2mqtt_pcco, Hewalex2Mqtt dla PCWU, ESPHome dla G-422.</li>
@@ -40,11 +101,11 @@
       <li>Moduł Pompa w HA do Hewalex nie pasuje.</li>
     </ul></div>
 
-    <h2>Jak Hewalex komunikuje się ze światem</h2>
+    <h2 id="jak-hewalex-komunikuje-sie-ze-swiatem">Jak Hewalex komunikuje się ze światem</h2>
     <p>W pompach PCCO panel PG-426 ma zakładkę „Port RS485” (prędkość, adres fizyczny i logiczny). Według instrukcji ten port służy do modemu <b>EKO-LAN</b>, który wysyła dane do <b>EKONTROL</b>. Instrukcja dla instalatora (wersja 3a z marca 2025) nie wspomina o Modbus.</p>
     <p>Opisany Modbus (9600 8N1, adres 1, z tabelą rejestrów) Hewalex ma tylko w nowej serii <b>PCOPi</b> R290 dla dużych obiektów (40,6 i 67,2 kW). Do domowych PCCO i PCWU to nie dotyczy.</p>
 
-    <h2>Hewalex PCCO w Home Assistant</h2>
+    <h2 id="hewalex-pcco-w-home-assistant">Hewalex PCCO w Home Assistant</h2>
     <ul>
       <li><a href="https://github.com/strzempa/hewalex-pcco-mqtt">hewalex-pcco-mqtt</a>: most do MQTT z mapą rejestrów PG-426/MG-426, aktualizowany w grudniu 2026. Wiele rejestrów jest jeszcze nieznanych, a zapis ustawień to własne ryzyko.</li>
       <li><a href="https://github.com/oley83/hewalex2mqtt_pcco">hewalex2mqtt_pcco</a>: dodatek do HA dla PCCO MONO, tylko odczyt. Potrzebny Mosquitto i konwerter RS-485 na Ethernet.</li>
@@ -52,17 +113,17 @@
     </ul>
     <p>Sprzęt według hewalex-pcco-mqtt: konwerter RS-485 na Wi-Fi (np. USR-DR164) w miejsce modemu EKO-LAN, na zaciskach MG-426 w jednostce wewnętrznej, 38400 bodów. Panel PG-426 musi być włączony, inaczej moduł ignoruje zapisy.</p>
 
-    <h2>Hewalex PCWU (pompa do ciepłej wody) w Home Assistant</h2>
+    <h2 id="hewalex-pcwu-pompa-do-cieplej-wody-w-home-assist">Hewalex PCWU (pompa do ciepłej wody) w Home Assistant</h2>
     <p><a href="https://github.com/Chibald/Hewalex2Mqtt">Hewalex2Mqtt</a> obsługuje PCWU 2,5 i 3,0 kW oraz sterowniki solarne G-422-P09. Odczytuje temperatury T1–T10, stan sprężarki, wentylatora i grzałki, a przez MQTT ustawisz m.in. temperaturę CWU. Port RS-485 jest w puszce bezpieczników (38400, adres 2). Są też wersje ESPHome dla G-422, np. <a href="https://github.com/smaksimowicz/esphome-hewalex-g422">esphome-hewalex-g422</a> (zaciski 9 A+ i 10 B−).</p>
 
-    <h2>Ryzyka, zanim otworzysz obudowę</h2>
+    <h2 id="ryzyka-zanim-otworzysz-obudowe">Ryzyka, zanim otworzysz obudowę</h2>
     <ul>
       <li>Zaciski są w obudowie z napięciem 230 V. Wyłącz zasilanie, a jeśli nie masz uprawnień, poproś instalatora.</li>
       <li>Dwa urządzenia pytające na jednej linii (modem i Twój konwerter) kolidują. Dlatego zwykle odpinasz EKO-LAN.</li>
       <li>Zapis do nieopisanych rejestrów może zmienić nastawy serwisowe. Wpływ na gwarancję sprawdź u Hewalex lub instalatora.</li>
     </ul>
 
-    <h2>Czemu moduł Pompa w HA nie pasuje do Hewalex</h2>
+    <h2 id="czemu-modul-pompa-w-ha-nie-pasuje-do-hewalex">Czemu moduł Pompa w HA nie pasuje do Hewalex</h2>
     <p>Nasz moduł zna Modbus i mapę Midea. Hewalex to inny protokół (GECO), inna prędkość i inne rejestry. Nie sprzedajemy go do Hewalex.</p>
 
     <div class="wskrocie"><b>Masz Hewalex i Home Assistant? Tak przyspieszysz obsługę swojej marki</b>
@@ -72,7 +133,7 @@
       <p>Masz jeszcze inną pompę w domu albo u rodziców? <a href="/sprawdz/?src=blog-hewalex">Sprawdź za 0 zł, czy pasuje</a> po zdjęciu tabliczki.</p>
     </div>
 
-    <h2>Najczęstsze pytania</h2>
+    <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
     <h3>Czy Hewalex PCCO ma Modbus?</h3><p>Nie publikuje go. PCCO komunikuje się protokołem GECO po RS-485. Opisany Modbus ma tylko seria PCOPi dla dużych obiektów.</p>
     <h3>Czy EKONTROL działa z Home Assistant?</h3><p>Oficjalnej integracji nie ma. Projekty społeczności łączą się lokalnie przez konwerter RS-485, zwykle w miejsce modemu EKO-LAN.</p>
     <h3>Czy da się sterować Hewalex PCWU z Home Assistant?</h3><p>Tak, Hewalex2Mqtt pozwala m.in. zmienić temperaturę CWU i włączyć lub wyłączyć pompę. To projekt społeczności na licencji GPL, bez gwarancji.</p>
@@ -86,18 +147,31 @@
       <li>Hewalex: instrukcja PCCO dla instalatora i serwisanta (wersja 3a, 14.03.2025); instrukcja montażu PCOPi (16.10.2025); opis modemu EKO-LAN i EKONTROL.</li>
       <li>Repozytoria strzempa/hewalex-pcco-mqtt, oley83/hewalex2mqtt_pcco, ratajczykmarcin/hewalex, Chibald/Hewalex2Mqtt, smaksimowicz/esphome-hewalex-g422, aelias-eu/hewalex-geco-protocol.</li>
     </ul>
-  </article>
+
 
   <aside class="zobacz"><b>Przeczytaj też</b><ul><li><a href="/blog/pompa-ciepla-nie-pasuje-home-assistant/">Pompa nie pasuje do modułu? Co zamiast</a></li><li><a href="/blog/kospel-pompa-ciepla-home-assistant/">Kospel w Home Assistant</a></li><li><a href="/blog/cwu-pompa-ciepla-nastawy/">Nastawy CWU w pompie ciepła</a></li></ul></aside>
 
   <section class="koniec">
     <b>Pompa Midea, Rotenso albo jej bliźniak?</b>
     <p>Moduł Pompa w HA pokazuje w Home Assistant temperatury wody, przepływ, COP i pracę sprężarki, bez chmury producenta.</p>
-    <a class="btn" href="/sprawdz/?src=blog">📷 Sprawdź, czy Twoja pompa pasuje</a>
+    <a class="btn" href="/sprawdz/?src=blog">Sprawdź, czy Twoja pompa pasuje</a>
   </section>
-
-  <footer>WOLEOZE.PL Sp. z o.o. · <a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a> · <a href="/blog/">Poradnik</a> · <a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl: portal o OZE</a></footer>
+  </div>
+</div></div>
+</article>
 </main>
+<!--stopka-->
+<footer><div class="w">
+  <div class="st4">
+    <div><b>Produkt</b><a href="/demo/">Dom 3D</a><a href="/#ceny">Cennik</a><a href="/kreator/">Kreator konfiguracji</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha">GitHub, wersja Start</a><a href="/program-modulu/">Program modułu (GPL v3)</a></div>
+    <div><b>Poradnik</b><a href="/instrukcja/">Instrukcja montażu</a><a href="/instalator/">Karta dla instalatora</a><a href="/kalkulator-krzywej-grzewczej/">Kalkulator krzywej grzewczej</a><a href="/blog/">Wpisy o pompach ciepła</a><a href="https://github.com/WoleOze/rotenso-midea-modbus-ha/blob/main/docs/faq.md">FAQ techniczne</a></div>
+    <div><b>Kontakt</b><a href="mailto:pompa@woleoze.pl">pompa@woleoze.pl</a><a href="https://www.facebook.com/groups/pompacieplahomeassistant" target="_blank" rel="noopener">Grupa na Facebooku</a><a href="https://buycoffee.to/woleoze" target="_blank" rel="noopener">Postaw kawę</a><a href="https://woleoze.pl/?src=pompa-stopka">woleOZE.pl, portal o OZE</a><a href="https://woleoze.pl/pompa-ciepla/">Projekt woleOZE</a><a href="https://woleoze.pl/firmy/pompy-ciepla/">Katalog firm od pomp</a><a href="https://woleoze.pl/kalkulator-pompy-ciepla/">Kalkulator pompy ciepła</a></div>
+    <div><b>Zasady</b><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="/#zwrot">Zwrot i odstąpienie</a></div>
+  </div>
+  <p>Projekt niezwiązany z Rotenso ani Midea. Nazwy producentów służą wyłącznie do wskazania zgodności.</p><p>Sprzedawca i operator strony: WOLEOZE.PL Sp. z o.o., ul. Biasowicka 8E, 44-264 Jankowice, Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS, KRS 0001048206, NIP 6423246378, kapitał zakładowy 17 500 zł. Płatności obsługuje Stripe.</p>
+</div></footer>
+<script type="module" src="/nowa/menu.js?v=20270102"></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
+<!--/stopka-->
 </body>
 </html>
