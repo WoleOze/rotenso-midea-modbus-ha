@@ -399,6 +399,25 @@ nav .bm{white-space:nowrap}
 .usl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1100px;margin:0 auto 20px;align-items:stretch}.usl .c small{white-space:nowrap}@media (max-width:960px){.usl{grid-template-columns:minmax(0,1fr);max-width:560px}}
 .d3d{position:relative;display:block;margin:8px 0 44px;border-radius:22px;overflow:hidden;border:1px solid var(--line2);color:#fff;text-decoration:none}.d3d img{display:block;width:100%;aspect-ratio:2.3;object-fit:cover;transition:transform .8s}.d3d:hover img{transform:scale(1.03)}.d3d span{position:absolute;inset:auto 0 0;padding:90px 28px 26px;background:linear-gradient(transparent,rgba(4,8,22,.92));display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:center}.d3d b{font-size:clamp(22px,3vw,34px);line-height:1.15;letter-spacing:-.02em}.d3d i{font-style:normal;color:#cbd6ef;grid-row:2}.d3d em{font-style:normal;grid-column:2;grid-row:1/3}@media(max-width:640px){.d3d img{aspect-ratio:1.7}.d3d span{position:static;grid-template-columns:1fr;padding:16px 18px 18px;background:#0b1530}.d3d em{grid-column:1;grid-row:3;margin-top:12px}}
 .zg span a{color:inherit;text-decoration:underline;text-decoration-color:rgba(127,127,127,.45);text-underline-offset:3px}.zg span a:hover{text-decoration-color:currentColor}.zg-por{text-align:center;margin-top:18px;line-height:1.9;color:var(--mut)}
+.film{max-width:1000px;margin:18px auto 30px;text-align:center}
+.film h2{font-size:clamp(26px,4.4vw,40px);margin:0 0 18px;line-height:1.15}
+.film .kino{position:relative;border-radius:22px;padding:3px;background:linear-gradient(135deg,#39c0ff,#2ee6a6 45%,#ffb627);box-shadow:0 30px 90px rgba(57,192,255,.28)}
+.film video{display:block;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;aspect-ratio:16/9;border-radius:19px;background:#050a16}
+.film #glos{position:absolute;left:14px;top:14px;font:800 14px/1 inherit;padding:11px 15px;border-radius:999px;border:0;cursor:pointer;background:rgba(255,255,255,.94);color:#081126;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.film #glos[hidden]{display:none}
+.film .btns{justify-content:center;margin-top:18px}
+.film p{color:var(--mut);font-size:13px;margin:10px 0 0}
+@media(max-width:600px){.film #glos{top:8px;left:8px;font-size:12px;padding:8px 10px}}
+.szuk{max-width:720px;margin:0 auto 26px;padding:22px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(57,192,255,.12),rgba(46,230,166,.07))}
+.szuk label{display:block;font-weight:800;font-size:20px;margin-bottom:12px;text-align:center}
+.szuk input{box-sizing:border-box;width:100%;font:600 18px/1.3 inherit;font-family:inherit;padding:15px 18px;border-radius:14px;border:2px solid var(--line2);background:#050a16;color:var(--txt)}
+.szuk input:focus{outline:0;border-color:var(--hp);box-shadow:0 0 0 4px rgba(57,192,255,.2)}
+.szuk .przyk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.szuk .przyk button{font:600 13px/1 inherit;font-family:inherit;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 12px;cursor:pointer}
+.mw{display:none}
+.mw.on{display:block;margin-top:16px;padding:16px;border-radius:14px;background:var(--panel2);border:2px solid var(--line2)}
+.mw.tak{border-color:var(--ok)}.mw.chyba{border-color:var(--warm)}.mw.nie{border-color:var(--hot)}.mw.test,.mw.inne{border-color:var(--vio)}
+.mw b{font-size:19px}.mw p{margin:6px 0 12px;color:var(--mut)}
 </style>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c299b6e5fd4641e09b44f11a17f70891"}'></script>
 </head>
@@ -508,8 +527,20 @@ nav .bm{white-space:nowrap}
   </div>
 </header>
 
-<!-- DEMO 3D -->
-<a class="d3d" href="/demo/"><img src="/demo/okladka.jpg" alt="Dom w przekroju z pompą ciepła, buforem, bojlerem i podłogówką: demo 3D" width="1200" height="630" loading="lazy"><span><b>Ustaw mróz i zobacz, co zrobi pompa</b><i>Demo na przykładowych danych. Z Pro widzisz w nim własną pompę.</i><em class="b bzl">▶ Otwórz demo</em></span></a>
+<!-- FILM -->
+<div class="film pokaz" id="film">
+  <h2>Zobacz, jak pompa <span class="g">mówi, co robi</span></h2>
+  <div class="kino">
+    <video id="filmik" src="/film/dom3d.mp4" poster="/film/dom3d-poster.jpg" width="1280" height="720" muted playsinline loop preload="none" aria-label="Film: Dom 3D w panelu Pompa w HA, na przykładowych danych"></video>
+    <button type="button" id="glos">🔊 Włącz dźwięk</button>
+  </div>
+  <div class="btns"><a class="b bzl" href="/demo/">▶ Pobaw się demo 3D</a><a class="b b2" href="#ceny">Zestawy od 499 zł</a></div>
+  <p>Dane w filmie są przykładowe. Z Pro widzisz tak własną pompę.</p>
+</div>
+<script>(function(){var v=document.getElementById('filmik'),g=document.getElementById('glos');
+g.addEventListener('click',function(){v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play();g.hidden=true});
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return}
+new IntersectionObserver(function(e){if(!v.muted)return;if(e[0].isIntersecting){var p=v.play();if(p)p.catch(function(){v.controls=true})}else v.pause()},{threshold:.35}).observe(v)})();</script>
 
 <!-- PAS LICZB -->
 <section id="wyniki" style="padding-top:20px">
@@ -611,6 +642,12 @@ nav .bm{white-space:nowrap}
 <!-- CENY -->
 <section id="zgodnosc">
   <div class="nag pokaz"><h2>Z jakimi pompami działa</h2><p>Przy zestawie decyduje sterownik, nie marka: płyta Midea M-Thermal i panel z zaciskami H1/H2 oraz menu <b>17.2 „Adres HMI dla BMS”</b>. Znajdziesz to w menu serwisanta w minutę.</p><p><a class="b bzl" href="/sprawdz/">📷 Sprawdź po zdjęciu tabliczki</a></p></div>
+  <div class="szuk pokaz">
+    <label for="model">Wpisz model swojej pompy</label>
+    <input id="model" type="search" autocomplete="off" placeholder="np. Aquami AQM120, MHC-V10W, KHC-08">
+    <div class="przyk"><button type="button" data-model="Rotenso Aquami">Rotenso Aquami</button><button type="button" data-model="Kaisai Arctic">Kaisai Arctic</button><button type="button" data-model="Galmet Prima">Galmet Prima</button><button type="button" data-model="Panasonic Aquarea">Panasonic Aquarea</button></div>
+    <div class="mw" id="model-wynik" aria-live="polite"></div>
+  </div>
   <div class="zg pokaz">
     <div><b>✅ Potwierdzone</b><span><a href="/blog/rotenso-aquami-home-assistant/">Rotenso Aquami</a></span><span><a href="/blog/midea-m-thermal-home-assistant/">Midea M-Thermal R32</a></span><span><a href="/blog/kaisai-arctic-home-assistant/">Kaisai Arctic (czarno-biały panel)</a></span><span><a href="/blog/galmet-prima-home-assistant/">Galmet Prima</a></span><span><a href="/blog/de-dietrich-modena-home-assistant/">De Dietrich Modena</a></span><span><a href="/blog/york-ykf-home-assistant/">York YKF</a></span><span><a href="/blog/immergas-magis-m-home-assistant/">Immergas Magis M</a></span><span><a href="/blog/mitsui-vivax-kosner-home-assistant/">Mitsui</a></span><span>Vivax / Hyundai</span><span>Kosner</span><span><a href="/blog/netsu-pompa-ciepla-home-assistant/">Netsu (Klima-Therm)</a></span><span><a href="/blog/beretta-hydro-unit-m-home-assistant/">Beretta Hydro Unit M</a></span></div>
     <div><b>🟡 Powinno działać</b><p class="zgo">Ta sama płyta Midea według dokumentów producenta. Zapytaj przed zakupem, sprawdzimy Twój model.</p><span><a href="/blog/ferroli-omnia-home-assistant/">Ferroli Omnia 3.2</a></span><span><a href="/blog/clivet-edge-home-assistant/">Clivet EDGE</a></span><span><a href="/blog/lennox-pompa-ciepla-home-assistant/">Lennox LV-HPS</a></span><span><a href="/blog/beretta-hydro-unit-m-home-assistant/">Riello NXHM</a></span><span><a href="/blog/airwell-wellea-home-assistant/">Airwell Wellea</a></span><span><a href="/blog/baxi-inventor-home-assistant/">Baxi / Inventor</a></span><span><a href="/blog/sinclair-pompa-ciepla-home-assistant/">Sinclair</a></span></div>
@@ -911,6 +948,7 @@ let czeka=false;const odsw=()=>{czeka=false;const w=hero.getBoundingClientRect()
 addEventListener('scroll',()=>{if(!czeka){czeka=true;requestAnimationFrame(odsw)}},{passive:true});addEventListener('resize',odsw);odsw();
 })();
 </script>
+<script src="/docs/model.js?v=20270101" defer></script>
 <script src="/docs/czat.js?v=20261227" defer></script>
 <script>
 (() => {
