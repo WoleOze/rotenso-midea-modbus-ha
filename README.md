@@ -150,7 +150,7 @@ nie musisz wgrywać `pompa.js`/`koszty.js`/`raport.js` ręcznie.
    programisty → YAML → Sprawdź konfigurację → Zrestartuj**.
 
 Jeden klucz działa na maksymalnie 3 instalacjach. Karta działa też offline (kod
-jest pamiętany lokalnie przez 7 dni). Zły lub wycofany klucz pokazuje kafelek z
+jest pamiętany lokalnie przez 30 dni). Zły lub wycofany klucz pokazuje kafelek z
 informacją i linkiem do zakupu.
 
 ## Co już dało u nas (dane z HA, 9–11.11.2026)

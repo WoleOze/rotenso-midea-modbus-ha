@@ -12,6 +12,7 @@ import base64
 import hashlib
 import concurrent.futures
 import datetime
+import http.client
 import http.server
 import io
 import ipaddress
@@ -31,7 +32,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-WERSJA = "1.9.0"
+WERSJA = "1.9.1"
 SERWER = os.environ.get("POMPA_SERWER", "https://rotenso-licencje.strefa-tradingu.workers.dev")
 PRO_JS = os.environ.get(
     "POMPA_PRO_JS",
@@ -110,7 +111,7 @@ SZABLON_BRAMKI = "pompa_bramka_lan.szablon.yaml"
 PLIK_BRAMKI = f"{KAT_PAK}/pompa_ha_bramka.yaml"
 PLIK_ADAPTERA = f"{KAT_PAK}/pompa_ha_adapter.yaml"   # Panasonic, NIBE, Mitsubishi, Vaillant: encje kanoniczne z cudzej integracji
 PLIK_DAIKIN = f"{KAT_PAK}/pompa_ha_daikin.yaml"       # Daikin Altherma 4 / Altherma 3 + EKRHH: Modbus TCP bez naszego sprzętu
-LINIA_PAKIETOW = "packages: !include_dir_named packages"
+LINIA_PAKIETOW = "packages: !include_dir_named packages/pompa_ha"  # tylko nasz folder: reszta `packages/` klienta zostaje nietknięta
 
 blokada = threading.Lock()
 
@@ -194,8 +195,27 @@ def ha(metoda, sciezka, body=None, timeout=60):
     return zapytanie(metoda, HA_API + sciezka, body, {"Authorization": f"Bearer {TOKEN}"}, timeout)
 
 
-def serwer(metoda, sciezka, body=None, surowe=False, timeout=30):
-    return zapytanie(metoda, SERWER + sciezka, body, {"User-Agent": f"pompa-ha/{WERSJA}"}, timeout, surowe)
+def serwer(metoda, sciezka, body=None, surowe=False, timeout=30, klucz=None):
+    """Zapytanie do serwera licencji. Klucz idzie w nagłówku, nie w adresie (adresy trafiają do dzienników).
+    Brak internetu → status 0, żeby wywołujący pokazał normalny komunikat, a nie surowy błąd Pythona."""
+    h = {"User-Agent": f"pompa-ha/{WERSJA}"}
+    if klucz:
+        h["X-Pompa-Klucz"] = klucz
+    try:
+        return zapytanie(metoda, SERWER + sciezka, body, h, timeout, surowe)
+    except (OSError, http.client.HTTPException, ValueError) as e:
+        print("[pompa] serwer licencji:", sciezka.split("?")[0], e, flush=True)
+        return 0, {"blad": "brak połączenia z serwerem licencji"}
+
+
+def pobierz_pro_js():
+    try:
+        st, js = zapytanie("GET", PRO_JS, surowe=True, timeout=30)
+    except (OSError, http.client.HTTPException):
+        st, js = 0, b""
+    if st != 200 or not isinstance(js, bytes) or b"rotenso-pro" not in js:
+        raise Blad("Nie mogę pobrać pliku kart (pro.js). Sprawdź internet i spróbuj ponownie.")
+    return js
 
 
 def q(**kw):
@@ -310,7 +330,7 @@ class WS:
 
 # --- pliki ------------------------------------------------------------------------
 def bezpieczna(wzgl):
-    w = os.path.normpath(str(wzgl).lstrip("/")).replace("\\", "/")
+    w = os.path.normpath(str(wzgl).replace("\\", "/").lstrip("/"))
     if w.startswith("..") or os.path.isabs(w):
         raise Blad(f"Niedozwolona ścieżka: {wzgl}")
     if not any(w == d or w.startswith(d) for d in DOZWOLONE):
@@ -360,18 +380,32 @@ class Kopia:
 def zapewnij_pakiety(kopia):
     """Dopisuje `packages: !include_dir_named packages` pod `homeassistant:`. Zwraca opis zmiany."""
     p = os.path.join(CFG, "configuration.yaml")
-    with open(p, encoding="utf-8") as f:
+    with open(p, encoding="utf-8-sig") as f:  # -sig: plik z Notatnika Windows ma na początku niewidoczny znak BOM
         t = f.read()
-    if re.search(r"^[ \t]+packages:[ \t]*!include_dir_named[ \t]+\.?/?packages/?[ \t]*(#.*)?$", t, re.M):
+    if re.search(r"^[ \t]+packages:[ \t]*!include_dir_named[ \t]+(/config/|\./)?packages/?[ \t]*(#.*)?$", t, re.M):
         return "configuration.yaml: pakiety już włączone"
+    if re.search(r"^[^#\n]*!include(_dir_(merge_)?named)?[ \t]+[\"']?(/config/|\./)?packages/pompa_ha\b", t, re.M):
+        return "configuration.yaml: folder pakietów „Pompa w HA” już włączony"
     if re.search(r"^[ \t]+packages:", t, re.M):
         raise Blad(
-            "Twój configuration.yaml ma już inną sekcję `packages:`. Dopisz ręcznie folder "
-            "`packages/pompa_ha/` do swoich pakietów albo napisz na pompa@woleoze.pl."
+            "Twój configuration.yaml ma już własną sekcję `packages:`. Dopisz w niej trzy linie "
+            "`pompa_ha_co_cwu_cop: !include packages/pompa_ha/pompa_ha_co_cwu_cop.yaml`, "
+            "`pompa_ha_raport: !include packages/pompa_ha/pompa_ha_raport.yaml` i "
+            "`pompa_ha_cwu_harmonogram: !include packages/pompa_ha/pompa_ha_cwu_harmonogram.yaml`, "
+            "potem zainstaluj ponownie. Nie wiesz jak? Napisz na pompa@woleoze.pl."
         )
+    # Ta sama sekcja zapisana inaczej (`homeassistant: {…}`, `homeassistant :`, w cudzysłowie): dopisanie drugiej
+    # skasowałoby pierwszą, a z nią lokalizację i strefę czasową. Wtedy nic nie zmieniamy.
+    sekcje = re.findall(r"^[\"']?homeassistant[\"']?[ \t]*:.*$", t, re.M)
+    zwykle = re.findall(r"^homeassistant:[ \t]*(?:#.*)?$", t, re.M)
+    if len(sekcje) != len(zwykle) and not re.search(r"^homeassistant:[ \t]*!", t, re.M):
+        raise Blad("Sekcja `homeassistant:` w Twoim configuration.yaml jest zapisana nietypowo, więc nic w niej nie zmieniam. "
+                   "Dopisz w niej ręcznie `" + LINIA_PAKIETOW + "` i zainstaluj ponownie albo napisz na pompa@woleoze.pl.")
     m = re.search(r"^homeassistant:[ \t]*(#.*)?$", t, re.M)
     if re.search(r"^homeassistant:[ \t]*!", t, re.M):
         raise Blad("Sekcja `homeassistant:` jest w osobnym pliku (!include). Dopisz `" + LINIA_PAKIETOW + "` ręcznie.")
+    if kopia is None:  # próba na sucho: da się dopisać
+        return ""
     kopia.zabezpiecz(p)
     if m:
         reszta = t[m.end():]
@@ -390,13 +424,24 @@ def zapewnij_pakiety(kopia):
     return "configuration.yaml: dopisano jedną linię z pakietami (kopia w pompa_ha_kopia/)"
 
 
-def sprawdz_konfiguracje():
+def ostrzezenia_pakietow(odp):
+    """HA zgłasza zepsuty pakiet jako ostrzeżenie, a wynik i tak brzmi „valid”. Zwraca ostrzeżenia o naszych plikach."""
+    o = (odp or {}).get("warnings") or ""
+    linie = o if isinstance(o, list) else str(o).split("\n")
+    return [str(x).strip() for x in linie if "pompa_ha" in str(x)]
+
+
+def sprawdz_konfiguracje(znane=()):
+    """znane: ostrzeżenia sprzed naszej zmiany; nowe ostrzeżenie o naszym pakiecie liczy się jak błąd."""
     st, odp = ha("POST", "/config/core/check_config", timeout=180)
     if st == 404:
         return True, "kontrola konfiguracji niedostępna (pominięto)"
     if st != 200 or not isinstance(odp, dict):
         return False, f"kontrola konfiguracji: HTTP {st} {odp}"
     if odp.get("result") == "valid":
+        nowe = [x for x in ostrzezenia_pakietow(odp) if x not in znane]
+        if nowe:
+            return False, "pakiet „Pompa w HA” się nie wczytał: " + " ".join(nowe)[:1200]
         return True, "konfiguracja poprawna"
     return False, str(odp.get("errors") or odp)[:1500]
 
@@ -524,6 +569,9 @@ def widoki(klucz):
     dom = karta("dom", {k: u[z] for k, z in (("dom", "dom_gora"), ("parter", "dom_dol"), ("pv", "pv_moc"), ("pogoda", "pogoda")) if u[z]})
     dom["opcje"] = {"taryfa": {"tania": u["taryfa_tania"], "droga": u["taryfa_droga"], "okno1": [u["okno1_od"], u["okno1_do"]],
                                "okno2": [u["okno2_od"], u["okno2_do"]], "weekend": bool(u["weekend_tani"])}}
+    raport = karta("raport")
+    if stan.get("raport_kat"):
+        raport["opcje"] = {"raporty": stan["raport_kat"]}
     if u["zmiana_nastaw"]:
         dom["opcje"]["zmiana"] = u["zmiana_nastaw"]
     return {
@@ -532,9 +580,41 @@ def widoki(klucz):
             {"title": "Pompa", "path": "pompa", "icon": "mdi:heat-pump", "panel": True, "cards": [karta("pompa")]},
             {"title": "Dom 3D", "path": "dom", "icon": "mdi:home-thermometer", "panel": True, "cards": [dom]},
             {"title": "Koszty", "path": "koszty", "icon": "mdi:cash-multiple", "panel": True, "cards": [karta("koszty", taryfa)]},
-            {"title": "Raport", "path": "raport", "icon": "mdi:file-chart", "panel": True, "cards": [karta("raport")]},
+            {"title": "Raport", "path": "raport", "icon": "mdi:file-chart", "panel": True, "cards": [raport]},
         ],
     }
+
+
+RE_KAT_RAPORTU = re.compile(r"^[a-f0-9]{32}$")
+
+
+def ukryj_dziennik():
+    """Pliki dziennika pompy leżą pod /local, a /local w HA nie pyta o logowanie. Przenosimy je do folderu o losowej
+    nazwie; nazwę zna tylko karta (pulpit wymaga logowania) i skrypt zapisu (raporty/katalog.txt, poza www)."""
+    kat = stan.get("raport_kat") or ""
+    skrypt = os.path.join(CFG, "raporty/dopisz.py")
+    if not RE_KAT_RAPORTU.match(kat) or not os.path.isfile(skrypt):
+        return
+    with open(skrypt, encoding="utf-8", errors="replace") as f:
+        if "katalog.txt" not in f.read():
+            return  # stary skrypt zapisu nie zna folderu: pliki zostają na miejscu do następnej aktualizacji pakietów
+    stary = os.path.join(CFG, "www/raporty")
+    nowy = os.path.join(stary, kat)
+    os.makedirs(nowy, exist_ok=True)
+    zapisz_plik(os.path.join(CFG, "raporty/katalog.txt"), kat + "\n")
+    for n in ("dzien.jsonl", "alarmy.jsonl"):
+        a, b = os.path.join(stary, n), os.path.join(nowy, n)
+        if not os.path.isfile(a):
+            continue
+        if os.path.exists(b):  # wiersz dopisany w międzyczasie do starego pliku: sklej, nic nie gub
+            with open(a, encoding="utf-8") as f:
+                stare = [x for x in f.read().split("\n") if x.strip()]
+            with open(b, encoding="utf-8") as f:
+                nowe = [x for x in f.read().split("\n") if x.strip()]
+            zapisz_plik(b, "\n".join([x for x in stare if x not in nowe] + nowe) + "\n")
+            os.remove(a)
+        else:
+            os.replace(a, b)
 
 
 def _skrot(cfg):
@@ -548,7 +628,7 @@ def _odswiez_nasze_karty(o, fabryczne):
         if o.get("type") == "custom:rotenso-pro" and o.get("karta") in fabryczne:
             nowa = fabryczne[o["karta"]]
             for k in list(o):
-                if k not in nowa:
+                if k not in nowa and k not in ("grid_options", "layout_options", "view_layout", "visibility", "card_mod"):  # ułożenie klienta
                     del o[k]
             o.update(nowa)
             return 1
@@ -677,14 +757,14 @@ RE_KLUCZ = re.compile(r"^RPRO-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$")
 
 
 def stan_klucza(klucz):
-    st, odp = serwer("GET", "/v1/stan?" + q(klucz=klucz))
+    st, odp = serwer("GET", "/v1/stan", klucz=klucz)
     return (odp or {}).get("status") if st in (200, 404) else None
 
 
 def uruchom_klucz(klucz, zgoda):
     """Klucz kupiony od 27.12.2026 czeka na zgodę klienta (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta)."""
     if not zgoda:
-        _, odp = serwer("GET", "/v1/stan?" + q(klucz=klucz))
+        _, odp = serwer("GET", "/v1/stan", klucz=klucz)
         tekst = (odp or {}).get("zgoda_tekst")
         if not tekst:
             raise Blad("Nie mogę pobrać treści zgody z serwera licencji. Spróbuj ponownie za chwilę.")
@@ -701,7 +781,7 @@ def uruchom_klucz(klucz, zgoda):
 
 
 def wersja_pakietow_serwera(klucz):
-    st, odp = serwer("GET", "/v1/stan?" + q(klucz=klucz))
+    st, odp = serwer("GET", "/v1/stan", klucz=klucz)
     return (odp or {}).get("pakiety") if st == 200 else None
 
 
@@ -725,10 +805,22 @@ def sprawdz_nowe_pakiety():
 
 
 def pobierz_pakiety(klucz):
-    st, zipb = serwer("GET", "/v1/pakiety?" + q(klucz=klucz), surowe=True, timeout=60)
+    st, zipb = serwer("GET", "/v1/pakiety", surowe=True, timeout=60, klucz=klucz)
     if st != 200:
-        raise Blad(f"Serwer licencji nie wydał pakietów (HTTP {st}).")
+        raise Blad("Nie mogę połączyć się z serwerem licencji. Sprawdź internet i spróbuj ponownie." if st == 0
+                   else f"Serwer licencji nie wydał pakietów (HTTP {st}). Spróbuj za chwilę albo napisz na pompa@woleoze.pl.")
     return zipfile.ZipFile(io.BytesIO(zipb))
+
+
+def _skrot_programu(sciezka):
+    """Skrót pliku programu bez pierwszych linii ze znakiem wodnym (jest w nich data)."""
+    with open(sciezka, encoding="utf-8", errors="replace") as f:
+        t = "".join(x for x in f if not x.startswith(("# rotenso-pro ·", "# Kopiowanie/odsprzedaż")))
+    return hashlib.sha256(t.encode()).hexdigest()
+
+
+def program_zmieniony(sciezka):
+    return bool(stan.get("program_skrot")) and os.path.isfile(sciezka) and _skrot_programu(sciezka) != stan["program_skrot"]
 
 
 def przenies_reczne_pakiety(kopia):
@@ -743,6 +835,33 @@ def przenies_reczne_pakiety(kopia):
                     os.remove(p)
                     przen.append(n)
     return przen
+
+
+def proba_na_sucho():
+    """Wszystko, co może zatrzymać instalację, sprawdzamy ZANIM klient uruchomi licencję (po uruchomieniu traci prawo
+    odstąpienia) i zanim cokolwiek zapiszemy. Niczego nie zmienia. Zwraca znane ostrzeżenia HA o naszych pakietach."""
+    st, cfg = ha("GET", "/config")
+    if st != 200:
+        raise Blad(f"Home Assistant nie odpowiada (HTTP {st}). Poczekaj, aż się uruchomi, i spróbuj ponownie.")
+    sprawdz_ustawienia(ustawienia())
+    if not os.access(os.path.join(CFG, "configuration.yaml"), os.R_OK | os.W_OK):
+        raise Blad("Nie mam dostępu do configuration.yaml. Zrestartuj dodatek; jeśli nie pomoże, napisz na pompa@woleoze.pl.")
+    zapewnij_pakiety(None)
+    ws = WS()
+    try:
+        ws.wywolaj("lovelace/resources")
+    except RuntimeError as e:
+        raise Blad(f"Nie mogę odczytać zasobów pulpitów ({e}). Jeśli masz pulpity w trybie YAML, napisz na pompa@woleoze.pl, podamy linie do dopisania.")
+    finally:
+        ws.zamknij()
+    pobierz_pro_js()
+    st, odp = ha("POST", "/config/core/check_config", timeout=180)
+    if st == 200 and isinstance(odp, dict):
+        if odp.get("result") != "valid":
+            raise Blad("Twoja konfiguracja Home Assistant ma już błąd, niezwiązany z pompą. Popraw go i zainstaluj ponownie. Szczegóły: "
+                       + str(odp.get("errors") or odp)[:800])
+        return ostrzezenia_pakietow(odp)
+    return []
 
 
 def instaluj(klucz, tryb_lan_host=None, zgoda=False):
@@ -760,6 +879,9 @@ def instaluj(klucz, tryb_lan_host=None, zgoda=False):
     st = stan_klucza(klucz)
     if st is None:
         raise Blad("Nie mogę połączyć się z serwerem licencji. Sprawdź internet i spróbuj ponownie.")
+    znane = []
+    if st in ("zgoda", "aktywny"):
+        znane = proba_na_sucho()
     if st == "zgoda":
         uruchom_klucz(klucz, zgoda)
         krok("Licencja Pro uruchomiona. Potwierdzenie zgody idzie na Twój e-mail.")
@@ -781,10 +903,15 @@ def instaluj(klucz, tryb_lan_host=None, zgoda=False):
         for nazwa, cel in MAPA_ZIP.items():
             if nazwa in nazwy:
                 sc = os.path.join(CFG, cel)
+                if nazwa.startswith("esphome/") and program_zmieniony(sc):
+                    krok("Plik esphome/pompa-modbus-pro.yaml ma Twoje zmiany, więc go zostawiam. Chcesz nowy program? Zmień nazwę swojego pliku i zainstaluj ponownie.")
+                    continue
                 kopia.zabezpiecz(sc)
                 zapisz_plik(sc, z.read(nazwa))
+                if nazwa.startswith("esphome/"):
+                    stan["program_skrot"] = _skrot_programu(sc)
         u = sprawdz_ustawienia(ustawienia())
-        st_sz, odp_sz = serwer("GET", "/v1/szablony?" + q(klucz=klucz))
+        st_sz, odp_sz = serwer("GET", "/v1/szablony", klucz=klucz)
         szablony = (odp_sz or {}).get("szablony") or {} if st_sz == 200 else {}
         if all(n in szablony for n in SZABLONY_DO_PLIKOW):
             for n, cel in SZABLONY_DO_PLIKOW.items():
@@ -836,9 +963,7 @@ def instaluj(klucz, tryb_lan_host=None, zgoda=False):
                 krok(f"Usunięto poprzedni pakiet {os.path.basename(cel)}.")
         krok("Pakiety Pro zapisane w packages/pompa_ha/.")
 
-        st_js, js = zapytanie("GET", PRO_JS, surowe=True, timeout=30)
-        if st_js != 200 or b"rotenso-pro" not in js:
-            raise Blad("Nie mogę pobrać pliku kart (pro.js). Sprawdź internet.")
+        js = pobierz_pro_js()
         sc = os.path.join(CFG, "www/rotenso/pro.js")
         kopia.zabezpiecz(sc)
         zapisz_plik(sc, js)
@@ -846,7 +971,7 @@ def instaluj(klucz, tryb_lan_host=None, zgoda=False):
         krok("Karty zapisane w www/rotenso/.")
 
         krok(zapewnij_pakiety(kopia))
-        ok, opis = sprawdz_konfiguracje()
+        ok, opis = sprawdz_konfiguracje(znane)
         if not ok:
             raise Blad("Home Assistant odrzucił konfigurację, więc wszystko cofnąłem. Szczegóły: " + opis)
         krok("Kontrola konfiguracji: " + opis + ".")
@@ -854,7 +979,13 @@ def instaluj(klucz, tryb_lan_host=None, zgoda=False):
         kopia.przywroc()
         raise
 
+    if not stan.get("raport_kat"):
+        stan["raport_kat"] = secrets.token_hex(16)
     krok(ustaw_lovelace(klucz) + " Zasób kart gotowy.")
+    try:
+        ukryj_dziennik()
+    except OSError as e:
+        log(f"Dziennik pompy zostaje w starym miejscu: {e}")  # karta czyta oba miejsca
     stan.update({"klucz": klucz, "zainstalowano": datetime.datetime.now().isoformat(timespec="seconds"), "wersja_inst": WERSJA, "karty_wersja": WERSJA})
     stan["pakiety_wersja"] = wersja_pakietow_serwera(klucz) or stan.get("pakiety_wersja")
     stan.pop("pakiety_nowe", None)
@@ -873,9 +1004,7 @@ def odswiez_karty_po_aktualizacji():
         return
     if stan_klucza(stan["klucz"]) != "aktywny":
         return
-    st_js, js = zapytanie("GET", PRO_JS, surowe=True, timeout=30)
-    if st_js != 200 or b"rotenso-pro" not in js:
-        raise Blad("Nie mogę pobrać pliku kart (pro.js).")
+    js = pobierz_pro_js()
     kopia = Kopia("karty-" + WERSJA)
     sc = os.path.join(CFG, "www/rotenso/pro.js")
     kopia.zabezpiecz(sc)
@@ -885,8 +1014,11 @@ def odswiez_karty_po_aktualizacji():
     except Exception:
         kopia.przywroc()
         raise
+    poprzednia = tuple(int(x) for x in re.findall(r"\d+", str(stan.get("karty_wersja") or stan.get("wersja_inst") or "0")))
     stan["karty_wersja"] = WERSJA
     zapisz_stan()
+    if poprzednia >= (1, 9, 0):
+        return
     powiadom("Pompa w HA: nowość „Sieć energetyczna”",
              "W pasku bocznym masz nową ikonę „Sieć energetyczna”: mapa Polski na żywo i Twój dom wpięty w sieć. Licznik energii domu wskażesz w dodatku „Pompa w HA”, część 2. Nie widać ikony? Odśwież stronę albo zamknij i otwórz aplikację.")
 
@@ -913,7 +1045,7 @@ def odinstaluj():
                 ws.wywolaj("lovelace/dashboards/delete", dashboard_id=d["id"])
     finally:
         ws.zamknij()
-    for k in ("klucz", "zainstalowano", "bramka_host", "dom_dodany", "karty_wersja"):
+    for k in ("klucz", "zainstalowano", "bramka_host", "dom_dodany", "karty_wersja", "program_skrot"):
         stan.pop(k, None)
     zapisz_stan()
     log("Odinstalowano „Pompa w HA” (kopia w pompa_ha_kopia/). Linia `packages:` w configuration.yaml zostaje.")
@@ -926,7 +1058,7 @@ NIEDOSTEPNE = ("unavailable", "unknown", "", "None", "nan")
 # Tylko alarmy z pakietu „Pompa w HA” (nie alarmy domu): do raportu i diagnostyki.
 ALARMY_POMPY = tuple(f"binary_sensor.alarm_{n}" for n in (
     "pompa_blad", "przeplyw_niski", "grzalka_przy_cieple", "dom_wola_a_zimno",
-    "czujnik_offline", "bojler_rano_zimny", "dowolny", "anomalia"))
+    "czujnik_offline", "bojler_rano_zimny", "pompa_nie_odpowiada", "zgaslo_po_zmianie_nastawy", "dowolny", "anomalia"))
 
 # Typ pompy z programu modułu (ESPHome project: „woleoze.pompa-<wariant>” → urządzenie HA: producent/model).
 PLATFORMY = {
@@ -1187,6 +1319,8 @@ def diagnostyka():
                 zle("Brak odczytów z integracji pompy (temperatura zewnętrzna i moc bez wartości).", PLATFORMY[plat][1])
             else:
                 ok(f"Pompa odpowiada ({len(liczbowe) - len(martwe)} z {len(liczbowe)} encji ma wartość; puste = marka ich nie podaje).")
+        elif (nasze.get("binary_sensor.pompa_modbus_pompa_odpowiada_modbus") or {}).get("state") == "off":  # program modułu od 1.6
+            zle("Moduł działa, ale pompa mu nie odpowiada.", PLATFORMY[plat][1])
         elif liczbowe and len(martwe) / len(liczbowe) > 0.7:
             zle(f"Brak odczytów z pompy ({len(martwe)} z {len(liczbowe)} encji bez wartości).", PLATFORMY[plat][1])
         elif str((nasze.get("sensor.pompa_modbus_t4_temperatura_zewnetrzna") or {}).get("state")) in NIEDOSTEPNE:
@@ -1202,12 +1336,16 @@ def diagnostyka():
         if kod and str(kod.get("state")).lower() not in ("brak", "0", "e0", "ok") + NIEDOSTEPNE:
             zle(f"Pompa zgłasza błąd: {kod.get('state')}", "Sprawdź kod w instrukcji pompy albo wyślij raport do wsparcia.")
 
+    u = ustawienia()
+    if stan.get("klucz") and (u["taryfa_tania"], u["taryfa_droga"]) == (USTAWIENIA_DOMYSLNE["taryfa_tania"], USTAWIENIA_DOMYSLNE["taryfa_droga"]):
+        ok("Koszty liczę po cenach startowych (G12w Tauron, 2026). Wpisz ceny ze swojego rachunku w części 2, będą dokładniejsze.")
+
     if stan.get("klucz"):
         s_kl = stan_klucza(stan["klucz"])
         if s_kl == "aktywny":
             ok("Klucz Pro aktywny.")
         elif s_kl is None:
-            zle("Brak połączenia z serwerem licencji.", "Karty działają z kopii do 7 dni. Sprawdź internet.")
+            zle("Brak połączenia z serwerem licencji.", "Karty działają z kopii do 30 dni. Sprawdź internet.")
         else:
             zle(f"Klucz Pro: {s_kl}.", "Napisz na pompa@woleoze.pl.")
         if "sensor.pompa_cop_co_dzis" in nasze or any(e.startswith("sensor.pompa_prad_") for e in nasze):
@@ -1237,7 +1375,7 @@ def wyslij_raport():
         raise Blad("Najpierw zainstaluj klucz. Bez klucza wyślij maila na pompa@woleoze.pl.")
     wyn = diagnostyka()
     wyn["dziennik"] = stan.get("dziennik", [])[-30:]
-    st, odp = serwer("POST", "/v1/raport?" + q(klucz=stan["klucz"], inst=stan["inst"]), wyn)
+    st, odp = serwer("POST", "/v1/raport?" + q(inst=stan["inst"]), wyn, klucz=stan["klucz"])
     if st != 200:
         raise Blad(f"Serwer nie przyjął raportu: {(odp or {}).get('blad', st)}")
     log("Raport wysłany do wsparcia.")
@@ -1248,17 +1386,17 @@ def wyslij_raport():
 def sprawdz_poprawki(recznie=False):
     if not stan.get("klucz"):
         return {"poprawki": 0}
-    st, odp = serwer("GET", "/v1/poprawki?" + q(klucz=stan["klucz"], inst=stan["inst"], po=stan.get("ostatnia_poprawka", 0)))
+    st, odp = serwer("GET", "/v1/poprawki?" + q(inst=stan["inst"], po=stan.get("ostatnia_poprawka", 0)), klucz=stan["klucz"])
     if st != 200:
         if recznie:
-            raise Blad(f"Serwer nie odpowiedział (HTTP {st}).")
+            raise Blad("Nie mogę połączyć się z serwerem. Sprawdź internet i spróbuj ponownie." if st == 0 else f"Serwer nie odpowiedział (HTTP {st}).")
         return {"poprawki": 0}
     lista = (odp or {}).get("poprawki") or []
     zastosowane = 0
     for p in lista:
         try:
             potrzebny_restart = zastosuj_poprawke(p)
-            serwer("POST", "/v1/poprawki/potwierdz?" + q(klucz=stan["klucz"], inst=stan["inst"]), {"id": p["id"], "wynik": "ok"})
+            serwer("POST", "/v1/poprawki/potwierdz?" + q(inst=stan["inst"]), {"id": p["id"], "wynik": "ok"}, klucz=stan["klucz"])
             zastosowane += 1
             powiadom("Pompa w HA", f"Zastosowano poprawkę od wsparcia: {p.get('opis', '')}")
             if potrzebny_restart:
@@ -1267,8 +1405,8 @@ def sprawdz_poprawki(recznie=False):
         except Exception as e:
             # Zła poprawka: zgłoś raz i pomiń (wsparcie wyda nową). Bez ponawiania co godzinę.
             log(f"Poprawka {p.get('id')} pominięta: {e}")
-            serwer("POST", "/v1/poprawki/potwierdz?" + q(klucz=stan["klucz"], inst=stan["inst"]),
-                   {"id": p.get("id"), "wynik": "blad", "blad": str(e)[:1000]})
+            serwer("POST", "/v1/poprawki/potwierdz?" + q(inst=stan["inst"]),
+                   {"id": p.get("id"), "wynik": "blad", "blad": str(e)[:1000]}, klucz=stan["klucz"])
             stan["ostatnia_poprawka"] = max(stan.get("ostatnia_poprawka", 0), int(p.get("id") or 0))
             zapisz_stan()
     return {"poprawki": zastosowane, "czeka": len(lista) - zastosowane}
@@ -1276,6 +1414,11 @@ def sprawdz_poprawki(recznie=False):
 
 def zastosuj_poprawke(p):
     kopia = Kopia(f"poprawka-{p.get('id')}")
+    yaml = any(w.endswith((".yaml", ".yml")) for w in (p.get("pliki") or {})) or bool(p.get("usun"))
+    znane = []
+    if yaml:
+        st, odp = ha("POST", "/config/core/check_config", timeout=180)
+        znane = ostrzezenia_pakietow(odp) if st == 200 and isinstance(odp, dict) else []
     try:
         for wzgl, tresc in (p.get("pliki") or {}).items():
             sc = bezpieczna(wzgl)
@@ -1286,14 +1429,18 @@ def zastosuj_poprawke(p):
             if os.path.exists(sc):
                 kopia.zabezpiecz(sc)
                 os.remove(sc)
-        if any(w.endswith((".yaml", ".yml")) for w in (p.get("pliki") or {})) or p.get("usun"):
-            ok, opis = sprawdz_konfiguracje()
+        if yaml:
+            ok, opis = sprawdz_konfiguracje(znane)
             if not ok:
                 raise Blad("konfiguracja odrzucona, cofnięto: " + opis)
     except Exception:
         kopia.przywroc()
         raise
     stan["ostatnia_poprawka"] = p["id"]
+    try:
+        ukryj_dziennik()  # poprawka mogła przynieść nowy skrypt zapisu
+    except OSError as e:
+        log(f"Dziennik pompy zostaje w starym miejscu: {e}")
     log(f"Zastosowano poprawkę {p['id']}: {p.get('opis', '')}")
     return bool(p.get("restart", True))
 
@@ -1394,6 +1541,12 @@ def rozpoznaj_daikin(host):
     return "daikin-a4" if modbus_tcp(host, 1, 0, 3) else "daikin-ekrhh"
 
 
+def wyglada_na_pompe(r):
+    """Nastawy pompy na płycie Midea (rej. 0–9): tryb 1–3, zadana ciepła woda 20–75°C, trzy wymuszenia 0–2.
+    Falownik, rekuperator albo licznik na tym samym porcie tak nie wygląda."""
+    return isinstance(r, list) and len(r) >= 10 and r[1] in (1, 2, 3) and 20 <= r[4] <= 75 and all(x <= 2 for x in r[7:10])
+
+
 RADA_BRAMKA = ("Bramka LAN (USR-DR404): wyłącz UART AutoFrame (albo długość ramki co najmniej 256), Custom Heartbeat, pakiet rejestracyjny i Modbus Polling; zostaw Modbus TCP ↔ RTU, TCP Server 502, 9600 8N1. Wyłącz w HA własną, starą konfigurację Modbus pompy (dwa programy naraz na jednej bramce się zderzają). Potem restart HA.")
 
 
@@ -1416,14 +1569,15 @@ def szukaj_bramki():
     for h in kand:
         try:
             r = modbus_tcp_odczyt(h, 0, 10)
-            pompa = isinstance(r, list)
+            pompa = wyglada_na_pompe(r)
         except (OSError, struct.error) as e:
             r, pompa = f"błąd: {e}", False
         try:
             daikin = rozpoznaj_daikin(h)
         except (OSError, struct.error):
             daikin = None
-        wynik.append({"host": h, "pompa_odpowiada": pompa or bool(daikin), "odczyt": r if pompa else str(r),
+        wynik.append({"host": h, "pompa_odpowiada": pompa or bool(daikin), "inne": isinstance(r, list) and not pompa and not daikin,
+                      "odczyt": r if pompa else str(r),
                       "daikin": daikin, "daikin_opis": MARKI[daikin][1] if daikin else None})
     log(f"Szukanie bramki: sieci {sieci}, port 502 otwarty na {len(kand)} adresach.")
     return {"sieci": sieci, "bramki": wynik}
@@ -1552,6 +1706,13 @@ class Obsluga(http.server.BaseHTTPRequestHandler):
                 r = modbus_tcp_odczyt(host, 0, 10)
                 if not isinstance(r, list):
                     raise Blad(f"Bramka {host} nie przekazuje odczytów z pompy ({r}). Sprawdź przewody A/B i ustawienia bramki.")
+                if not wyglada_na_pompe(r) and dane.get("mimo_to") is not True:
+                    return self._odp(409, {"blad": f"Pod {host} odpowiada urządzenie, które nie wygląda na pompę (np. falownik albo rekuperator).",
+                                           "pytanie": f"Urządzenie {host} nie wygląda na pompę Midea/Rotenso. Jeśli to falownik albo rekuperator, kliknij Anuluj: "
+                                                      "karty mogłyby zmieniać jego ustawienia. Na pewno jest tam bramka od pompy?"})
+                if wykryj_marki()["modul"]:
+                    raise Blad("W Home Assistant działa już moduł Wi-Fi „Pompa Modbus”. Bramka podawałaby te same dane drugi raz. "
+                               "Zostań przy module albo najpierw usuń urządzenie Pompa Modbus (Ustawienia → Urządzenia i usługi → ESPHome).")
                 if not stan.get("klucz"):
                     stan["bramka_host"] = host
                     zapisz_stan()

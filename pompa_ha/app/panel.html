@@ -124,7 +124,7 @@ const $ = (id) => document.getElementById(id);
 async function api(sc, body) {
   const r = await fetch('api/' + sc, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   let j = {}; try { j = await r.json(); } catch (e) {}
-  if (!r.ok) { const e = new Error(j.blad || ('HTTP ' + r.status)); e.zgoda = j.zgoda_tekst; throw e; }
+  if (!r.ok) { const e = new Error(j.blad || ('HTTP ' + r.status)); e.zgoda = j.zgoda_tekst; e.pytanie = j.pytanie; throw e; }
   return j;
 }
 function pokaz(el, tekst, typ) { el.textContent = tekst; el.className = 'wynik ' + (typ || ''); }
@@ -198,12 +198,16 @@ $('bSzukaj').onclick = () => zajety($('bSzukaj'), async () => {
     if (!r.bramki.length) { pokaz($('wBr'), 'Nie znalazłem bramki w sieci ' + r.sieci.join(', ') + '. Sprawdź kabel sieciowy i zasilanie bramki.', 'b'); return; }
     pokaz($('wBr'), '');
     $('bramki').innerHTML = r.bramki.map((b) => '<div class="bramka"><span><b>' + esc(b.host) + '</b> – ' +
-      (b.daikin ? esc(b.daikin_opis) + ' odpowiada' : b.pompa_odpowiada ? 'pompa odpowiada' : 'bramka jest, pompa nie odpowiada (' + esc(b.odczyt) + ')') +
+      (b.daikin ? esc(b.daikin_opis) + ' odpowiada' : b.pompa_odpowiada ? 'pompa odpowiada' : b.inne ? 'to nie wygląda na pompę (może falownik albo rekuperator)' : 'bramka jest, pompa nie odpowiada (' + esc(b.odczyt) + ')') +
       '</span><button data-h="' + esc(b.host) + '"' + (b.daikin ? ' data-m="' + esc(b.daikin) + '"' : '') + (b.pompa_odpowiada ? ' class="g"' : '') + '>' +
       (b.daikin ? 'Użyj (Daikin)' : 'Użyj') + '</button></div>').join('');
     $('bramki').querySelectorAll('button').forEach((btn) => btn.onclick = () => zajety(btn, async () => {
       try {
-        const x = btn.dataset.m ? await api('marka/uzyj', { id: btn.dataset.m, host: btn.dataset.h }) : await api('bramka/uzyj', { host: btn.dataset.h });
+        const x = btn.dataset.m ? await api('marka/uzyj', { id: btn.dataset.m, host: btn.dataset.h })
+          : await api('bramka/uzyj', { host: btn.dataset.h }).catch((e) => {
+            if (!e.pytanie || !confirm(e.pytanie)) throw e;
+            return api('bramka/uzyj', { host: btn.dataset.h, mimo_to: true });
+          });
         pokaz($('wBr'), x.kroki.join('\n'), 'o');
       }
       catch (e) { pokaz($('wBr'), e.message, 'b'); }

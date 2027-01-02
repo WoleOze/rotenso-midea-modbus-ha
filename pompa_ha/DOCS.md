@@ -6,7 +6,7 @@ Dodatek instaluje „Pompa w Home Assistant” bez kopiowania plików i bez edyc
 2. **Zestaw Wi-Fi:** najpierw dodaj moduł: Ustawienia → Urządzenia i usługi → „Wykryto: Pompa Modbus” → Dodaj. **Zestaw Wi-Fi + LAN:** w panelu kliknij **Szukaj bramki LAN**, a przy znalezionej bramce **Użyj**.
 3. Wklej klucz z maila (`RPRO-…`) i kliknij **Zainstaluj**. Dodatek:
    - pobiera pakiety Pro i zapisuje je w `packages/pompa_ha/`,
-   - dopisuje do `configuration.yaml` jedną linię `packages: !include_dir_named packages` (kopia pliku przed zmianą trafia do `pompa_ha_kopia/`),
+   - dopisuje do `configuration.yaml` jedną linię `packages: !include_dir_named packages/pompa_ha` (kopia pliku przed zmianą trafia do `pompa_ha_kopia/`),
    - zapisuje program modułu z zapisem nastaw jako `esphome/pompa-modbus-pro.yaml` (dla własnych modułów: w dodatku ESPHome kliknij przy nim „Install”; zestawy mają go już wgranego),
    - sprawdza konfigurację, rejestruje karty i tworzy pulpit **Pompa**,
    - restartuje Home Assistant.

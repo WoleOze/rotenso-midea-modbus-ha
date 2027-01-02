@@ -1,5 +1,15 @@
 # Zmiany
 
+## 1.9.1
+- Instalacja najpierw sprawdza, czy wszystko się uda, a dopiero potem prosi o uruchomienie klucza. Gdy coś stoi na przeszkodzie, nic się nie zmienia i dostajesz konkretną podpowiedź.
+- Nietypowo zapisany configuration.yaml: dodatek nic w nim nie zmienia i podaje linię do dopisania. Nowe instalacje włączają tylko folder „Pompa w HA”, reszta Twoich pakietów zostaje nietknięta.
+- Kontrola konfiguracji wykrywa też pakiet, którego Home Assistant nie wczytał. Wtedy wszystko wraca do poprzedniego stanu.
+- „Szukaj bramki LAN” odróżnia pompę od innych urządzeń w sieci (np. falownika) i pyta, zanim użyje nieznanego. Ostrzega też, gdy działa już moduł Wi-Fi.
+- Diagnostyka pokazuje, że moduł działa, ale pompa mu nie odpowiada (program modułu od 1.6). Raport do wsparcia zawiera dwa nowe alarmy.
+- Dziennik pompy (raport dobowy i alarmy) trafia do folderu o losowej nazwie. Dotychczasowe wpisy przechodzą razem z nim.
+- Twoje ułożenie kart na pulpicie i własne zmiany w pliku programu modułu zostają po ponownej instalacji.
+- Klucz Pro nie pojawia się już w adresach zapytań dodatku. Brak internetu pokazuje zrozumiały komunikat.
+
 ## 1.9.0
 - Nowość w Pro: „Sieć energetyczna”, osobna ikona w pasku bocznym. Mapa Polski z przepływami prądu na żywo, Twój dom wpięty w sieć, cena prądu na giełdzie na całą dobę i wycieczka po kraju. Tylko odczyt, niczego nie zmienia w pompie.
 - Ustawienia: licznik energii domu (opcjonalnie).
