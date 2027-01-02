@@ -224,19 +224,21 @@ class RotensoStart extends HTMLElement {
 
   // 14 dni: słupki = prąd na dobę (kWh), kropki = COP doby (prawa oś).
   _wykres(dni, cop, kol) {
-    const sig = JSON.stringify(dni.map((x) => [x.p, x.q])); if (this._wykSig === sig) return; this._wykSig = sig;
-    const W = 1000, H = 230, L = 50, R = 44, T = 30, B = 30, E = this.E;
+    const svg = this.$('#wyk'), szer = Math.round(svg.getBoundingClientRect().width), tel = szer > 0 && szer < 620; // telefon: 1 jednostka = 1 piksel, napisy czytelne
+    const W = tel ? Math.max(260, szer) : 1000, co = tel ? 4 : 2, sig = W + JSON.stringify(dni.map((x) => [x.p, x.q])); if (this._wykSig === sig) return; this._wykSig = sig;
+    svg.setAttribute('viewBox', `0 0 ${W} 230`);
+    const H = 230, L = 50, R = 44, T = 30, B = 30, E = this.E;
     const pmax = Math.max(10, Math.ceil(Math.max(0, ...dni.map((x) => x.p || 0)) / 10) * 10), cmax = Math.max(4, Math.ceil(Math.max(0, ...dni.map((x) => cop(x.q, x.p) || 0))));
     const kw = (W - L - R) / dni.length, Y = (v) => H - B - v / pmax * (H - T - B), YC = (c) => H - B - c / cmax * (H - T - B);
     let g = '';
     for (let v = 0; v <= pmax; v += pmax > 40 ? 20 : 10) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.06)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="#39c0ff">${v}</text>`;
     for (let c = 0; c <= cmax; c += 1) g += `<text x="${W - R + 8}" y="${YC(c) + 4}" font-size="12" fill="#2ee6a6">${c}</text>`;
-    g += `<text x="${L - 8}" y="12" text-anchor="end" font-size="11" fill="#39c0ff">kWh</text><text x="${W - R + 8}" y="12" font-size="11" fill="#2ee6a6">COP</text>`;
+    g += `<text x="${L - 8}" y="12" text-anchor="end" font-size="12" fill="#39c0ff">kWh</text><text x="${W - R + 8}" y="12" font-size="12" fill="#2ee6a6">COP</text>`;
     const pkt = [];
     dni.forEach((x, i) => { const x0 = L + i * kw, c = cop(x.q, x.p), dzis = i === dni.length - 1;
       if (x.p != null) g += `<rect data-mi="${E.prad_licznik}" x="${(x0 + kw * 0.18).toFixed(1)}" y="${Y(x.p).toFixed(1)}" width="${(kw * 0.64).toFixed(1)}" height="${Math.max(1, Y(0) - Y(x.p)).toFixed(1)}" rx="5" fill="rgba(57,192,255,${dzis ? '.35' : '.65'})"><title>${x.d.toLocaleDateString('pl-PL')}: ${f(x.p)} kWh prądu, ${f(x.q)} kWh ciepła</title></rect>`;
       if (c != null) pkt.push([x0 + kw / 2, YC(c), c]);
-      if (i % 2 === (dni.length - 1) % 2) g += `<text x="${(x0 + kw / 2).toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="12" fill="#8ea0c4">${dzis ? 'dziś' : x.d.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit' })}</text>`; });
+      if (i % co === (dni.length - 1) % co) g += `<text x="${(x0 + kw / 2).toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="12" fill="#8ea0c4">${dzis ? 'dziś' : x.d.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit' })}</text>`; });
     if (pkt.length > 1) g += `<polyline points="${pkt.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}" fill="none" stroke="#2ee6a6" stroke-width="2" stroke-dasharray="5 5"/>`;
     pkt.forEach(([x, y, c]) => { g += `<circle data-mi="${E.cieplo_licznik}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${kol(c)}" stroke="#040914" stroke-width="2"><title>COP ${f(c, 1)}</title></circle>`; });
     if (!dni.some((x) => x.p != null)) g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="15" fill="#8ea0c4">Brak statystyk liczników Midea z ostatnich 14 dni</text>`;

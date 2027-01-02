@@ -8,7 +8,7 @@
 //   woleoze: true           # stopka
 //   opcje: { ... }          # tylko karta „dom”: taryfa z oknami, zmiana (RRRR-MM-DD), plasko
 // Loader pobiera zaciemniony kod karty z serwera licencji, trzyma go w cache
-// (7 dni, praca offline), rejestruje element pod nazwą z sufiksem „-pro”
+// (30 dni, praca offline), rejestruje element pod nazwą z sufiksem „-pro”
 // (żeby nie kolidował z kartą Start) i przekazuje mu hass + konfigurację.
 // Bez zależności zewnętrznych.
 //
@@ -104,6 +104,7 @@ class RotensoPro extends HTMLElement {
     // 1) spróbuj z sieci; 2) w razie błędu – z cache (offline)
     const cacheKey = 'rotenso-pro-kod-' + karta;
     let kod = null;
+    let zSieci = false;
     // hass przychodzi chwilę po setConfig: czekamy do 5 s, żeby rozpoznać moduł
     for (let i = 0; i < 25 && !this._hass; i++) await new Promise((r) => setTimeout(r, 200));
     try {
@@ -117,7 +118,7 @@ class RotensoPro extends HTMLElement {
       }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       kod = await r.text();
-      try { localStorage.setItem(cacheKey, JSON.stringify({ kod, czas: Date.now() })); } catch (e) { /* noop */ }
+      zSieci = true;
     } catch (e) {
       // offline → cache
       try {
@@ -127,7 +128,20 @@ class RotensoPro extends HTMLElement {
       if (!kod) return this._blad('Brak połączenia', 'Nie udało się pobrać karty Pro i nie ma jej w pamięci. Sprawdź internet i odśwież.');
     }
 
-    if (!zarejestruj(kod, this._nazwaEl)) {
+    // element z tej samej strony mógł się już zarejestrować: wtedy nowy kod nie był wykonany, więc nie wiemy, czy działa
+    const byl = !!customElements.get(this._nazwaEl);
+    let ok = zarejestruj(kod, this._nazwaEl);
+    if (ok && zSieci && !byl) {
+      // do pamięci trafia tylko kod, który naprawdę się uruchomił
+      try { localStorage.setItem(cacheKey, JSON.stringify({ kod, czas: Date.now() })); } catch (e) { /* noop */ }
+    } else if (!ok && zSieci) {
+      // uszkodzona odpowiedź (np. strona logowania sieci Wi-Fi): spróbuj ostatniej działającej karty
+      try {
+        const c = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (c && c.kod && Date.now() - c.czas < CACHE_MS) ok = zarejestruj(c.kod, this._nazwaEl);
+      } catch (e) { /* noop */ }
+    }
+    if (!ok) {
       return this._blad('Błąd karty', 'Nie udało się uruchomić karty Pro. Odśwież stronę; jeśli dalej nie działa, napisz do nas.');
     }
     this._utworz();
@@ -157,6 +171,7 @@ class RotensoPro extends HTMLElement {
     if (st === 'inny_modul') return this._blad('Klucz przypisany do innego modułu', 'Licencja Pro obejmuje jedną pompę, a ten klucz działa już z innym modułem. Wymieniłeś moduł? Napisz na pompa@woleoze.pl, przepniemy klucz.');
     if (st === 'limit_instalacji') return this._blad('Za dużo instalacji', 'Ten klucz działa już na 3 instalacjach Home Assistant. Napisz na pompa@woleoze.pl, odblokujemy.');
     if (st === 'zablokowany_naduzycie') return this._blad('Klucz zablokowany', 'Ten klucz działa na zbyt wielu instalacjach. Napisz do nas, pomożemy.');
+    if (st === 'zablokowany_spor') return this._blad('Klucz wstrzymany', 'Bank zgłosił reklamację płatności za ten klucz. Do jej wyjaśnienia karty Pro są wstrzymane. Napisz na pompa@woleoze.pl.');
     return this._blad('Klucz nieważny', 'Nie rozpoznaję tego klucza. Sprawdź, czy wpisany jest dokładnie tak jak w mailu.');
   }
 
