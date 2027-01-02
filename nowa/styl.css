@@ -76,6 +76,15 @@ ol{list-style:none;padding:0;margin:32px 0 24px;display:grid;gap:18px}ol li{colo
   .pole{flex-direction:column}.pole input{flex:none;width:100%}.szuk{padding:22px 18px;margin-inline:-6px}
   .jasna{margin-inline:0;border-radius:26px}.cen{grid-template-columns:minmax(0,1fr);gap:26px}.zest{padding:24px 20px;margin-inline:-8px}.kol{padding-bottom:0}.usl>div{grid-template-columns:1fr auto;gap:12px}.usl p{grid-column:1/-1}.usl b{grid-column:1/-1}.od{padding-right:0}}
 @media(max-width:480px){.zest ul{grid-template-columns:1fr}.liczby b{font-size:44px}.liczby p{font-size:15px}.btns .b{flex:1 1 auto}.py{align-items:flex-start}.gl{gap:14px}table{font-size:14px}}
-@media(max-height:720px) and (max-width:800px){.krok,.krok[data-i="0"]{top:74px}h1{font-size:34px}.krok p{font-size:15.5px;line-height:1.45;margin-top:10px}.krok .btns{margin-top:14px}.krok .btns .b{min-height:46px}.krok .maly2{margin-top:8px;font-size:14.5px}.zastrz{display:none}}
-
-
+@media(max-height:720px) and (max-width:800px){.krok,.krok[data-i="0"]{top:74px}.krok p{font-size:15.5px;line-height:1.45;margin-top:10px}.krok .btns{margin-top:14px}.krok .btns .b{min-height:46px}.krok .maly2{margin-top:8px;font-size:14.5px}.zastrz{font-size:11.5px;bottom:12px}}
+/* telefon pionowo: tytuł w dwóch wierszach, żeby tekst kończył się nad dachem */
+@media(max-width:600px) and (orientation:portrait){.krok h1{font-size:min(8.5vw,38px);line-height:1.08}.krok .maly2{margin-top:9px;line-height:1.4}.krok .btns{margin-top:15px}.krok .btns .b{font-size:min(16px,4.3vw);padding-inline:6px}}
+@media(max-width:359px){.krok p{font-size:15px}.krok .maly2{font-size:13.5px;margin-top:7px}}
+/* telefon poziomo: tekst z boku, jak na komputerze, tylko mniejszy */
+@media(max-height:500px) and (orientation:landscape){
+  .kadr{background-image:url(tlo/start.webp)}.cien{background:linear-gradient(90deg,rgba(8,15,38,.95),rgba(8,15,38,.8) 34%,transparent 60%),linear-gradient(180deg,rgba(8,15,38,.8),transparent 20%),linear-gradient(0deg,var(--noc),transparent 20%)}
+  .krok,.krok[data-i="0"]{left:max(20px,env(safe-area-inset-left));right:auto;width:min(44vw,400px);top:calc(50% + 30px);transform:translateY(calc(-50% + 24px))}.krok.on{transform:translateY(-50%)}
+  .krok h1{font-size:27px;line-height:1.08}.krok h2{font-size:25px}.krok p{font-size:14px;line-height:1.4;margin-top:9px}.krok .maly2{font-size:12.5px;margin-top:7px;line-height:1.35}
+  .krok .btns{margin-top:12px;flex-wrap:nowrap;gap:8px}.krok .btns .b{flex:0 1 auto;min-height:42px;padding:6px 14px;font-size:14px}.mroz{margin-top:12px;gap:24px}.mroz dt{font-size:13px}.mroz dd{font-size:34px}
+  .zastrz{display:block;font-size:11px;bottom:6px}.zastrz span{max-width:none}.et span{padding:5px 9px;font-size:12px}.et b{font-size:15px}}
+@media(max-height:500px) and (max-width:740px) and (orientation:landscape){.krok,.krok[data-i="0"]{width:270px;top:calc(50% + 22px)}.krok .btns .b{padding-inline:10px;font-size:13px}.krok p{font-size:13.5px}}

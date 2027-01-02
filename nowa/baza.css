@@ -56,6 +56,7 @@ footer{margin-top:clamp(90px,11vw,150px);padding:56px 0 110px;border-top:1px sol
 
 @media(max-width:1060px){.glowne,.cichy{display:none}.prawo{margin-left:auto;gap:10px}.ham{display:block}}
 @media(max-width:800px){body{font-size:16.5px}.w{padding-inline:20px}.pasek{height:64px}.tel{inset:64px 0 0}.b.maly{padding:8px 12px;font-size:14.5px;flex:none}.st4{grid-template-columns:1fr 1fr}}
+@media(max-width:379px){.pasek{gap:10px}.logo{font-size:17.5px;gap:8px}.maly .dl{display:none}.b.maly{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.gora,.tel,.zaslona,footer,.skok,.pc-fab,.pc-o{display:none!important}}
 

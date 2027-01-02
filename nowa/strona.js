@@ -15,7 +15,7 @@ const f = (v, d = 0) => v.toLocaleString('pl-PL', { minimumFractionDigits: d, ma
   };
   const doba = (T0) => { let z = 0; for (let i = 0; i < 288; i++) { const h = i / 12, s = licz(h, T0 + wah(h)); z += s.moc / 12000 * (tanio(h) ? TANIA : DROGA); } return z; };
 
-  const opow = $('#hero'), krokE = $$('.krok'), el = $('#scena'), et = $('#et'), pion = (w, h) => w <= 800 || (w <= 1060 && h > w), male = () => pion(innerWidth, innerHeight);
+  const opow = $('#hero'), krokE = $$('.krok'), el = $('#scena'), et = $('#et'), pion = (w, h) => h > 500 ? w <= 800 || (w <= 1060 && h > w) : h > w, male = () => pion(innerWidth, innerHeight);
   const N = { tdom: 'W domu', pompa: 'Pompa bierze', bufor: 'Bufor', bojler: 'Bojler', podl: 'Podłogówka', spr: 'Sprężarka', went: 'Wentylator', par: 'Parownik', wym: 'Oddaje ciepło wodzie' };
   const pd = Object.fromEntries(Object.keys(N).map((k) => { const s = document.createElement('span'); s.append(N[k]); s.append(document.createElement('b')); et.append(s); return [k, s]; }));
   const KROKI = [
@@ -39,7 +39,7 @@ const f = (v, d = 0) => v.toLocaleString('pl-PL', { minimumFractionDigits: d, ma
   let licznik = 0; setInterval(() => { if (document.hidden) return; if (ak === 4 && Math.abs(cel - T4) > .05) { T4 += spokoj ? cel - T4 : (cel - T4) * .16; wpisz(); } else if (ak === 2 || ++licznik % 20 === 0) wpisz(); }, 60);
 
   const etyk = (w, a, W, H) => {
-    const m = male(), lst = a === (KROKI[ak] || {}).kam ? KROKI[ak].lab : [], zaj = [], gora = m ? H * .47 : 84, dol = H - 54, lewo = m ? 8 : (a === 'dom' ? W * .4 : W * .45);
+    const m = male(), lst = a === (KROKI[ak] || {}).kam ? KROKI[ak].lab : [], zaj = [], gora = m ? H * .47 : 84, dol = H - (m ? 78 : 54), lewo = m ? 8 : (a === 'dom' ? W * .4 : W * .45);
     for (const k in pd) {
       const b = pd[k], ok = lst.includes(k) && !(m && ak === 0 && k !== 'pompa' && k !== 'tdom'); b.classList.toggle('on', ok); if (!ok) continue;
       const bw = b._w || (b._w = b.offsetWidth), x = sat(lewo + bw / 2, w[k][0], W - bw / 2 - 8); let y = w[k][1]; for (const z of zaj) if (Math.abs(z.x - x) < (z.w + bw) / 2 + 6 && Math.abs(z.y - y) < 58) y = z.y + (y >= z.y ? 60 : -60);
@@ -77,7 +77,7 @@ const R={
   konf:['Zestaw gotowy do podpięcia','Masz HA i pasującą pompę, a nie chcesz tracić wieczorów na ESPHome i YAML. Zestaw przychodzi wgrany i przetestowany: podpinasz dwie żyły, Home Assistant sam wykrywa moduł, a dodatek robi panele.',[['Wybierz zestaw · od 499 zł',KONF,'b1'],['Najpierw Start za darmo',GH,'b2']]]
 };
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function pokazW(k){const [h,p,bt]=R[k];wynik.innerHTML='<span class="nadt">Twoja droga</span><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p><div class="btns">'+bt.map(b=>'<a class="b '+b[2]+'" href="'+b[1]+'">'+esc(b[0])+'</a>').join('')+'</div>';const r=wynik.getBoundingClientRect();if(r.top>innerHeight-120||r.bottom<0)wynik.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function pokazW(k){const [h,p,bt]=R[k];wynik.innerHTML='<span class="nadt">Twoja droga</span><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p><div class="btns">'+bt.map(b=>'<a class="b '+b[2]+'" href="'+b[1]+'"'+(/^http/.test(b[1])?' target="_blank" rel="noopener"':'')+'>'+esc(b[0])+'</a>').join('')+'</div>';const r=wynik.getBoundingClientRect();if(r.top>innerHeight-120||r.bottom<0)wynik.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
 function oblicz(){
   document.querySelectorAll('.py').forEach(p=>p.classList.toggle('off',st.ha==='nie'&&p.dataset.py!=='ha'));
   if(st.ha==='nie')return pokazW('brakHA');

@@ -31,7 +31,7 @@
 .zobacz{border-top:1px solid var(--line);margin-top:48px;padding-top:26px}.zobacz b{font-size:22px;letter-spacing:-.02em}.arkusz .zobacz ul{list-style:none;padding:0;margin:10px 0 0}.zobacz li a{display:block;padding:6px 0;font-weight:600;text-decoration:none}.zobacz li a:hover{text-decoration:underline;text-decoration-color:var(--zar)}
 .arkusz .koniec{background:var(--noc);color:#f1f4fd;border-radius:22px;padding:30px;margin-top:40px}.koniec b{font-size:26px;letter-spacing:-.025em;line-height:1.15;display:block}.koniec p{color:#aab6d6;margin:10px 0 20px!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 24px;border:0;border-radius:13px;background:var(--zar);color:#200b02;font:700 17px/1.2 Jakarta,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:background .18s,transform .18s}
-.btn:hover{background:var(--zar2)}.btn:active{transform:scale(.98)}.btn:disabled{background:#cfd8e6;color:#66718f;cursor:not-allowed;transform:none}
+.btn:hover{background:var(--zar2)}.btn:active{transform:scale(.98)}.btn:disabled{background:#cfd8e6;color:#48557a;cursor:not-allowed;transform:none}
 .btn.drugi{background:#d2ddec;color:#0b1331}.btn.drugi:hover{background:#c1cfe3}.panel .btn.drugi{background:#e8eef7}.panel .btn.drugi:hover{background:#d8e2ef}
 .cta,.akcja{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
